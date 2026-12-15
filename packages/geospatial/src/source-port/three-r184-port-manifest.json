@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "three",
+  "sourceVersion": "0.184.0",
+  "policy": "Extract only the compile-time active source path used by the pinned three-geospatial Story. Preserve equations, constants, sample counts, topology and lookup bytes; adapt only Cesium/WebGL2 resource, matrix, uniform and framebuffer carriers.",
+  "entries": [
+    {
+      "sourcePath": "src/materials/MeshPhysicalMaterial.js",
+      "sourceSha256": "126f176a2a70fc1c9e2e7d1763b568b4fda415697ecf0729421317f34c9c6149",
+      "targets": ["_shared/source-port/SourceVanillaLightShader.ts"],
+      "activePath": "Vanilla's unchanged default specularIntensity=1 and white specularColor; no runtime material class dependency"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/defaultnormal_vertex.glsl.js",
+      "sourceSha256": "6566687ef8d3ddd3ccf617a31d4fce45ef8549d1a60cbfaf10818d86d85f0afd",
+      "targets": ["_shared/source-port/SourceThreeShadowShaders.ts", "_shared/source-port/SourceAtmosphereShaders.ts"],
+      "activePath": "Source transformedNormal before fragment normal maps and faceDirection; receiver carrier uses final GBuffer shading normal instead of the source per-vertex shadow normal"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/worldpos_vertex.glsl.js",
+      "sourceSha256": "d291ca05988f57312c060b33fa271472b3756b6a6b737934f5a04f882bf4f17f",
+      "targets": ["_shared/source-port/SourceThreeShadowShaders.ts", "_shared/source-port/SourceAtmosphereShaders.ts"],
+      "activePath": "Source deformed/batched/instanced model-world vertex position consumed by shadow varying; carrier reconstructs sceneDepth with an independently documented multi-frustum mismatch"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/normal_fragment_begin.glsl.js",
+      "sourceSha256": "37945cf80f1241efa3d3016c09f6e7602a17671ebcba7acb4b1f8293c0522c23",
+      "targets": ["_shared/source-port/SourceThreeShadowShaders.ts", "_shared/gbuffer/PvsGBufferPass.ts"],
+      "activePath": "Fragment normalization, flat normal and DoubleSide faceDirection are lighting inputs, not the source vertex-stage shadow bias normal"
+    },
+    {
+      "sourcePath": "src/materials/MeshDepthMaterial.js",
+      "sourceSha256": "61f1d3d81e8f2ea947728699da5ae6378d4c3546d834e6e295a000c1992aa164",
+      "targets": ["_shared/effects/SourceDirectionalShadowPass.ts"],
+      "activePath": "Directional shadow depth-material defaults; carrier reuses the scene program instead of selecting this original material, with side/alpha and dynamic-command contracts incomplete"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderLib/depth.glsl.js",
+      "sourceSha256": "860fa71a028d9678198f7aea0e6a4336c9663bbb761be6f34437fbbd4c257891",
+      "targets": ["_shared/effects/SourceDirectionalShadowPass.ts"],
+      "activePath": "Original depth-only vertex deformation and fragment clipping/map/alpha/log-depth chain; colorMask=false on the original scene shader is not proof of equivalent depth or coverage"
+    },
+    {
+      "sourcePath": "src/lights/LightShadow.js",
+      "sourceSha256": "d4d3faaaae0ad570174674d125f863ad8a1695ee4a1c548fdb891f0c66c1dde4",
+      "targets": ["_shared/effects/SourceDirectionalShadowPass.ts"],
+      "activePath": "Source shadow-camera lookAt/updateMatrixWorld and bias-projection-view matrix; preserve independent camera up and source-world degeneracy, not observer geodetic-up substitution"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLShadowMap.js",
+      "sourceSha256": "7d69ca09821ed119d7e1db25e88ad43c2b8c7dd87e8746e1c63f8b86086b3e05",
+      "targets": ["_shared/effects/SourceDirectionalShadowPass.ts", "_shared/source-port/SourceThreeShadowShaders.ts", "_shared/bridge/cesium-1.133/depthTextureComparison.ts"],
+      "activePath": "Directional PCF depth texture/compare setup, PCFSoft-to-PCF source migration and light-frustum scene traversal; carrier main-camera PVS and manual four-fetch sampling remain unverified/incomplete, not equivalent renderer behavior"
+    },
+    {
+      "sourcePath": "examples/jsm/exporters/EXRExporter.js",
+      "sourceSha256": "5a677f814a305427664333fb6787c65c43e34c794d37f86314fd6dd7b1ae5a3a",
+      "targets": ["_shared/source-port/SourceLutExport.ts"],
+      "activePath": "Original DataTexture and render-target EXR encoding, ZIP default, channel/scanline layout and half conversion; source GPU HALF staging remains distinct from carrier FLOAT staging"
+    },
+    {
+      "sourcePath": "examples/jsm/loaders/EXRLoader.js",
+      "sourceSha256": "e90a227db98820bcafd0b796456acf31d71f94f4678d779f6a735fc267d1eba0",
+      "targets": ["_shared/source-port/SourceLutExport.ts", "_shared/source-port/codecs/SourceEXRDecode.js", "_shared/assets/AssetStore.ts"],
+      "activePath": "Original CPU EXR preview decoder; parsed data/type do not prove uploaded GPU texture contents"
+    },
+    {
+      "sourcePath": "examples/jsm/libs/fflate.module.js",
+      "sourceSha256": "209a4412eb48ce609edb4391992a792ffcc3983d30ee7e2b0b89a8c470f3cd8a",
+      "targets": ["_shared/source-port/SourceLutExport.ts"],
+      "activePath": "Original ZIP compressor/decompressor used by the pinned r184 EXR exporter/loader CPU audit"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLUniforms.js",
+      "sourceSha256": "a1910ebdedfb7903b8d6155515ffb414add03108c222de95868eee790bef2317",
+      "targets": ["_shared/source-port/SourceLightingMaskShaders.ts", "_shared/clouds/SourceProceduralCloudTextures.ts"],
+      "activePath": "LightingMask null inputBuffer binds the r184 empty 2D texture; source keep writes red zero, not white. Procedural layer uses the scalar FLOAT setter with an initially empty cache; source first-zero upload versus Cesium zero-initialized cache is CPU-compared under explicit successful-link/reflection inputs, not GPU uniform or noise acceptance"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLTextures.js",
+      "sourceSha256": "2508f0bb491c4d7121e76fc3a4fbcfb769b76d7e2ac8f2392f3c7957ce946e6c",
+      "targets": ["_shared/source-port/SourceLightingMaskShaders.ts", "_shared/clouds/SourceProceduralCloudTextures.ts", "_shared/bridge/cesium-1.133/SourceComposerTarget.ts", "_shared/bridge/cesium-1.133/SourceEmptyTexture2D.ts", "_shared/bridge/cesium-1.133/SourceSrgbTexture.ts"],
+      "tileColorScope": "Unsigned-byte sRGB base-color maps use SRGB8_ALPHA8 so decoding precedes hardware filtering. The Google unlit PVS adapter supplies a separate owned Cesium texture without modifying borrowed native textures. Compressed and mutable-image texture paths are not implemented by this adapter.",
+      "activePath": "Unuploaded default Texture forwards an absent GL handle to WebGLState; source mask color binding CPU oracle. Procedural 2D mip adapter audits original getMipLevels/updateRenderTargetMipmap/generateMipmap helpers. Lens Composer target executes original getRenderTargetSamples/getInternalDepthFormat/updateMultisampleRenderTarget against receivers to check device limiting, DEPTH_COMPONENT24 and COLOR|DEPTH NEAREST resolve; the carrier uses native Cesium Framebuffer/Texture and real WebGL2 renderbuffers in the same context. The explicit blit path is connected; multisampled-render-to-texture extension, Canvas output sampling, full source pixels and GPU lifetime equivalence remain unverified. Carrier mip content/error verification and nonzero-level readback remain incomplete."
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLState.js",
+      "sourceSha256": "fd6adb6c01d75a148ef6ebc8ea948a38acc1a48d3cfdbbb1d12dbde668092431",
+      "targets": ["_shared/gbuffer/PvsLightingMaskPass.ts", "_shared/source-port/SourceLightingMaskShaders.ts", "_shared/bridge/cesium-1.133/SourceEmptyTexture2D.ts"],
+      "activePath": "Absent GL texture binds the complete 1x1 zero-RGBA placeholder; retain source white-clear/black-write mask semantics. Aerial's retired shadow-length render-target sampler uses the same zero RGBA8/nearest binding during the r3f handoff frame, without altering the wrapper, defines or shader. Source disposal/texture/state functions and the actual carrier sampler are CPU-compared; London Light Shafts transitions also have scoped GPU readback evidence."
+    },
+    {
+      "sourcePath": "src/core/RenderTarget.js",
+      "sourceSha256": "fbaaf889c8ba95c8e88d391ba1fad3b88b6bf63b7e15119f2786dad8f63ea1c0",
+      "targets": ["_shared/clouds/CloudPipeline.ts", "_shared/framegraph/FullscreenPass.ts", "_shared/framegraph/MrtFullscreenPass.ts"],
+      "activePath": "setSize preserves JS target/texture identity, dispatches dispose only for changed storage dimensions and always resets viewport/scissor; distinct from CloudsMaterial projection invalidation on every size notification"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/dithering_fragment.glsl.js",
+      "sourceSha256": "fee1f9d401244bdf6c1b4ba2383c3786e7119fe0bea6532e7de5a5d4d941dabe",
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts"],
+      "activePath": "EffectMaterial trailing DITHERING conditional after output encoding; currently missing from carrier, not equivalent"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/dithering_pars_fragment.glsl.js",
+      "sourceSha256": "81b09cfa9d6dbc4d04d0e42f87fb45ecf55136fec497d2c1df2554b37eb780df",
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts"],
+      "activePath": "Source fragment-coordinate dither function used by both DitheringEffect and trailing EffectMaterial output"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/colorspace_pars_fragment.glsl.js",
+      "sourceSha256": "609ef2ba45f73b95a8980cb91b62b61d65581d75067e7c1e45b976aaa397052a",
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/source-port/SourceHaldClutShaders.ts"],
+      "activePath": "Exact piecewise sRGB transfer constants for output encoding and Hald round-trip; not a GPU equivalence claim"
+    },
+    {
+      "sourcePath": "src/extras/DataUtils.js",
+      "sourceSha256": "c13af55f853b7882c7435d06b9c66333e9d68b42b22f6c257a060d6248052d6b",
+      "targets": ["_shared/assets/AssetStore.ts", "_shared/atmosphere/SourcePrecomputedTexturesGenerator.ts", "_shared/source-port/codecs/SourceHalfFloat.js"],
+      "activePath": "Standalone source HALF decoding and EXR conversion; 65536-pattern baseline oracle. Binary export uses the separately ported reference float16 3.9.3 converter, not DataUtils truncation."
+    },
+    {
+      "sourcePath": "src/renderers/WebGLCubeRenderTarget.js",
+      "sourceSha256": "1a4d500fa317badcd6e1303b1d60036a241b5448bda9d515a600a3d86e5cc17c",
+      "targets": ["_shared/effects/SourceLensFlareEnvironment.ts", "_shared/source-port/SourceLensFlareStoryShaders.ts"],
+      "activePath": "fromEquirectangularTexture half-float linear conversion, source CubeCamera near/far 1/10 and six WebGL faces"
+    },
+    {
+      "sourcePath": "src/cameras/CubeCamera.js",
+      "sourceSha256": "72c9e37ef416758c23052c82c64e27fef7014b915b668e155e67ad16fee8723f",
+      "targets": ["_shared/effects/SourceLensFlareEnvironment.ts"],
+      "activePath": "CPU-only WebGLCoordinateSystem orientations and negative 90 degree FOV; no Three renderer"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLEnvironments.js",
+      "sourceSha256": "69d82f1752b3244682b480cdf31d88c508b4617c5035217061635a326601ff38",
+      "targets": ["_shared/effects/SourceLensFlareEnvironment.ts"],
+      "activePath": "getCube caches equirectangular conversion at image.height, 2048 for the fixed Lens HDRI"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLBackground.js",
+      "sourceSha256": "faf9d8dfefe385cc139e36783daa32413f9090bcb403dbcf50d1e037e81baf26",
+      "targets": ["_shared/source-port/SourceLensFlareStoryShaders.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "zero backgroundBlurriness chooses cube rather than PMREM; generated cubemap has no image-cube X flip. Source setClear converts using the currently bound target before ClearPass switches targets; render may clear again under autoClear/forceClear. Explicit clear settings alone do not prove final normal background values"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderLib/backgroundCube.glsl.js",
+      "sourceSha256": "a1059e15668c720c1f3e767787652e30b0206752bd76331c1705783a86ae600f",
+      "targets": ["_shared/source-port/SourceLensFlareStoryShaders.ts"],
+      "activePath": "ENVMAP_TYPE_CUBE, identity background rotation, intensity 1 and linear HDR sampling"
+    },
+    {
+      "sourcePath": "examples/jsm/loaders/HDRLoader.js",
+      "sourceSha256": "fda66a24e0834b8fd166444d695589bf76dab1eb41f40cf1ba66a4fd4a9460ec",
+      "targets": ["_shared/assets/AssetStore.ts", "_shared/source-port/codecs/SourceHDRDecode.js"],
+      "activePath": "RGBE half-float decoding; fixed HDRI bytes compared with drei's locked three-stdlib RGBELoader, flipY and clamp-linear upload"
+    },
+    {
+      "sourcePath": "src/extras/PMREMGenerator.js",
+      "sourceSha256": "a697cac19d4b66cac1b106e6539b245e7cb90537d9486674245b3c71386ccc1d",
+      "targets": ["_shared/sky/SourceSkyPmrem.ts", "_shared/source-port/SourceThreePmremShaders.ts"],
+      "activePath": "WebGL cube input, CubeUV packing, GGX VNDF blur, 64px input, 336x256 atlas, nine LOD planes, 256 samples"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/cube_uv_reflection_fragment.glsl.js",
+      "sourceSha256": "8610f2598b998c8443c89c24f712ca8c36197f5d7152811c7176f9e0e255553c",
+      "targets": ["_shared/source-port/SourceThreePmremShaders.ts"],
+      "activePath": "CubeUV face selection, bilinear sampling and roughness-to-mip mapping"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderLib/meshphysical.glsl.js",
+      "sourceSha256": "2fc4c7abab0acb6a1a83bd67eb313c277ebecd74258a804adcadc8c880e39a5c",
+      "targets": ["_shared/source-port/SourceThreePhysicalShaders.ts", "_shared/source-port/SourceVanillaLightShader.ts"],
+      "activePath": "MeshPhysicalMaterial final diffuse/specular/clearcoat composition used by Sky Environment Map and Atmosphere Vanilla"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/lights_physical_fragment.glsl.js",
+      "sourceSha256": "7dbd1c6b069716d31016ed4456424cd94ce381a9302dc8306166f72c71015c95",
+      "targets": ["_shared/vendor/three-r184/lights_physical_fragment.glsl", "_shared/source-port/SourceVanillaLightShader.ts"],
+      "activePath": "Atmosphere Vanilla fixed MeshPhysicalMaterial initialization: white, roughness .5, ior 1.45, clearcoat 1 and clearcoat roughness .1"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/lights_fragment_begin.glsl.js",
+      "sourceSha256": "ca2ea9d9b431ffc33f42eba5067091624ad0dafae3e63ad6ebe31ee970db27fe",
+      "targets": ["_shared/source-port/SourceAtmosphereShaders.ts"],
+      "activePath": "One directional light, one LightProbe, physical direct and indirect-diffuse invocation order"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/lights_fragment_end.glsl.js",
+      "sourceSha256": "86c8d57f48adb304f6f9b791066ecd5f79ac746c521b7f4ae441feeb661615dd",
+      "targets": ["_shared/source-port/SourceAtmosphereShaders.ts"],
+      "activePath": "Physical indirect diffuse invocation without an environment map"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/envmap_physical_pars_fragment.glsl.js",
+      "sourceSha256": "1d38e2e09adfa7e3a3d1a3a8618c51a46ccd423f32912ab74f8a5c16804b1cef",
+      "targets": ["_shared/source-port/SourceThreePhysicalShaders.ts"],
+      "activePath": "getIBLIrradiance and getIBLRadiance CubeUV environment functions"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js",
+      "sourceSha256": "93c6fbb624f9adbc0ac6ea0b01180a980ed11eeed7686bcade07b631270e8a9b",
+      "targets": ["_shared/source-port/SourceThreePhysicalShaders.ts", "_shared/source-port/SourceLittlestTokyoLightShaders.ts", "_shared/source-port/SourceAtmosphereShaders.ts", "_shared/source-port/SourceStandardLightShaders.ts", "_shared/vendor/three-r184/lights_physical_pars_fragment.glsl"],
+      "activePath": "DFG LUT sampling, multiscattering, direct GGX, LTC rectangle evaluation, indirect diffuse/specular and clearcoat composition"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js",
+      "sourceSha256": "da8301370f6790c132eacdd1e6310b954eb1a4d6033f144846f8fa4245d4150a",
+      "targets": ["_shared/source-port/SourceLittlestTokyoLightShaders.ts", "_shared/source-port/SourceAtmosphereShaders.ts", "_shared/source-port/SourceLambertLightShader.ts"],
+      "activePath": "PointLight attenuation, Atmosphere Vanilla light inputs and exact shGetIrradianceAt for case 12 fixed SkyLightProbe"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/lights_lambert_pars_fragment.glsl.js",
+      "sourceSha256": "4550b02e83fa8ffd5064449e33bf97457878edefc633eb4ca35034bf8c43c08d",
+      "targets": ["_shared/source-port/SourceLittlestTokyoLightShaders.ts", "_shared/core/SourceCloudStoryGeometry.ts", "_shared/source-port/SourceLambertLightShader.ts", "_shared/source-port/SourceStandardLightShaders.ts"],
+      "activePath": "RE_Direct_Lambert for source ground point lights; cases 12/14 fixed Sun/Sky direct and indirect Lambert diffuse"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/common.glsl.js",
+      "sourceSha256": "3f48e7ac5f18ceeadb631664a15bce070e282e1578c9f30a446d52cafc45aee9",
+      "targets": ["_shared/source-port/SourceLittlestTokyoLightShaders.ts", "_shared/source-port/SourceStandardLightShaders.ts", "_shared/vendor/three-r184/common.glsl"],
+      "activePath": "PI/EPSILON, saturate, pow helpers and physical-light common structures"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/bsdfs.glsl.js",
+      "sourceSha256": "a9ed310493241cbbd14e58dbdc37e3fcfac42779c8a0e45f58dacd405185df51",
+      "targets": ["_shared/source-port/SourceLittlestTokyoLightShaders.ts", "_shared/source-port/SourceAtmosphereShaders.ts"],
+      "activePath": "BRDF_Lambert and optimized F_Schlick for source physical-light paths"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js",
+      "sourceSha256": "18e692b928e27a636cd68ec43121728c11df6914063ab215892861a8a437bf88",
+      "targets": ["_shared/source-port/SourceThreeShadowShaders.ts", "_shared/effects/SourceDirectionalShadowPass.ts"],
+      "activePath": "Single directional PCF outer five-Vogel/IGN path, radius 1, intensity 1 and bias 0; carrier manual four-fetch comparison is not proven equivalent to driver hardware PCF"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js",
+      "sourceSha256": "ba1cd9d72d4b3abb4de4671851246fd6548043654c5ef3edc6f7a1b55c1eaa91",
+      "targets": ["_shared/source-port/SourceThreeShadowShaders.ts", "_shared/bridge/cesium-1.133/sourceShadowReceiver.ts", "_shared/gbuffer/PvsGBufferPass.ts", "_shared/source-port/SourceStandardLightShaders.ts"],
+      "activePath": "Cases 13/14/15 apply source normalBias at vertices after Cesium deformation, carry the interpolated biased eye position through float32 GBuffer GBA, then apply the affine eye-to-shadow matrix. Hardware comparison and full caster collection remain unverified."
+    },
+    {
+      "sourcePath": "src/renderers/shaders/DFGLUTData.js",
+      "sourceSha256": "4a6e5e13121a71227524272d63e38adc9f6b3ecad9265f7bb001a0cd8b8990c4",
+      "targets": ["_shared/assets/AssetStore.ts", "_shared/source-port/SourceThreePhysicalShaders.ts", "_shared/source-port/SourceLittlestTokyoLightShaders.ts"],
+      "activePath": "Exact 16x16 RG16F lookup bytes used by all r184 physical-light paths",
+      "targetDataSha256": "b41ba8e2bd29fa007dfbf034d4d58b853f378062183847846b1f6d228f2c7e79"
+    },
+    {
+      "sourcePath": "examples/jsm/lights/RectAreaLightTexturesLib.js",
+      "sourceSha256": "6dd4043bb052594357a5eeff13dc0519f0a80b100b97ec80c12808f887897bc1",
+      "targets": ["_shared/assets/AssetStore.ts", "_shared/effects/SourceLittlestTokyoLightPass.ts", "_shared/source-port/SourceLittlestTokyoLightShaders.ts"],
+      "activePath": "Exact 64x64 RGBA32F LTC_FLOAT_1/LTC_FLOAT_2 lookup texels and linear sampling"
+    },
+    {
+      "sourcePath": "src/geometries/TorusKnotGeometry.js",
+      "sourceSha256": "775c6c72fa98302716d5696b5a240859d9036ff91c5a9efce27454bd1a2733c3",
+      "targets": ["_shared/sky/SourceEnvironmentTorusPass.ts", "_shared/core/SourceCloudStoryGeometry.ts"],
+      "activePath": "TorusKnotGeometry(1, 0.3, 256, 64) generation and case 30 TorusKnotGeometry(200, 60, 256, 64) Float32 positions/indices before recomputing normals"
+    },
+    {
+      "sourcePath": "src/core/Raycaster.js",
+      "sourceSha256": "1b3f9f949c6049868c89077fab5e2cf29bbe8dbe57c5f1cdd8ca95dced303c8f",
+      "targets": ["_shared/core/SourceThreeCoreCarriers.ts"],
+      "activePath": "Ellipsoid EastNorthUp and OsculatingSphere pointer ray intersection dispatch"
+    },
+    {
+      "sourcePath": "src/objects/Mesh.js",
+      "sourceSha256": "432460d6dc5d290ead0c4664475e71b04dbe8fa0c1c08ccd032bd65c6acc9864",
+      "targets": ["_shared/core/SourceThreeCoreCarriers.ts"],
+      "activePath": "Indexed BufferGeometry triangle raycast, material-side test and nearest hit ordering"
+    },
+    {
+      "sourcePath": "src/math/Ray.js",
+      "sourceSha256": "602318aea40bf007a542fb6562d12d21a41d2e4cbb0aec5b86edd757e32ddd69",
+      "targets": ["_shared/core/SourceCoreMeshMath.ts", "_shared/core/SourceGlobeCameraClipping.ts"],
+      "activePath": "Core indexed FrontSide ray intersection; scaled unit-sphere intersection and closest-point math for globe camera adjustment, ported to Cesium without a Three runtime"
+    },
+    {
+      "sourcePath": "src/geometries/CylinderGeometry.js",
+      "sourceSha256": "ec4aaa60e490afaf76c6ee6e2c11a373f647381eb737d1d6f095f4cbb0c063ff",
+      "targets": ["_shared/core/SourceCoreMeshMath.ts"],
+      "activePath": "Core indexed FrontSide ray intersection and fixed ArrowHelper cone arrays, ported to Cesium/TypedArray without a Three runtime"
+    },
+    {
+      "sourcePath": "src/helpers/ArrowHelper.js",
+      "sourceSha256": "0add7caca3e55246e3602e053cba57308c4d0a34adee49110cdab191cfff1711",
+      "targets": ["_shared/core/SourceThreeCoreCarriers.ts"],
+      "activePath": "Arrow direction quaternion, 0.8 line length, 0.2 head length/width and five-segment cone"
+    },
+    {
+      "sourcePath": "src/geometries/SphereGeometry.js",
+      "sourceSha256": "f7dd1dd0be76e41caa35d364867bfa9adb8d084ac0fa8ceda0146825857c849b",
+      "targets": ["_shared/core/SourceThreeCoreCarriers.ts"],
+      "activePath": "Drei Sphere defaults and OsculatingSphere 90x45 source mesh"
+    },
+    {
+      "sourcePath": "src/geometries/ConeGeometry.js",
+      "sourceSha256": "7a7bc9c8ffb715d9c9ffc547bded0ab590dd5aa581cc1dbe135cc0424f6febcc",
+      "targets": ["_shared/core/SourceThreeCoreCarriers.ts"],
+      "activePath": "ArrowHelper five-segment cone geometry"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLGeometries.js",
+      "sourceSha256": "d04c0ef5e4ccf862867be3a00d5c4a12de1f0939f81e7d5c50c5c4dcb3bc0eff",
+      "targets": ["_shared/core/SourceThreeCoreCarriers.ts"],
+      "activePath": "MeshBasicMaterial wireframe triangle-edge index expansion"
+    },
+    {
+      "sourcePath": "src/geometries/BoxGeometry.js",
+      "sourceSha256": "9b3799b446b031e55ac60795859f3f941cb8bd32579ea43d29f32d98cd661d7c",
+      "targets": ["_shared/core/SourceGizmoViewport.ts", "_shared/source-port/SourceGizmoGeometry.ts"],
+      "activePath": "GizmoViewport fixed BoxGeometry(0.8, 0.05, 0.05) position/index generation ported to TypedArray, preserving source Float32 rounding and expanded axis topology without a Three runtime"
+    },
+    {
+      "sourcePath": "src/core/Object3D.js",
+      "sourceSha256": "914f662e0e051d17159bab7178dbfe5bba8895072bbab61327812c83010c652f",
+      "targets": ["_shared/core/SourceGizmoViewport.ts"],
+      "activePath": "GizmoHelper dummy.lookAt target-axis orientation"
+    },
+    {
+      "sourcePath": "src/math/Matrix4.js",
+      "sourceSha256": "dbd576ba072e4d2a28bc7d27950f561044d7cec4f6e746203deefa3bc0ce4276",
+      "targets": ["_shared/core/SourceGizmoViewport.ts", "_shared/source-port/SourceTransformMath.ts", "_shared/tiles/SourceTilesRendererPlugins.ts", "_shared/core/SourceGlobeCameraClipping.ts"],
+      "activePath": "Camera basis, inverse rotation, gizmo extraction and exact diagonal inversion operation order for the globe ray"
+    },
+    {
+      "sourcePath": "src/math/Quaternion.js",
+      "sourceSha256": "27de8858ac6ec90f0b830c8e1bc5c2c6d8f1328a9b9903fd73b24e0d25389d29",
+      "targets": ["_shared/core/SourceGizmoViewport.ts", "_shared/source-port/SourceTransformMath.ts", "_shared/tiles/SourceTilesRendererPlugins.ts"],
+      "activePath": "Gizmo inverse camera orientation, angleTo and rotateTowards/slerp including the 0.9995 normalized-lerp branch, ported to Cesium Quaternion data"
+    },
+    {
+      "sourcePath": "src/math/Vector3.js",
+      "sourceSha256": "1f9cb7416786492607a1583fee88e12e8f62650de15ae07904217e77dcf5ecd8",
+      "targets": ["_shared/core/SourceGizmoViewport.ts", "_shared/source-port/SourceTransformMath.ts", "_shared/core/SourceThreeCoreCarriers.ts", "_shared/core/SourceIssSunTracking.ts", "_shared/tiles/SourceTilesRendererPlugins.ts", "_shared/tiles/SourceCreasedNormalsWorker.ts"],
+      "activePath": "Gizmo source axes, Core carrier vectors and ISS local sun direction operations"
+    },
+    {
+      "sourcePath": "src/math/Matrix3.js",
+      "sourceSha256": "51e0afb69f0b654ad5c54d58745232bc9f53d259e20851ca8bfab5b9c1e80ecf",
+      "targets": ["_shared/core/SourceIssSunTracking.ts"],
+      "activePath": "ISS ECEF-to-world and world-to-model local sun direction transforms"
+    },
+    {
+      "sourcePath": "src/math/Euler.js",
+      "sourceSha256": "33a964a95f6c87ccc65e5d049810f9133e0f1a574777a37a724c7c03b4adba22",
+      "targets": ["_shared/core/SourceIssSunTracking.ts"],
+      "activePath": "ISS source scene rotations and per-node truss/panel/radiator Euler assignments"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js",
+      "sourceSha256": "447958b93d07616c83d9273829ed810eb734d02ebbe60f12fc9bdda4f7928f44",
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "Story tone-mapping control paths: AgX, Reinhard, Cineon, ACES Filmic and Linear with source exposure semantics"
+    },
+    {
+      "sourcePath": "examples/jsm/utils/BufferGeometryUtils.js",
+      "sourceSha256": "d700b4c4584b9ff53a04692624d2363019f6d1df2978a207389168c6ae647a65",
+      "targets": ["_shared/tiles/SourceCreasedNormals.ts", "_shared/tiles/SourceCreasedNormalsWorker.ts"],
+      "activePath": "toCreasedNormals non-indexed face hash, cosine threshold and averaged normal generation"
+    },
+    {
+      "sourcePath": "src/core/BufferGeometry.js",
+      "sourceSha256": "41029aa0f06674911225eb8ac20e4894323fbb94f98be4ad3e0e65a11a17fe9a",
+      "targets": ["_shared/tiles/SourceCreasedNormalsWorker.ts", "_shared/bridge/cesium-1.133/tilesInternals.ts", "_shared/source-port/SourceIndexedVertexNormals.ts", "_shared/core/SourceCloudStoryGeometry.ts"],
+      "activePath": "TileCreasedNormals indexed toNonIndexed expansion; case 30 indexed computeVertexNormals/normalizeNormals with Float32 storage and original reciprocal normalization"
+    },
+    {
+      "sourcePath": "src/core/BufferAttribute.js",
+      "sourceSha256": "ffd9bdc55ea7c0b5cec9865a68b71ebd076d0c49f9d50adb5f9ce570c1961c09",
+      "targets": ["_shared/tiles/SourceCreasedNormalsWorker.ts"],
+      "activePath": "TileCreasedNormals position input and Float32 normal output attribute semantics"
+    },
+    {
+      "sourcePath": "src/renderers/WebGLRenderer.js",
+      "sourceSha256": "f42d1f7e2dddf575a2f8528fe5a561078f87eadc09ed5e805c64461b068b29de",
+      "targets": ["_shared/sky/StarCatalogPass.ts", "_shared/sky/SourceEnvironmentModelPass.ts", "_shared/framegraph/EnvironmentFrameGraph.ts", "_shared/clouds/SourceProceduralCloudTextures.ts"],
+      "activePath": "Final Stars modelViewMatrix upload and target-selected output color space; scene.environment eligibility is Standard/Lambert/Phong, while current PVS standard screen consumer has no material eligibility input. Procedural setProgram/getUniformList and original terminal render cache resets drive per-layer raw-material uniform refresh in a bounded CPU fixture, not a full renderer or driver run"
+    },
+    {
+      "sourcePath": "src/core/InterleavedBufferAttribute.js",
+      "sourceSha256": "d6dd88892b8d0064f753f0238aabc603ef016d4a8f8a45850eed883e4bb31792",
+      "targets": ["_shared/sky/StarCatalogPass.ts"],
+      "activePath": "StarsGeometry normalized Int16 position and Uint8 magnitude/color accessors used by the pinned-source CPU oracle"
+    },
+    {
+      "sourcePath": "src/core/Timer.js",
+      "sourceSha256": "a50dcc31e34476bd5d7fed92efce26afe7141ffc038fe301ee88eb3e5dc43a53",
+      "targets": ["15-atmosphere-vanilla/scenario.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "Timer.getElapsed returns seconds; the pinned Vanilla Date expression produces milliseconds, requiring conversion for Cesium JulianDate.addSeconds"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLPrograms.js",
+      "sourceSha256": "a4ecefefdfcbe54e6c7e87a4ee72a910b235c6db9200faf36e478921c20668fc",
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "EffectMaterial encoding is selected from the actual render target: default framebuffer outputColorSpace, ordinary target workingColorSpace, or XR target colorSpace; ENCODE_OUTPUT alone does not imply an sRGB transfer"
+    },
+    {
+      "sourcePath": "src/renderers/webgl/WebGLProgram.js",
+      "sourceSha256": "b2292f2031b7dec1aea3814320eb1f244089857b417e2d15c1f832be21bce2ca",
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "getEncodingComponents/getTexelEncodingFunction select the working-to-output matrix and LinearTransferOETF or sRGBTransferOETF; split carrier EffectPass boundaries still require source-equivalent alpha/rounding/encoding evidence. Original CPU program assembly declares pc_fragColor and maps gl_FragColor without inserting an initial value for Lens features; the carrier now preserves those writes without an added zero and uses the original Features vertex stage/triangle. Same-context GPU evidence does not establish complete source program/ANGLE or cross-device equivalence"
+    },
+    {
+      "sourcePath": "src/renderers/shaders/UniformsUtils.js",
+      "sourceSha256": "2f5bb9c21190ba37cd5d80d9eb8501e4ff06ac91e678dc7d59dcc80f6b53011e",
+      "targets": ["_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "getUnlitUniformColorSpace selects renderer.outputColorSpace for screen, texture.colorSpace for XR and workingColorSpace for ordinary targets; source Background.clear conversion is kept separate from EffectMaterial output transfer and GPU pixel verification"
+    }
+  ]
+}
