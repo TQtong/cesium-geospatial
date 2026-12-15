@@ -48,11 +48,10 @@ export default function Docs() {
           </p>
           <h2 id="keys">访问凭证</h2>
           <p>
-            带钥匙图标的 7 个案例需要在线资源。案例 12 使用{' '}
-            <a href="https://ion.cesium.com/tokens">Cesium ion</a> 的全球地形（资产 1）。案例
-            13、19、20、31–33 可使用有权访问 Google 实景三维瓦片的 ion 令牌，或已启用{' '}
-            <a href="https://developers.google.com/maps/documentation/tile">Google Map Tiles API</a>{' '}
-            的浏览器密钥。
+            只有带钥匙图标的 7 个案例需要填写
+            <a href="https://ion.cesium.com/tokens"> Cesium ion 访问令牌</a>。
+            案例 12 需要全球地形（资产 1）的读取权限。案例 13、19、20、31–33
+            需要 Google 实景三维瓦片（资产 2275207）的读取权限。
           </p>
           <p>
             仅使用限制来源、具有最小读取权限的浏览器凭证。

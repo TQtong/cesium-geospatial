@@ -5,7 +5,6 @@ import {
   Ellipsoid,
   HeadingPitchRange,
   Ion,
-  GoogleMaps,
   JulianDate,
   Math as CesiumMath,
   Matrix4,
@@ -15,7 +14,6 @@ import {
   ShadowMode,
   Transforms,
   Viewer,
-  createGooglePhotorealistic3DTileset,
   CesiumTerrainProvider
 } from 'cesium'
 import { springValue } from 'motion-dom'
@@ -168,9 +166,8 @@ export type CaseControls = ReturnType<typeof defaultControls>
 
 function safeErrorMessage(error: unknown): string {
   let message = error instanceof Error ? error.message : String(error)
-  for (const token of [Ion.defaultAccessToken, GoogleMaps.defaultApiKey]) {
-    if (token) message = message.split(token).join('[REDACTED]')
-  }
+  const token = Ion.defaultAccessToken
+  if (token) message = message.split(token).join('[REDACTED]')
   return message
     .replace(/([?&](?:access_token|token|key|api_key)=)[^&\s]+/giu, '$1[REDACTED]')
     .replace(/(Bearer\s+)[-A-Za-z0-9._~+/]+/giu, '$1[REDACTED]')
@@ -1100,12 +1097,14 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
     if (scenario.tiles != null) {
       const tileset =
         scenario.tiles === 'google-photorealistic'
-          ? await createGooglePhotorealistic3DTileset(
-              {
-                onlyUsingWithGoogleGeocoder: true
-              },
-              createSourceTilesetOptions('google')
-            )
+          ? await Cesium3DTileset.fromIonAssetId(2275207, {
+              // Preserve Cesium 1.133.1's photorealistic defaults while resolving
+              // the asset with the current ion token on every scene load.
+              ...createSourceTilesetOptions('google'),
+              cacheBytes: 1536 * 1024 * 1024,
+              maximumCacheOverflowBytes: 1024 * 1024 * 1024,
+              enableCollision: true
+            })
           : await Cesium3DTileset.fromUrl(
               `${import.meta.env.BASE_URL.replace(/\/$/u, '')}/tilesets/max-guanwang/tileset.json`,
               createSourceTilesetOptions()

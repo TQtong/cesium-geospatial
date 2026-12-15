@@ -1,6 +1,6 @@
 'use client'
 import { Component, type ReactNode, useEffect, useState } from 'react'
-import { AccessForm, getKeys } from '../../keys'
+import { AccessForm, getIonToken } from '../../keys'
 import type { Example } from '../../data'
 import { publicPath } from '../../public-path'
 import Link from 'next/link'
@@ -65,11 +65,11 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
 export default function Scene({ item }: { item: Example }) {
   const [engine, setEngine] = useState<Engine>()
   const [failure, setFailure] = useState('')
-  const [access, setAccess] = useState<ReturnType<typeof getKeys>>()
+  const [access, setAccess] = useState<string>()
   const [needsKey, setNeedsKey] = useState(false)
   useEffect(() => {
-    const keys = access ?? getKeys()
-    if (item.online && !keys.ion && (item.online === 'terrain' || !keys.google)) {
+    const token = item.online ? access ?? getIonToken() : ''
+    if (item.online && !token) {
       setNeedsKey(true)
       return
     }
@@ -79,14 +79,13 @@ export default function Scene({ item }: { item: Example }) {
     boot()
       .then((module) => {
         if (disposed) return
-        const c = (window as Global).Cesium!
-        const previousIon = c.Ion.defaultAccessToken,
-          previousGoogle = c.GoogleMaps.defaultApiKey
-        if (item.online && keys.ion) c.Ion.defaultAccessToken = keys.ion
-        if (item.online === 'tiles' && keys.google) c.GoogleMaps.defaultApiKey = keys.google
-        restore = () => {
-          c.Ion.defaultAccessToken = previousIon
-          c.GoogleMaps.defaultApiKey = previousGoogle
+        if (token) {
+          const { Ion } = (window as Global).Cesium!
+          const previous = Ion.defaultAccessToken
+          Ion.defaultAccessToken = token
+          restore = () => {
+            if (Ion.defaultAccessToken === token) Ion.defaultAccessToken = previous
+          }
         }
         setEngine(module)
       })
@@ -108,7 +107,7 @@ export default function Scene({ item }: { item: Example }) {
             <p>
               {item.online === 'terrain'
                 ? '此案例使用 Cesium World Terrain，需要能访问 ion 资产 1 的令牌。'
-                : '可填写启用 Map Tiles API 的 Google 密钥，或有权访问 Google 实景瓦片的 Cesium ion 令牌。'}
+                : '此案例通过 Cesium ion 加载 Google 实景三维瓦片，需要能访问资产 2275207 的令牌。'}
             </p>
             <p>
               {process.env.NEXT_PUBLIC_PAGES_BUILD === 'true'
@@ -116,7 +115,7 @@ export default function Scene({ item }: { item: Example }) {
                 : '凭证保存在当前标签页。'}
               请求在线资源可能产生服务商费用。
             </p>
-            <AccessForm terrain={item.online === 'terrain'} onSave={setAccess} />
+            <AccessForm onSave={setAccess} />
             <div className="gate-links">
               <Link href="/docs#keys">配置指南</Link>
               {item.hasClouds ? (
