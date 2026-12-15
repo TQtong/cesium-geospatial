@@ -294,6 +294,9 @@
   .viewer-bar a span {
     display: none;
   }
+  .viewer-bar nav {
+    flex: none;
+  }
   .viewer-bar nav a:last-child {
     margin: 0;
   }

@@ -1,33 +1,54 @@
 {
-  "name": "@cesium-geospatial/core",
-  "version": "0.1.0",
-  "description": "CesiumJS rendering passes, GLSL shaders and React controls for Cesium Geospatial.",
+  "name": "cesium-geospatial",
+  "version": "0.2.0",
+  "description": "Atmospheric scattering, stars and volumetric clouds for an existing CesiumJS Viewer, with 33 standalone examples.",
+  "keywords": ["cesium", "cesiumjs", "webgl2", "atmosphere", "clouds", "gis"],
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/TQtong/cesium-geospatial.git",
     "directory": "packages/geospatial"
   },
-  "homepage": "https://tqtong.github.io/cesium-geospatial/",
+  "homepage": "https://tqtong.github.io/cesium-geospatial/sdk/",
   "bugs": {
     "url": "https://github.com/TQtong/cesium-geospatial/issues"
   },
   "type": "module",
-  "private": true,
+  "files": ["dist", "LICENSE"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "scripts": {
+    "prepack": "npm --prefix ../.. run build:lib"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/library.ts",
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./examples": {
+      "types": "./dist/types/examples.d.ts",
+      "import": "./dist/examples.js"
+    },
+    "./react": {
+      "types": "./dist/types/library.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./react.css": "./dist/react.css",
+    "./package.json": "./package.json"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19",
-    "cesium": "1.133.1",
     "fflate": "0.8.2",
     "motion-dom": "12.38.0"
   },
   "peerDependencies": {
+    "@cesium/widgets": "13.1.1",
+    "cesium": "1.133.1",
     "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
   }
 }

@@ -21,6 +21,7 @@ import { springValue } from 'motion-dom'
 import { CESIUM_EFFECTS_RUNTIME_FATAL_EVENT, createGeospatialEnvironmentRuntime } from '../index'
 import { SOURCE_POST_PROCESS_PARAMETER_SNAPSHOT, resolveCloudParameters } from '../runtime/types'
 import { loadSourceHaldCatalog } from '../effects/SourceHaldClut'
+import { resolveAssetRoot } from '../assets/urls'
 import { sourceCloudQualityParameters } from '../source-port/SourceCloudQualityPresets'
 import {
   CesiumEnvironmentIsolation,
@@ -674,7 +675,8 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
     update({ state: 'loading', statusMessage: '正在准备 Cesium HDR 渲染管线…' })
     try {
       const createdRuntime = await createGeospatialEnvironmentRuntime(targetViewer, {
-        ...(recoverySnapshot?.runtime?.options ?? runtimeOptions(scenario)),
+        ...runtimeOptions(scenario),
+        ...recoverySnapshot?.runtime?.options,
         signal: controller.signal
       })
       if (destroyed || viewer !== targetViewer || revision !== runtimeStartRevision) {
@@ -1014,7 +1016,7 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
     }
 
     if (scenario.model != null) {
-      const assetRoot = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/textures/EffectList/three-geospatial`
+      const assetRoot = resolveAssetRoot(scenario.runtime.assetBaseUrl)
       const path =
         scenario.model === 'iss'
           ? `${assetRoot}/demos/iss.glb`
@@ -1074,7 +1076,7 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
           loop: ModelAnimationLoop.REPEAT,
           startTime: modelAnimationStart
         })
-        const lighting = await SourceLittlestTokyo.create(model, origin, installSignal)
+        const lighting = await SourceLittlestTokyo.create(model, origin, installSignal, scenario.runtime.assetBaseUrl)
         if (!isCurrent()) return
         littlestTokyo = lighting
         updateLittlestTokyo()
@@ -1106,7 +1108,7 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
               enableCollision: true
             })
           : await Cesium3DTileset.fromUrl(
-              `${import.meta.env.BASE_URL.replace(/\/$/u, '')}/tilesets/max-guanwang/tileset.json`,
+              `${(scenario.runtime.assetBaseUrl ?? import.meta.env.BASE_URL).replace(/\/+$/u, '')}/tilesets/max-guanwang/tileset.json`,
               createSourceTilesetOptions()
             )
       if (!isCurrent()) {
@@ -1190,7 +1192,7 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
   async function initializeColorGradingCatalog(): Promise<void> {
     const revision = ++colorGradingCatalogRevision
     try {
-      const catalog = await loadSourceHaldCatalog(pageAbortController.signal)
+      const catalog = await loadSourceHaldCatalog(pageAbortController.signal, scenario.runtime.clutBaseUrl)
       if (destroyed || revision !== colorGradingCatalogRevision) return
       const films = catalog
         .map((entry) => ({
@@ -1208,7 +1210,7 @@ export function createCaseController(container: HTMLDivElement, props: CasePageP
       update({
         colorGradingFilms: [],
         colorGradingEnabled: false,
-        colorGradingMessage: import.meta.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT
+        colorGradingMessage: (scenario.runtime.clutBaseUrl ?? import.meta.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT)
           ? '无法加载 Hald 调色目录，请检查资源路径。'
           : '未配置胶片调色表，配置方法见 README。'
       })

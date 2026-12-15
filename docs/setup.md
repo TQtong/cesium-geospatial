@@ -51,7 +51,10 @@ Run these commands from the repository root after `npm ci`.
 | `npm run dev` | Prepare Cesium assets, build the library, then run Vite in watch mode alongside Next.js |
 | `npm run typecheck` | Check the rendering library and site |
 | `npm test` | Check scene registration, asset integrity, documentation links, dependency isolation and rendering regressions |
-| `npm run build:lib` | Build just the Vite library in `packages/geospatial/dist` |
+| `npm run build:lib` | Build the SDK, declarations, controls and notices in `packages/geospatial/dist` |
+| `npm run test:sdk` | Build the SDK and check its public imports, resource URLs, cancellation and retries |
+| `npm run test:webgl` | After `npm run setup`, `npm run build:lib` and `npx playwright install chromium`, check rendering and teardown with a real Viewer. Set `TEST_CLOUDS=1` to include the external STBN download |
+| `npm run pack:sdk` | Build the installable npm tarball at the repository root |
 | `npm run build` followed by `npm start` | Build and serve the Next.js app at the domain root with the generated `public/cesium` directory |
 
 The [GitHub Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch on that branch. It checks out Git LFS files and runs the tests. For the static export it sets `NEXT_PUBLIC_PAGES_BUILD=true` and takes `NEXT_PUBLIC_BASE_PATH` from Pages. It [checks routes and assets](../scripts/check-pages.mjs) before publishing `out/`. This build ignores the default ion token.

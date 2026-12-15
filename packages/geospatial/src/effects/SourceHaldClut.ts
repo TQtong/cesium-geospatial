@@ -13,16 +13,11 @@ import {
   type CesiumTexture3D
 } from '../bridge/cesium-1.133'
 
-const configuredRoot = import.meta.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT as string | undefined
+const configuredRoot = import.meta.env?.VITE_THREE_GEOSPATIAL_CLUT_ROOT as string | undefined
 
 export interface SourceHaldCatalogEntry {
   manufacturer: string
   file: string
-}
-
-function sourceRoot(): string {
-  if (!configuredRoot) throw new Error('请配置 VITE_THREE_GEOSPATIAL_CLUT_ROOT。')
-  return configuredRoot.replace(/\/$/, '')
 }
 
 function checkedRelativePath(path: string): string {
@@ -37,16 +32,20 @@ function checkedRelativePath(path: string): string {
   return normalized
 }
 
-function sourceUrl(path: string): string {
-  return `${sourceRoot()}/${checkedRelativePath(path)
+function sourceUrl(path: string, clutBaseUrl = configuredRoot): string {
+  if (!clutBaseUrl) throw new Error('请配置 clutBaseUrl 或 VITE_THREE_GEOSPATIAL_CLUT_ROOT。')
+  return `${clutBaseUrl.replace(/\/+$/u, '')}/${checkedRelativePath(path)
     .split('/')
     .map((segment) => encodeURIComponent(segment))
     .join('/')}`
 }
 
 /** Load the pinned Story catalog without copying its license-pending film PNGs. */
-export async function loadSourceHaldCatalog(signal?: AbortSignal): Promise<SourceHaldCatalogEntry[]> {
-  const response = await fetch(sourceUrl('index.json'), { signal })
+export async function loadSourceHaldCatalog(
+  signal?: AbortSignal,
+  clutBaseUrl?: string
+): Promise<SourceHaldCatalogEntry[]> {
+  const response = await fetch(sourceUrl('index.json', clutBaseUrl), { signal })
   if (!response.ok) {
     throw new Error(`[CesiumEffects] source Hald catalog: HTTP ${response.status}`)
   }
@@ -118,9 +117,10 @@ function loadImage(blob: Blob, signal?: AbortSignal): Promise<HTMLImageElement> 
 export async function loadSourceHaldClut(
   context: CesiumPrivateContext,
   path: string,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  clutBaseUrl?: string
 ): Promise<{ texture: CesiumTexture3D; size: number }> {
-  const response = await fetch(sourceUrl(path), { signal })
+  const response = await fetch(sourceUrl(path, clutBaseUrl), { signal })
   if (!response.ok) throw new Error(`[CesiumEffects] source Hald CLUT: HTTP ${response.status}`)
   const image = await loadImage(await response.blob(), signal)
   if (signal?.aborted) throw new Error('[CesiumEffects] Hald image load aborted')

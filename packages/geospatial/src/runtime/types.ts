@@ -1,6 +1,7 @@
 import type { Cartesian3, JulianDate, Viewer } from 'cesium'
 
-import type { CesiumTexture, ComposerSampling } from '../bridge/cesium-1.133'
+import type { Texture as CesiumTexture } from '../bridge/cesium-1.133/privateExports'
+import type { ComposerSampling } from '../bridge/cesium-1.133/SourceComposerTarget'
 import type { SourceCloudPersistentState } from '../source-port/SourceCloudState'
 
 export const SOURCE_COMMIT = 'b012ad06d858fc035d88aacfd73f092f93c994e4' as const
@@ -251,7 +252,16 @@ export interface CelestialTime {
   loopSeconds?: number
 }
 
-export interface GeospatialEnvironmentOptions {
+export interface GeospatialAssetOptions {
+  /** Directory containing atmosphere/, clouds/, demos/ and postprocess/. Defaults to the project site. */
+  assetBaseUrl?: string
+  /** Alternate URL of the SHA-256 pinned STBN file for volumetric clouds. */
+  stbnUrl?: string
+  /** User-supplied Hald collection directory containing index.json and licensed film PNGs. */
+  clutBaseUrl?: string
+}
+
+export interface GeospatialEnvironmentOptions extends GeospatialAssetOptions {
   caseId: string
   /** Cesium owner lifetime, including initialization; not a source rendering parameter. */
   signal?: AbortSignal

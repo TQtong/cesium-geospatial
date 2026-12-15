@@ -1,11 +1,11 @@
 'use client'
-import { Component, type ReactNode, useEffect, useState } from 'react'
+import { Component, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { AccessForm, getIonToken } from '../../keys'
 import type { Example } from '../../data'
 import { publicPath } from '../../public-path'
 import Link from 'next/link'
 
-type Engine = typeof import('@cesium-geospatial/core')
+type Engine = typeof import('cesium-geospatial/react')
 type Global = Window & { Cesium?: typeof import('cesium'); CESIUM_BASE_URL?: string }
 let loading: Promise<Engine> | undefined
 
@@ -32,7 +32,7 @@ function boot() {
     }
     document.head.append(script)
   })
-    .then(() => import('@cesium-geospatial/core'))
+    .then(() => import('cesium-geospatial/react'))
     .catch((e) => {
       loading = undefined
       throw e
@@ -97,7 +97,19 @@ export default function Scene({ item }: { item: Example }) {
       restore?.()
     }
   }, [item.online, access])
-  const scenario = engine?.scenarios.find((s) => s.caseId === item.slug)
+  const scenario = useMemo(() => {
+    const source = engine?.scenarios.find((s) => s.caseId === item.slug)
+    if (!source) return
+    return {
+      ...source,
+      runtime: {
+        ...source.runtime,
+        assetBaseUrl: publicPath('/textures/EffectList/three-geospatial'),
+        stbnUrl: process.env.VITE_STBN_URL || undefined,
+        clutBaseUrl: process.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT || undefined
+      }
+    }
+  }, [engine, item.slug])
   return (
     <div className="scene-host">
       {needsKey ? (

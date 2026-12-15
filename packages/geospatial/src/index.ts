@@ -1,3 +1,4 @@
+export { attachGeospatial, type GeospatialOptions } from './attachGeospatial'
 export { createGeospatialEnvironmentRuntime } from './runtime/GeospatialEnvironmentRuntime'
 export {
   CESIUM_EFFECTS_RUNTIME_FATAL_EVENT,
@@ -15,9 +16,12 @@ export type {
   CloudParameters,
   ColorGradingParameters,
   DebugView,
+  GeospatialAssetOptions,
   GeospatialEnvironmentOptions,
   GeospatialEnvironmentRuntime,
+  GeospatialRecoveryState,
   GBufferOutput,
+  LensFlareParameters,
   LutSource,
   LutViewerParameters,
   QualityPreset,

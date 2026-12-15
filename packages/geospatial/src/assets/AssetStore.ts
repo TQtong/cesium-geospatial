@@ -17,13 +17,13 @@ import {
   type CesiumTexture,
   type CesiumTexture3D
 } from '../bridge/cesium-1.133'
-import type { LutSource } from '../runtime/types'
+import type { GeospatialAssetOptions, LutSource } from '../runtime/types'
+import { resolveAssetRoot } from './urls'
 
-const ROOT = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/textures/EffectList/three-geospatial`
 // Pinned three-geospatial source default from packages/core/src/constants.ts.
 // The application fetches the upstream reference object instead of bundling
 // NVIDIA's SDK data as a standalone redistributed local asset.
-const SOURCE_STBN_URL = import.meta.env.VITE_STBN_URL ||
+const SOURCE_STBN_URL = import.meta.env?.VITE_STBN_URL ||
   'https://media.githubusercontent.com/media/takram-design-engineering/three-geospatial/9627216cc50057994c98a2118f3c4a23765d43b9/packages/core/assets/stbn.bin'
 const SOURCE_STBN_SHA256 = '51f52f21e5578384585050390821a0a486dcb81e11a716fa7b92fbb6515ba852'
 const ATMOSPHERE_TEXTURE_NAMES = [
@@ -45,18 +45,8 @@ interface BinaryTexture3D extends BinaryTexture2D {
   depth: number
 }
 
-async function fetchChecked(path: string, byteLength: number, signal: AbortSignal): Promise<ArrayBuffer> {
-  const response = await fetch(`${ROOT}/${path}`, { signal })
-  if (!response.ok) throw new Error(`[CesiumEffects] asset ${path}: HTTP ${response.status}`)
-  const buffer = await response.arrayBuffer()
-  if (buffer.byteLength !== byteLength) {
-    throw new Error(`[CesiumEffects] asset ${path}: ${buffer.byteLength} != ${byteLength}`)
-  }
-  return buffer
-}
-
-async function fetchSourceStbn(signal: AbortSignal): Promise<ArrayBuffer> {
-  const response = await fetch(SOURCE_STBN_URL, { signal })
+async function fetchSourceStbn(url: string, signal: AbortSignal): Promise<ArrayBuffer> {
+  const response = await fetch(url, { signal })
   if (!response.ok) throw new Error(`[CesiumEffects] source STBN: HTTP ${response.status}`)
   const buffer = await response.arrayBuffer()
   if (buffer.byteLength !== 128 * 128 * 64) {
@@ -156,6 +146,8 @@ export class AssetStore {
   haldClutFilm?: string
 
   private readonly context: CesiumPrivateContext
+  private readonly assetRoot: string
+  private readonly stbnUrl: string
   private readonly loadAbort = new AbortController()
   // EXR uploads are owned immediately, before the four/five-texture source commits.
   private readonly pendingTextures = new Set<CesiumTexture | CesiumTexture3D>()
@@ -164,8 +156,25 @@ export class AssetStore {
   private readonly releaseAttempts = new WeakSet<CesiumTexture | CesiumTexture3D>()
   private destroyed = false
 
-  constructor(context: CesiumPrivateContext) {
+  constructor(context: CesiumPrivateContext, options: GeospatialAssetOptions = {}) {
     this.context = context
+    this.assetRoot = resolveAssetRoot(options.assetBaseUrl)
+    this.stbnUrl = options.stbnUrl ?? SOURCE_STBN_URL
+  }
+
+  private async fetchAsset(path: string): Promise<Response> {
+    const response = await fetch(`${this.assetRoot}/${path}`, { signal: this.loadAbort.signal })
+    if (!response.ok) throw new Error(`[CesiumEffects] asset ${path}: HTTP ${response.status}`)
+    return response
+  }
+
+  private async fetchChecked(path: string, byteLength: number): Promise<ArrayBuffer> {
+    const response = await this.fetchAsset(path)
+    const buffer = await response.arrayBuffer()
+    if (buffer.byteLength !== byteLength) {
+      throw new Error(`[CesiumEffects] asset ${path}: ${buffer.byteLength} != ${byteLength}`)
+    }
+    return buffer
   }
 
   async loadAtmosphere({ includeStars = true }: { includeStars?: boolean } = {}): Promise<void> {
@@ -212,7 +221,7 @@ export class AssetStore {
   }
 
   async loadStars(): Promise<void> {
-    const buffer = await fetchChecked('atmosphere/stars.bin', 90960, this.loadAbort.signal)
+    const buffer = await this.fetchChecked('atmosphere/stars.bin', 90960)
     this.assertAlive()
     this.stars = buffer
   }
@@ -290,7 +299,7 @@ export class AssetStore {
     ] as const
     await Promise.all(
       entries.filter(([name]) => !combinedScattering || name !== 'single-mie').map(async ([name, file, byteLength]) => {
-        const buffer = await fetchChecked(`${root}/${file}`, byteLength, this.loadAbort.signal)
+        const buffer = await this.fetchChecked(`${root}/${file}`, byteLength)
         this.assertAlive()
         this.generatorBaselineBuffers.set(name, buffer)
       })
@@ -334,8 +343,7 @@ export class AssetStore {
   /** Loads the exact HDRI used by storybook/src/effects/LensFlare-Basic.tsx. */
   async loadLensFlareHdri(): Promise<void> {
     const path = 'hdri/wooden_lounge_4k.hdr'
-    const response = await fetch(`${ROOT}/${path}`, { signal: this.loadAbort.signal })
-    if (!response.ok) throw new Error(`[CesiumEffects] asset ${path}: HTTP ${response.status}`)
+    const response = await this.fetchAsset(path)
     const parsed = decodeSourceHDR(await response.arrayBuffer())
     const parsedData = parsed.data as unknown
     if (
@@ -501,7 +509,7 @@ export class AssetStore {
     pixelFormat: PixelFormat = PixelFormat.RGBA,
     expandToFloat = false
   ): Promise<void> {
-    const buffer = await fetchChecked(path, byteLength, this.loadAbort.signal)
+    const buffer = await this.fetchChecked(path, byteLength)
     this.assertAlive()
     this.binaryBuffers.set(name, buffer)
     this.textures.set(
@@ -531,7 +539,7 @@ export class AssetStore {
     width: number,
     height: number
   ): Promise<void> {
-    const buffer = await fetchChecked(path, byteLength, this.loadAbort.signal)
+    const buffer = await this.fetchChecked(path, byteLength)
     this.assertAlive()
     this.binaryBuffers.set(name, buffer)
     this.textures.set(
@@ -553,8 +561,7 @@ export class AssetStore {
     width: number,
     height: number
   ): Promise<CesiumTexture> {
-    const response = await fetch(`${ROOT}/${path}`, { signal: this.loadAbort.signal })
-    if (!response.ok) throw new Error(`[CesiumEffects] asset ${path}: HTTP ${response.status}`)
+    const response = await this.fetchAsset(path)
     const parsed = decodeSourceEXR(await response.arrayBuffer())
     if (parsed.width !== width || parsed.height !== height) {
       throw new Error(
@@ -582,8 +589,7 @@ export class AssetStore {
     height: number,
     depth: number
   ): Promise<CesiumTexture3D> {
-    const response = await fetch(`${ROOT}/${path}`, { signal: this.loadAbort.signal })
-    if (!response.ok) throw new Error(`[CesiumEffects] asset ${path}: HTTP ${response.status}`)
+    const response = await this.fetchAsset(path)
     const parsed = decodeSourceEXR(await response.arrayBuffer())
     if (
       parsed.width !== width ||
@@ -618,7 +624,7 @@ export class AssetStore {
     byteLength: number,
     dimensions: BinaryTexture3D
   ): Promise<void> {
-    const buffer = await fetchChecked(path, byteLength, this.loadAbort.signal)
+    const buffer = await this.fetchChecked(path, byteLength)
     this.assertAlive()
     this.binaryBuffers.set(name, buffer)
     this.textures.set(
@@ -649,7 +655,7 @@ export class AssetStore {
     depth: number,
     repeat: boolean
   ): Promise<void> {
-    const buffer = await fetchChecked(path, byteLength, this.loadAbort.signal)
+    const buffer = await this.fetchChecked(path, byteLength)
     this.assertAlive()
     this.textures.set(
       name,
@@ -666,7 +672,7 @@ export class AssetStore {
   }
 
   private async loadSourceStbn(): Promise<void> {
-    const buffer = await fetchSourceStbn(this.loadAbort.signal)
+    const buffer = await fetchSourceStbn(this.stbnUrl, this.loadAbort.signal)
     this.assertAlive()
     this.textures.set(
       'stbn',
@@ -703,7 +709,7 @@ export class AssetStore {
     pixelFormat: PixelFormat,
     nearest = false
   ): Promise<void> {
-    const buffer = await fetchChecked(path, byteLength, this.loadAbort.signal)
+    const buffer = await this.fetchChecked(path, byteLength)
     this.assertAlive()
     this.textures.set(
       name,
@@ -720,8 +726,7 @@ export class AssetStore {
   }
 
   private async loadImage(name: string, path: string, repeat: boolean, width: number, height: number): Promise<void> {
-    const response = await fetch(`${ROOT}/${path}`, { signal: this.loadAbort.signal })
-    if (!response.ok) throw new Error(`[CesiumEffects] asset ${path}: HTTP ${response.status}`)
+    const response = await this.fetchAsset(path)
     const image = await createImageBitmap(await response.blob(), {
       // Source TextureLoader uses an HTML image with flipY=true. WebGL ignores
       // UNPACK_FLIP_Y_WEBGL for ImageBitmap: own the single flip at decode time.

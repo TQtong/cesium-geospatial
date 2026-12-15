@@ -759,6 +759,7 @@ button:disabled {
   .top nav {
     font-size: 13px;
     gap: 16px;
+    white-space: nowrap;
   }
   .top nav .key-link,
   .top nav a:first-child {
@@ -851,6 +852,21 @@ button:disabled {
   }
   .access {
     padding: 16px;
+  }
+}
+@media (max-width: 405px) {
+  .top nav .reference {
+    display: none;
+  }
+  .topline .brand {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .topline .brand svg {
+    width: 26px;
+  }
+  .top nav {
+    gap: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

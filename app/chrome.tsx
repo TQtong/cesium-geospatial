@@ -26,14 +26,17 @@ export function Brand() {
   )
 }
 
-export function Header({ docs = false }: { docs?: boolean }) {
+export function Header({ docs = false, sdk = false }: { docs?: boolean; sdk?: boolean }) {
   return (
-    <header className={docs ? 'top paper' : 'top'}>
+    <header className={docs || sdk ? 'top paper' : 'top'}>
       <div className="wrap topline">
         <Brand />
         <nav aria-label="主导航">
-          <Link href="/#examples" aria-current={!docs ? 'page' : undefined}>
+          <Link href="/#examples" aria-current={!docs && !sdk ? 'page' : undefined}>
             案例库
+          </Link>
+          <Link href="/sdk" aria-current={sdk ? 'page' : undefined}>
+            SDK 文档
           </Link>
           <Link href="/docs" aria-current={docs ? 'page' : undefined}>
             使用指南
@@ -64,6 +67,7 @@ export function Footer() {
       <div className="wrap">
         <Brand />
         <div>
+          <Link href="/sdk">SDK 文档</Link>{'　'}
           渲染算法与部分封面参考{' '}
           <a href={reference} target="_blank" rel="noreferrer">
             three-geospatial

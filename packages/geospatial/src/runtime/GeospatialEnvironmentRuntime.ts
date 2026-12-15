@@ -1,10 +1,11 @@
 import { Cartesian3, JulianDate } from 'cesium'
-import type { Viewer } from 'cesium'
+import type { Scene, Viewer } from 'cesium'
 
 import { AssetStore } from '../assets/AssetStore'
 import { SourcePrecomputedTexturesGenerator } from '../atmosphere/SourcePrecomputedTexturesGenerator'
 import {
   CesiumFrameGateway,
+  assertCesiumPrivateBridge,
   getCesiumContext,
   inspectCapabilities
 } from '../bridge/cesium-1.133'
@@ -38,6 +39,7 @@ import type {
   CloudParameters,
   ColorGradingParameters,
   DebugView,
+  GeospatialAssetOptions,
   GeospatialEnvironmentOptions,
   GeospatialEnvironmentRuntime,
   GeospatialRecoveryState,
@@ -143,12 +145,19 @@ function sourceCloudToneMappingEnabled(clouds: CloudParameters): boolean {
   )
 }
 
+// Reserve the scene before asset loading. Two overlapping mounts must never
+// install competing execute/copy wrappers on the same post-process collection.
+const owners = new WeakMap<Scene, RuntimeImpl>()
+
 class RuntimeImpl implements GeospatialEnvironmentRuntime {
   readonly viewer: Viewer
   readonly ready: Promise<void>
   readonly diagnostics: RuntimeDiagnostics
 
   private readonly settings: FrameGraphSettings
+  private readonly scene: Scene
+  private readonly assetOptions: GeospatialAssetOptions
+  private readonly cloudResources: boolean
   private assets?: AssetStore
   private graph?: FrameGraphContract
   private gateway?: CesiumFrameGateway
@@ -166,6 +175,10 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
 
   constructor(viewer: Viewer, options: GeospatialEnvironmentOptions) {
     this.viewer = viewer
+    this.scene = viewer.scene
+    const { assetBaseUrl, stbnUrl, clutBaseUrl } = options
+    this.assetOptions = { assetBaseUrl, stbnUrl, clutBaseUrl }
+    this.cloudResources = options.clouds?.enabled === true
     const postDefaults = SOURCE_POST_PROCESS_PARAMETER_SNAPSHOT
     const date = options.celestialTime?.utc ?? new Date('2025-01-01T09:00:00Z')
     const isLutCase = /^(07|08|09|10|11)-lut-/u.test(options.caseId)
@@ -262,6 +275,7 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
     const s = this.settings
     return {
       options: {
+        ...this.assetOptions,
         caseId: s.caseId, strict: s.strict,
         atmosphere: { ...s.atmosphere, groundAlbedo: [...s.atmosphere.groundAlbedo] },
         clouds: resolveCloudParameters(s.clouds), qualityPreset: s.qualityPreset,
@@ -293,6 +307,9 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
   }
 
   setCloudParameters(parameters: Partial<Omit<CloudParameters, 'layers'>>): void {
+    if (this.settings.caseId === 'environment' && parameters.enabled && !this.cloudResources) {
+      throw new Error('[CesiumEffects] Reattach with clouds enabled to load cloud resources.')
+    }
     const previousEnabled = this.settings.clouds.enabled
     const previousResolutionScale = this.settings.clouds.resolutionScale
     const previousToneMapping = sourceCloudToneMappingEnabled(this.settings.clouds)
@@ -425,7 +442,9 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
       this.settings.colorGrading.film === film && this.settings.colorGrading.enabled
     let unpublished: Awaited<ReturnType<typeof loadSourceHaldClut>>['texture'] | undefined
     try {
-      const result = await loadSourceHaldClut(getCesiumContext(this.viewer.scene), film, this.initializationAbort.signal)
+      const result = await loadSourceHaldClut(
+        getCesiumContext(this.scene), film, this.initializationAbort.signal, this.assetOptions.clutBaseUrl
+      )
       unpublished = result.texture
       if (!isCurrent()) return
       assets.replace('hald-clut', result.texture)
@@ -555,6 +574,10 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
     this.attemptCleanup('gateway', () => gateway?.destroy())
     this.attemptCleanup('graph', () => graph?.destroy())
     this.attemptCleanup('assets', () => assets?.destroy())
+    if (owners.get(this.scene) === this) owners.delete(this.scene)
+    if (gateway != null && !this.scene.isDestroyed()) {
+      this.attemptCleanup('request-render', () => this.scene.requestRender())
+    }
   }
 
   private attemptCleanup(owner: string, action: () => void): void {
@@ -569,7 +592,10 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
 
   private async initialize(): Promise<void> {
     this.assertInitializing()
-    const scene = this.viewer.scene
+    const scene = this.scene
+    if (owners.has(scene)) throw new Error('[CesiumEffects] Scene already has a geospatial runtime.')
+    assertCesiumPrivateBridge(scene)
+    owners.set(scene, this)
     const context = getCesiumContext(scene)
     const capabilityReport = inspectCapabilities(context, this.settings.clouds.enabled
       ? Math.max(256, this.settings.clouds.shadowMapSize, this.settings.clouds.shadowCascadeCount)
@@ -580,7 +606,7 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
         `[CesiumEffects] capability gate failed: ${capabilityReport.failures.join(', ')}`
       )
     }
-    const assets = new AssetStore(context)
+    const assets = new AssetStore(context, this.assetOptions)
     this.assets = assets
     try {
       // Building-block stories generate their procedural textures directly;
@@ -860,10 +886,14 @@ class RuntimeImpl implements GeospatialEnvironmentRuntime {
   }
 }
 
-export function createGeospatialEnvironmentRuntime(
+export async function createGeospatialEnvironmentRuntime(
   viewer: Viewer,
   options: GeospatialEnvironmentOptions
 ): Promise<GeospatialEnvironmentRuntime> {
+  if (viewer == null || typeof viewer.isDestroyed !== 'function' || viewer.isDestroyed() || !viewer.scene) {
+    throw new TypeError('[CesiumEffects] A live Cesium Viewer is required.')
+  }
   const runtime = new RuntimeImpl(viewer, options)
-  return runtime.ready.then(() => runtime)
+  await runtime.ready
+  return runtime
 }

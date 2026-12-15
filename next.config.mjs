@@ -6,12 +6,16 @@ const config = {
   ...(pagesBuild && { output: 'export', trailingSlash: true }),
   devIndicators: false,
   poweredByHeader: false,
+  env: {
+    VITE_STBN_URL: process.env.VITE_STBN_URL || '',
+    VITE_THREE_GEOSPATIAL_CLUT_ROOT: process.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT || ''
+  },
   allowedDevOrigins: ['127.0.0.1'],
   webpack(config, { isServer }) {
     // Only the browser imports the renderer, after the script in Scene.boot loads.
     // The server generates routes from the lightweight scenario catalog.
     if (isServer) {
-      config.resolve.alias['@cesium-geospatial/core$'] = false
+      config.resolve.alias['cesium-geospatial/react$'] = false
     } else {
       config.externals.push({ cesium: 'window Cesium' })
     }

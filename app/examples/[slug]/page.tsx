@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ChevronLeft, ChevronRight, CodeXml, KeyRound } from 'lucide-react'
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, CodeXml, KeyRound } from 'lucide-react'
 import { catalog } from '../../data'
 import Scene from './scene'
 import './scene.css'
@@ -43,6 +43,10 @@ export default async function ExamplePage({ params }: Route) {
               <KeyRound size={16} />
             </Link>
           )}
+          <Link href={'/sdk?case=' + item.slug + '#examples'} aria-label="SDK 接入代码" title="SDK 接入代码">
+            <BookOpen size={17} />
+            <span>SDK 接入</span>
+          </Link>
           <a href={item.source} target="_blank" rel="noreferrer" title="参考源码">
             <CodeXml size={18} />
             <span>参考源码</span>

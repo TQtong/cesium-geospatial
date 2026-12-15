@@ -111,7 +111,12 @@ geospatialDistance = length(v_positionEC);
 geospatialAlbedo = finalColor;
 geospatialEmissive = vec4(0.0);
 geospatialSpecular = vec4(0.04, 0.04, 0.04, 1.0);
-out_FragColor = vec4(packNormalToVec2(normalize(v_normalEC)), 1.0, 0.0);
+#ifdef GEOSPATIAL_TERRAIN_FACE_NORMAL
+vec3 geospatialNormal = cross(dFdx(v_positionEC), dFdy(v_positionEC));
+#else
+vec3 geospatialNormal = v_normalEC;
+#endif
+out_FragColor = vec4(packNormalToVec2(normalize(geospatialNormal)), 1.0, 0.0);
 `
 
 const SOURCE_GBUFFER_STORY_OUTPUT = /* glsl */ `
@@ -263,7 +268,8 @@ export class PvsGBufferPass {
     private readonly sourceStandardInputs = false,
     private readonly sourceShadowNormalBias: () => number = () => 0,
     private readonly sourceRgbNormalClear?: Color,
-    private readonly sourceTileColors = false
+    private readonly sourceTileColors = false,
+    private readonly allowTerrainFaceNormals = false
   ) {
     this.scene = scene
     this.context = getCesiumContext(scene)
@@ -389,7 +395,7 @@ export class PvsGBufferPass {
       if (!this.unsupportedCommands.includes(label)) this.unsupportedCommands.push(label)
       return undefined
     }
-    const globeNormalSource = getCesiumGlobeNormalSource(this.scene, command)
+    const globeNormalSource = getCesiumGlobeNormalSource(this.scene, command, this.allowTerrainFaceNormals)
     if (globeNormalSource === 'unsupported') {
       const label = `Globe#${shaderProgram.id}: terrain mesh has no vertex normals (${describeCesiumGlobeNormalFailure(command)})`
       if (!this.unsupportedCommands.includes(label)) this.unsupportedCommands.push(label)
@@ -437,6 +443,7 @@ export class PvsGBufferPass {
         if (!this.unsupportedCommands.includes(label)) this.unsupportedCommands.push(label)
         return undefined
       }
+      if (globeNormalSource === 'face') fragmentShaderSource.defines.push('GEOSPATIAL_TERRAIN_FACE_NORMAL')
       derivedShader = shaderCache.createDerivedShaderProgram(shaderProgram, key, {
         vertexShaderSource,
         fragmentShaderSource,

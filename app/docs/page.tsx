@@ -14,7 +14,7 @@ export default function Docs() {
             ['intro', '快速开始'],
             ['controls', '场景操作'],
             ['keys', '访问凭证'],
-            ['modules', '开发接入'],
+            ['modules', 'SDK 与本地开发'],
             ['credits', '资源与署名']
           ].map(([id, name]) => (
             <a href={'#' + id} key={id}>
@@ -61,10 +61,14 @@ export default function Docs() {
             加载资源时会将凭证发给相应服务商。在线服务按各自条款计费。
           </p>
           <AccessForm />
-          <h2 id="modules">开发接入</h2>
+          <h2 id="modules">SDK 与本地开发</h2>
           <p>
-            Vite 将 Cesium 渲染核心、GLSL、场景参数与 React 控件编译为独立模块。Next.js
-            负责案例库、文档和每个案例的独立地址。开发环境运行以下命令。
+            已经有 CesiumJS 1.133.1 Viewer 时，安装 <code>cesium-geospatial</code> 即可接入大气、星空和体积云。
+            <Link href="/sdk">查看 SDK 文档与可复制的接入代码</Link>，或
+            <Link href="/sdk#examples">按案例生成独立运行示例</Link>。
+          </p>
+          <p>
+            如需修改案例网站或渲染库，克隆项目并拉取 Git LFS 资源后，在项目根目录运行以下命令。
           </p>
           <pre>
             <code>{'npm ci\nnpm run dev'}</code>

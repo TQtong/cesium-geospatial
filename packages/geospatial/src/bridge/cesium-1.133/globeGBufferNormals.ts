@@ -2,7 +2,7 @@ import { EllipsoidTerrainProvider } from 'cesium'
 import { Pass, ShaderSource } from './privateExports'
 import type { CesiumScenePrivate } from './privateTypes'
 
-export type GlobeNormalSource = 'none' | 'terrain' | 'ellipsoid' | 'constant-height-fill' | 'unsupported'
+export type GlobeNormalSource = 'none' | 'terrain' | 'ellipsoid' | 'constant-height-fill' | 'face' | 'unsupported'
 
 /** Resource-free shape diagnostic; never includes provider URLs or credentials. */
 export function describeCesiumGlobeNormalFailure(command: any): string {
@@ -17,7 +17,8 @@ export function describeCesiumGlobeNormalFailure(command: any): string {
 /** Read the actual drawn mesh, including Cesium's temporary fill mesh. */
 export function getCesiumGlobeNormalSource(
   scene: CesiumScenePrivate,
-  command: any
+  command: any,
+  allowFaceNormals = false
 ): GlobeNormalSource {
   if (command.pass !== Pass.GLOBE) return 'none'
   const surface = command.owner?.data
@@ -37,7 +38,9 @@ export function getCesiumGlobeNormalSource(
     encoding?.hasVertexNormals === false &&
     scene.globe?.terrainProvider instanceof EllipsoidTerrainProvider
   ) return 'ellipsoid'
-  // A non-flat terrain without normal data must not silently use ellipsoid-up.
+  // Host terrain providers may supply only heights. Derive the actual face
+  // normal from the rasterized mesh instead of substituting ellipsoid-up.
+  if (allowFaceNormals && encoding?.hasVertexNormals === false) return 'face'
   return 'unsupported'
 }
 
@@ -50,7 +53,7 @@ export function createCesiumGlobeGBufferVertexShader(
   original: any,
   normalSource: GlobeNormalSource
 ): any {
-  if (normalSource === 'none') return original
+  if (normalSource === 'none' || normalSource === 'face') return original
   if (normalSource === 'unsupported') {
     throw new Error('[CesiumEffects] Globe GBuffer requires terrain vertex normals.')
   }

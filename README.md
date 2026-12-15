@@ -6,7 +6,7 @@
 
 **Atmospheric scattering, star fields and volumetric clouds in CesiumJS**
 
-[**Live gallery**](https://tqtong.github.io/cesium-geospatial/) · [33 examples and source](docs/examples.md) · [Setup](docs/setup.md) · [v0.1.0](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [简体中文](README.zh-CN.md)
+[**Live gallery**](https://tqtong.github.io/cesium-geospatial/) · [SDK guide](https://tqtong.github.io/cesium-geospatial/sdk/) · [npm](https://www.npmjs.com/package/cesium-geospatial) · [33 examples and source](docs/examples.md) · [Setup](docs/setup.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -19,6 +19,27 @@
 **Cesium Geospatial would not exist without** [three **Geospatial**](https://github.com/takram-design-engineering/three-geospatial).
 
 Thank you to Shota Matsuda and every contributor to three **Geospatial**. Your open source shaders, algorithms and working examples made this CesiumJS port possible.
+
+## Add a sky to an existing Viewer
+
+The ESM SDK requires **CesiumJS 1.133.1** and a WebGL2 browser on HTTPS or localhost. React is optional.
+
+```sh
+npm install --save-exact cesium@1.133.1 cesium-geospatial@0.2.0
+```
+
+If the registry returns 404, install the [release tarball](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.2.0) with `npm install https://github.com/TQtong/cesium-geospatial/releases/download/v0.2.0/cesium-geospatial-0.2.0.tgz`.
+
+With your Cesium `viewer` running, add atmosphere and stars without changing the camera or clock.
+
+```js
+import { attachGeospatial } from 'cesium-geospatial'
+
+const sky = await attachGeospatial(viewer)
+sky.setAtmosphereParameters({ exposure: 8 })
+```
+
+Use one runtime per scene. It takes over post-processing until you call `sky.destroy()`. Do this before `viewer.destroy()`. Textures load from the project’s GitHub Pages site by default. See the [SDK guide](packages/geospatial/README.md) for self-hosting, optional clouds and STBN restrictions, standalone examples and React 19.
 
 ## Explore the scenes
 
@@ -58,10 +79,10 @@ Open [localhost:3000](http://localhost:3000/). If you prefer a ZIP, download [v0
 
 For a first edit, change `coverage: 0.3` to `coverage: 0.6` in [example 27](packages/geospatial/src/scenarios/27-clouds-basic.ts). Once Vite rebuilds, reload the [local scene](http://localhost:3000/examples/27-clouds-basic). The **Clouds** panel now starts at **0.60**. Restore the original value after the experiment.
 
-The project grew out of EffectList in `cesium-app`. The site uses `@cesium-geospatial/core` from this npm workspace. Both packages are private.
+The project grew out of EffectList in `cesium-app`. The private gallery app uses the [`cesium-geospatial` SDK](packages/geospatial) from the same npm workspace.
 
 - [Next.js and React](app) serve the gallery. The [scene loader](app/examples/%5Bslug%5D/scene.tsx) loads Cesium before importing the rendering library.
-- [Vite](vite.config.ts) builds the [TypeScript library](packages/geospatial/src/library.ts). The [Cesium bridge](packages/geospatial/src/bridge/cesium-1.133) handles engine-specific calls.
+- [Vite](vite.config.ts) builds the [TypeScript SDK](packages/geospatial/src/index.ts), [examples](packages/geospatial/src/examples.ts) and [React component](packages/geospatial/src/library.ts). The [Cesium bridge](packages/geospatial/src/bridge/cesium-1.133) handles engine-specific calls.
 - The [WebGL2 port](packages/geospatial/src/scenarios) runs without Three.js and follows [three-geospatial at b012ad06](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4). Each scenario’s `sourceFile` points to its upstream Story.
 
 [Build and deploy](docs/setup.md#build-and-deploy) · [Changes](CHANGELOG.md) · [Report a problem](https://github.com/TQtong/cesium-geospatial/issues)

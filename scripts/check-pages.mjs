@@ -3,7 +3,7 @@ import { access, readFile, stat } from 'node:fs/promises'
 import { catalog } from '../app/data.ts'
 
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '')
-const pages = ['/', '/docs/', ...catalog.map(({ slug }) => `/examples/${slug}/`)]
+const pages = ['/', '/docs/', '/sdk/', ...catalog.map(({ slug }) => `/examples/${slug}/`)]
 const resources = new Set([
   'cesium/Cesium.js',
   'cesium/Widgets/widgets.css',
@@ -16,6 +16,11 @@ const resources = new Set([
 for (const route of pages) {
   const html = await readFile('out' + route + 'index.html', 'utf8')
   await access('out' + route + 'index.txt')
+  if (route === '/sdk/') {
+    assert.ok(html.includes('cesium-geospatial') && html.includes('attachGeospatial'), 'SDK quickstart missing')
+  } else {
+    assert.ok(html.includes('href="' + base + '/sdk/'), route + ' must link to the SDK guide')
+  }
   for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
     assert.ok(url.startsWith(base + '/'), `${route} points outside the site: ${url}`)
     const path = decodeURIComponent(url.slice(base.length + 1).split(/[?#]/)[0])

@@ -1,6 +1,6 @@
 {
-  "name": "cesium-geospatial",
-  "version": "0.1.0",
+  "name": "cesium-geospatial-site",
+  "version": "0.2.0",
   "description": "33 interactive CesiumJS and WebGL2 examples for atmospheric scattering, volumetric clouds, stars and 3D Tiles.",
   "license": "MIT",
   "repository": {
@@ -21,28 +21,35 @@
   ],
   "scripts": {
     "setup": "node scripts/prepare.mjs",
-    "build:lib": "vite build",
+    "build:lib": "vite build && node scripts/sdk-types.mjs && node scripts/sdk-notices.mjs",
+    "pack:sdk": "npm pack --workspace cesium-geospatial",
+    "test:sdk": "npm run build:lib && node --test tests/sdk/*.test.mjs",
+    "test:webgl": "node tests/sdk/webgl.mjs",
+    "test:guide": "node tests/sdk/guide.mjs",
     "predev": "npm run setup && npm run build:lib",
     "dev": "concurrently -k -n library,site \"vite build --watch\" \"next dev --webpack\"",
-    "build": "npm run setup && npm run typecheck:lib && npm run build:lib && next build --webpack",
+    "build": "npm run setup && npm run build:lib && next build --webpack",
     "start": "next start",
     "typecheck:lib": "tsc --noEmit -p packages/geospatial/tsconfig.json",
-    "typecheck": "npm run typecheck:lib && tsc --noEmit",
+    "typecheck": "node scripts/sdk-types.mjs && tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@cesium-geospatial/core": "*",
+    "@cesium/widgets": "13.1.1",
+    "@fontsource-variable/manrope": "^5.2.6",
+    "cesium": "1.133.1",
+    "cesium-geospatial": "*",
+    "lucide-react": "^0.577.0",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "lucide-react": "^0.577.0",
-    "@fontsource-variable/manrope": "^5.2.6"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "concurrently": "^9.2.1",
+    "playwright": "1.66.0",
     "tsx": "^4.21.0",
     "typescript": "~5.9.3",
     "vite": "8.4.3"

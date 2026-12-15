@@ -394,10 +394,15 @@ void main() {
       this.passNames.push('source-cloud-scene-depth', 'source-lens-agx-dither')
     }
     const atmosphereTiles = /^(19|20)-atmosphere-tiles-/u.test(settings.caseId)
-    const projection = (): Matrix4 => atmosphereTiles || settings.caseId === '30-clouds-vanilla' || /^(31|32|33)-clouds-tiles-/u.test(settings.caseId)
+    // A host Viewer can use logarithmic depth and multiple clipped frustums.
+    // Reconstruct against its full camera using the G-buffer's eye distances.
+    const sdkClouds = settings.caseId === 'environment' && settings.clouds.enabled
+    const useFullCamera = settings.caseId === 'environment' || atmosphereTiles ||
+      settings.caseId === '30-clouds-vanilla' || /^(31|32|33)-clouds-tiles-/u.test(settings.caseId)
+    const projection = (): Matrix4 => useFullCamera
       ? scene.camera.frustum.projectionMatrix
       : getCesiumUniformState(context).projection
-    const inverseProjection = (): Matrix4 => atmosphereTiles || settings.caseId === '30-clouds-vanilla' || /^(31|32|33)-clouds-tiles-/u.test(settings.caseId)
+    const inverseProjection = (): Matrix4 => useFullCamera
       ? Matrix4.inverse(scene.camera.frustum.projectionMatrix, this.fullCameraInverseProjection)
       : getCesiumUniformState(context).inverseProjection
     this.cloudOffsets = createSourceCloudOffsets(settings.clouds)
@@ -409,9 +414,10 @@ void main() {
       settings.caseId === '30-clouds-vanilla'
         ? new Color(SOURCE_TILES_NORMAL_CLEAR.x, SOURCE_TILES_NORMAL_CLEAR.y, SOURCE_TILES_NORMAL_CLEAR.z, SOURCE_TILES_NORMAL_CLEAR.w)
         : undefined,
-      /^(19|20)-atmosphere-tiles-|^(31|32|33)-clouds-tiles-/u.test(settings.caseId))
+      /^(19|20)-atmosphere-tiles-|^(31|32|33)-clouds-tiles-/u.test(settings.caseId),
+      settings.caseId === 'environment')
     this.sourceCloudSceneDepth = /^(31|32|33)-clouds-tiles-/u.test(settings.caseId) ? new SourceSceneDepthPass(scene,
-      texture => this.gbuffer.getSourceTileColorTexture(texture)) : settings.caseId === '30-clouds-vanilla' ? new FullscreenPass({
+      texture => this.gbuffer.getSourceTileColorTexture(texture)) : sdkClouds || settings.caseId === '30-clouds-vanilla' ? new FullscreenPass({
       name: 'source-cloud-scene-depth', fragmentShader: SOURCE_TILES_PROJECTED_DEPTH,
       pixelFormat: PixelFormat.RED, pixelDatatype: PixelDatatype.FLOAT, nearestSampling: true,
       uniforms: { distanceBuffer: () => this.gbuffer.distanceTexture,
@@ -440,7 +446,7 @@ void main() {
         ? new CloudPipeline(context, assets, settings.clouds, {
           shadowMaxFar: /^(27|28|29)-clouds-/u.test(settings.caseId) ? 1e5 : null,
           shadowFarScale: /^(31|32|33)-clouds-tiles-/u.test(settings.caseId) ? 0.25 : 1,
-          projectedSceneDepth: settings.caseId === '30-clouds-vanilla' || /^(31|32|33)-clouds-tiles-/u.test(settings.caseId)
+          projectedSceneDepth: this.sourceCloudSceneDepth != null
         })
       : undefined
     this.volumetricShape =
@@ -1766,7 +1772,8 @@ void main() { out_FragColor = texture(inputBuffer, v_textureCoordinates); }`
         ? clouds.enabled ? 'clouds-aerial' : 'aerial' : undefined,
       sourceVertexStage: this.settings.caseId === '30-clouds-vanilla' || /^(31|32|33)-clouds-tiles-/u.test(this.settings.caseId),
       projectedSceneDepth: this.settings.caseId === '30-clouds-vanilla' || /^(31|32|33)-clouds-tiles-/u.test(this.settings.caseId),
-      sceneDistance: this.settings.caseId === '12-atmosphere-lighting' ||
+      sceneDistance: this.settings.caseId === 'environment' ||
+        this.settings.caseId === '12-atmosphere-lighting' ||
         this.settings.caseId === '13-atmosphere-lighting-mask' ||
         this.settings.caseId === '14-atmosphere-origin-rebasing' ||
         this.settings.caseId === '15-atmosphere-vanilla' || this.settings.caseId === '29-clouds-origin-rebasing' ||
@@ -1841,6 +1848,7 @@ void main() { out_FragColor = texture(inputBuffer, v_textureCoordinates); }`
     if (this.settings.caseId === '15-atmosphere-vanilla') return SOURCE_VANILLA_LIGHT_SHADER
     const atmosphere = this.settings.atmosphere
     return createSourceAerialPerspectiveShader({
+      sceneDistance: this.settings.caseId === 'environment',
       perspectiveCamera: this.isPerspectiveCamera(),
       hasNormals: atmosphere.normals,
       lightingMask: false,
