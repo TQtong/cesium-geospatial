@@ -1,0 +1,22 @@
+{
+  "name": "@cesium-geospatial/core",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./src/library.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "cesium": "1.133.1",
+    "fflate": "0.8.2",
+    "motion-dom": "12.38.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}
