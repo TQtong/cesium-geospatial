@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "postprocessing",
+  "sourceVersion": "6.39.1",
+  "sourceBuildPath": "build/index.js",
+  "sourceBuildSha256": "e60a269a663f9cf4dcf8848a6571782dd9494ca7e84d6331c987cb4a984b3f9d",
+  "policy": "Use only the active shader paths selected by the pinned three-geospatial Story; adapt vertex varyings, sampler carriers and framebuffer scheduling for Cesium WebGL2 without changing equations, constants, sample counts or presets.",
+  "entries": [
+    {
+      "sourceSymbols": ["EffectComposer", "NormalPass"],
+      "targets": ["_shared/components/GeospatialCasePage.vue", "_shared/framegraph/EnvironmentFrameGraph.ts", "_shared/gbuffer/PvsGBufferPass.ts"],
+      "activePath": "Composer input/output sample requests are independent of the NormalPass nearest single-sample target; the helper upgrades its initial normal texture to HalfFloatType. Removing all EffectPasses promotes the still-enabled NormalPass to screen rather than showing scene color; its normal target is not drawn in that branch. Source cleanup can dispose/recreate stable depth while the Composer remains unchanged. Construction mutates renderer.autoClear; wrapper cleanup is not composer disposal. Carrier MSAA/normal owner, empty-effect output and depth lifecycle mapping remain incomplete."
+    },
+    {
+      "sourceSymbols": ["DepthMaskMaterial", "DepthTestStrategy", "ShaderPass", "ClearPass", "RenderPass"],
+      "targets": ["_shared/gbuffer/PvsLightingMaskPass.ts", "_shared/source-port/SourceLightingMaskShaders.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "LightingMask LessEqual compare keeps visible selection, but null input writes black onto a per-frame white clear; current carrier white-write, zero-selection sentinel and no-clear discard are incomplete"
+    },
+    {
+      "sourceSymbols": ["EffectPass", "EffectMaterial", "EffectShaderData", "integrateEffect"],
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/source-port/source-lens-composite-program.json", "_shared/source-port/SourceHaldClutShaders.ts", "_shared/framegraph/EnvironmentFrameGraph.ts"],
+      "activePath": "Source EffectPass grouping/sorted updates share one inputBuffer, with one alpha clamp and render per group; Vanilla 15/30 fuse Lens/Tone/Dither while React isolates Lens. Standalone Lens uses the original initialized EffectPass/r184 program including alpha clamp. Generic final Dither now includes source encoded-domain dithering and final alpha clamp; source Dither-only GPU comparisons pass. General target-selected output encoding, carrier split-target rounding, intermediate alpha and complete merged-pass adaptation remain incomplete"
+    },
+    {
+      "sourceSymbols": ["DownsamplingMaterial", "UpsamplingMaterial", "KawaseBlurMaterial", "MipmapBlurPass", "KawaseBlurPass", "CopyMaterial"],
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/source-port/postprocessing-6.39.1-lens-shaders.json", "_shared/effects/SourceLensFlarePipeline.ts"],
+      "activePath": "Lens uses raw initialized vertex/fragment strings and HalfFloat precision defines, original CopyMaterial opacity/linear output, source fullscreen triangles, 19 targets and A-B-A reuse. Per-material same-context GPU comparisons at 1280x720 and 641x359 are zero-difference after porting. Original dispatch/r184-prefixed chain replay matches all 21 retained outputs including final RGBA8 at both sizes. Source Environment/Canvas, independent MSAA, cross-device and GPU lifecycle remain unverified"
+    },
+    {
+      "sourceSymbols": ["EdgeDetectionMaterial", "SMAAWeightsMaterial", "SMAAEffect"],
+      "targets": ["_shared/source-port/SourcePostProcessShaders.ts", "_shared/source-port/source-smaa-programs.json", "_shared/framegraph/EnvironmentFrameGraph.ts", "_shared/assets/AssetStore.ts"],
+      "activePath": "SMAA MEDIUM/COLOR, eight orthogonal searches, linear input, RGBA8 edge/weight targets. Neighborhood now uses the original initialized EffectPass vertex/fragment programs, source triangle, REPLACE blend and alpha clamp. Same-input case 29 AgX/Linear and three diagnostic sizes match all three GPU stages. Edge/weights retain carrier programs; original clear/discard versus explicit no-edge writes and absent-owner lifecycle remain distinct contracts. Lookup binaries come from pinned PNG literals, including source search flipY. SMAA and Dither are separate source passes; whole-chain and cross-device equivalence remain unverified"
+    },
+    {
+      "sourceSymbols": ["LUT3DEffect", "LookupTexture", "RawImageData"],
+      "targets": ["_shared/source-port/SourceHaldClutShaders.ts", "_shared/effects/SourceHaldClut.ts"],
+      "activePath": "Story uses useTexture -> createHaldLookupTexture -> RawImageData/LookupTexture -> LUT3DEffect, not the nonexistent HaldCLUTLoader. Default byte 3D LUT has linear filtering, standard input domain and half-texel coordinates; image decode, GPU sampling and async owner equivalence remain unverified"
+    },
+    {
+      "sourceSymbols": ["Resolution"],
+      "targets": ["_shared/clouds/CloudPipeline.ts", "_shared/effects/SourceLensFlarePipeline.ts"],
+      "activePath": "Cloud effect size is round(base drawing-buffer size times resolutionScale) before quarter-resolution temporal raymarch. Lens default half-size and nested Kawase half-size use the original Resolution/setSize methods; the mip chain rounds each preceding level separately"
+    },
+    {
+      "sourceSymbols": ["Pass.fullscreenGeometry"],
+      "targets": ["_shared/framegraph/MrtFullscreenPass.ts", "_shared/bridge/cesium-1.133/SourceFullscreenTriangle.ts", "_shared/framegraph/FullscreenPass.ts"],
+      "activePath": "Original CloudsMaterial and all 21 Lens internal vertex stages plus its standalone EffectPass composite run on the source three-vertex fullscreen triangle [-1,-1,0; 3,-1,0; -1,3,0]. Borrowed Lens target commands retain geometry across resize and never release producer color attachments"
+    }
+  ]
+}

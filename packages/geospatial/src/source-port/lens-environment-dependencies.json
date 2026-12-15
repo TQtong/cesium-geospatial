@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "sourceLockSha256": "69fbae6ffe573cc1a9285332484181b30cc06281a88da8563b0d0f864a642b36",
+  "policy": "Test-only dependency oracle. Production uses pinned r184 CPU matrices and HDR decoder, with complete fixed-HDR decoded-byte equivalence to the source RGBELoader; it does not import the reference repository at runtime.",
+  "entries": [
+    {
+      "package": "@react-three/fiber",
+      "version": "9.6.1",
+      "path": "dist/events-b389eeca.esm.js",
+      "sha256": "dd92f7b70d669b7a0f3f4db35bcddd8f3aa9d10e2b2d76ddec63a7f041ef06d1"
+    },
+    {
+      "package": "three-stdlib",
+      "version": "2.36.1",
+      "path": "loaders/RGBELoader.js",
+      "sha256": "f40c6f2fb2ca13e4214204af32c6d9b06641c6b914a194e5438e349a7e703ae8"
+    }
+  ]
+}

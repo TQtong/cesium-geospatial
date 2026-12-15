@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "@react-three/postprocessing",
+  "sourceVersion": "3.0.4",
+  "sourceCommit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "sourceRoot": "three-geospatial/node_modules/@react-three/postprocessing",
+  "sourceLockPath": "pnpm-lock.yaml",
+  "sourceLockSha256": "69fbae6ffe573cc1a9285332484181b30cc06281a88da8563b0d0f864a642b36",
+  "sourceBuildPath": "dist/index.js",
+  "sourceBuildSha256": "f9955035a9fa6bb7559e6ff59ab27c7024e774039b007e4d6c763c60f5d08dc2",
+  "policy": "Preserve the EffectComposer defaults and per-Story overrides selected by the pinned three-geospatial render tree. Cesium may replace the renderer/FBO carrier, but it must not replace source multisampling, frame-buffer type or normal-pass ownership with a global setting.",
+  "lifecycleFixture": {
+    "scope": "Test-only React DOM development lifecycle, without StrictMode, using jsdom and a synthetic R3F host/renderer. These hashes cover the listed entry/runtime files, not the complete transitive dependency tree or GPU execution.",
+    "threeBuildFiles": {
+      "build/three.module.js": "61134198639a10885daf893fb29669ca26386e2a4cde76e8399f51e329f741f2",
+      "build/three.core.js": "368dc78835287709a48939e8eb9a7a61d0732098bdf916e56840d458aae9ccf3"
+    },
+    "packages": [
+      {
+        "name": "react", "version": "19.2.6",
+        "files": {
+          "index.js": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e",
+          "cjs/react.development.js": "766365d7c26eda5f6db4b4fdc4605305bd63c00725070d33885784d23de2d58d",
+          "jsx-runtime.js": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc",
+          "cjs/react-jsx-runtime.development.js": "dd50fd0db2fba44e0eee66243a45c81cfa3774cf41e4e6c0c080a601815c694d"
+        }
+      },
+      {
+        "name": "react-dom", "version": "19.2.6",
+        "files": {
+          "index.js": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505",
+          "client.js": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396",
+          "cjs/react-dom.development.js": "55b85961ccd93ab8d62333742f14bcf1e8dc0f90a70304762a8ce9719411e022",
+          "cjs/react-dom-client.development.js": "d27de6648360d44909aca6a3a93b9d306e6cad2d23913caf1b10cc39c896225b"
+        }
+      },
+      {
+        "name": "scheduler", "version": "0.27.0",
+        "files": {
+          "index.js": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb",
+          "cjs/scheduler.development.js": "646eb671c8585382baff16daf92fe16a4cdd10dcf1a363c58b2ae1f6bf3a2b8d"
+        }
+      },
+      {
+        "name": "jsdom", "version": "22.1.0",
+        "files": { "lib/api.js": "0653e655065e93d44d885b04a975c0bac3221513bfc7be0be0afd2a4cc99ff2e" }
+      },
+      {
+        "name": "react-merge-refs", "version": "3.0.2",
+        "files": { "dist/index.js": "d5c145d55ec02f5e4e218e6c016fcf76f556bf9924772b9910ec92bda54e2587" }
+      },
+      {
+        "name": "tiny-invariant", "version": "1.3.3",
+        "files": { "dist/tiny-invariant.cjs.js": "b99584319564d8f89c49a3ea346a204606619fc1ec869c411026a0e19e9478f4" }
+      }
+    ]
+  },
+  "entries": [
+    {
+      "sourcePath": "src/EffectComposer.tsx",
+      "sourceSha256": "d5eb50cfb46090aa26174a15c5bbba6ad2894313671683d7ed35e8f0e5ced28a",
+      "targets": [
+        "_shared/components/GeospatialCasePage.vue",
+        "_shared/framegraph/EnvironmentFrameGraph.ts",
+        "_shared/gbuffer/PvsGBufferPass.ts"
+      ],
+      "activePath": "React EffectComposer defaults multisampling to 8 and frameBufferType to HalfFloatType; optional NormalPass is a separate owner",
+      "adaptationStatus": "incomplete: GeospatialCasePage forces antialias=false and scene.msaaSamples=1, while custom FrameGraph targets have no per-scenario multisample/resolve plan"
+    }
+  ]
+}
