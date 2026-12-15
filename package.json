@@ -1,6 +1,15 @@
 {
   "name": "cesium-geospatial",
   "version": "0.1.0",
+  "description": "33 interactive CesiumJS and WebGL2 examples for atmospheric scattering, volumetric clouds, stars and 3D Tiles.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TQtong/cesium-geospatial.git"
+  },
+  "homepage": "https://github.com/TQtong/cesium-geospatial#readme",
+  "bugs": {
+    "url": "https://github.com/TQtong/cesium-geospatial/issues"
+  },
   "private": true,
   "type": "module",
   "engines": {

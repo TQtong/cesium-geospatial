@@ -1,6 +1,16 @@
 {
   "name": "@cesium-geospatial/core",
   "version": "0.1.0",
+  "description": "CesiumJS rendering passes, GLSL shaders and React controls for Cesium Geospatial.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TQtong/cesium-geospatial.git",
+    "directory": "packages/geospatial"
+  },
+  "homepage": "https://github.com/TQtong/cesium-geospatial#readme",
+  "bugs": {
+    "url": "https://github.com/TQtong/cesium-geospatial/issues"
+  },
   "type": "module",
   "private": true,
   "exports": {
