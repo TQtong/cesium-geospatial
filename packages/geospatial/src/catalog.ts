@@ -19,6 +19,7 @@ import scene18 from './scenarios/18-stars-basic'
 import scene19 from './scenarios/19-atmosphere-tiles-manhattan'
 import scene20 from './scenarios/20-atmosphere-tiles-fuji'
 import scene21 from './scenarios/21-clouds-minimal'
+import scene22 from './scenarios/22-cloud-local-weather'
 
 export const scenarios = [
   scene01,
@@ -41,5 +42,6 @@ export const scenarios = [
   scene18,
   scene19,
   scene20,
-  scene21
+  scene21,
+  scene22
 ]
