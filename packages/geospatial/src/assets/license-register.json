@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "three-geospatial-mit",
+      "status": "approved",
+      "name": "three-geospatial",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2024 Shota Matsuda",
+      "sourceUrl": "https://github.com/takram-design-engineering/three-geospatial",
+      "sourceEvidence": ["LICENSE at pinned commit b012ad06d858fc035d88aacfd73f092f93c994e4"],
+      "appliesTo": ["vendored source shaders", "atmosphere and cloud assets"]
+    },
+    {
+      "id": "three-js-r184-mit",
+      "status": "approved",
+      "name": "three.js r184 shader reference",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2010-2026 three.js authors",
+      "sourceUrl": "https://github.com/mrdoob/three.js/tree/r184",
+      "sourceEvidence": ["LICENSE and shader chunks in three.js r184"],
+      "appliesTo": ["tone mapping", "color transfer", "PBR shader reference", "standalone EXR/HDR codec and half conversion source ports; original TinyEXR/OpenEXR notices retained in SourceEXRDecode.js"]
+    },
+    {
+      "id": "float16-3.9.3-mit",
+      "status": "approved",
+      "name": "@petamoriken/float16 3.9.3 converter",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2017-2025 Kenta Moriuchi",
+      "sourceUrl": "https://github.com/petamoriken/float16",
+      "sourceEvidence": ["Pinned reference package 3.9.3 LICENSE; full text in _shared/source-port/codecs/FLOAT16-LICENSE.txt"],
+      "appliesTo": ["SourceBinary16.js numeric converter"]
+    },
+    {
+      "id": "fflate-0.8.2-mit",
+      "status": "approved",
+      "name": "fflate 0.8.2",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2023 Arjun Barrett",
+      "sourceUrl": "https://github.com/101arrowz/fflate",
+      "sourceEvidence": ["node_modules/fflate/LICENSE; dependency fixed to source codec version 0.8.2"],
+      "appliesTo": ["Independent EXR compression/decompression, no Three runtime"]
+    },
+    {
+      "id": "postprocessing-6.39.1-zlib",
+      "status": "approved",
+      "name": "postprocessing 6.39.1",
+      "licenseExpression": "Zlib",
+      "attribution": "Copyright (c) 2015 Raoul van Rüschen",
+      "sourceUrl": "https://github.com/pmndrs/postprocessing",
+      "sourceEvidence": ["LICENSE.md in postprocessing 6.39.1"],
+      "appliesTo": ["lens flare pass topology and shader reference", "SMAA embedded PNG extraction, captured original SMAA vertex/fragment programs and browser comparison fixtures; original SMAA MIT attribution also retained"]
+    },
+    {
+      "id": "bruneton-atmosphere-bsd-3-clause",
+      "status": "approved",
+      "name": "Precomputed Atmospheric Scattering",
+      "licenseExpression": "BSD-3-Clause",
+      "attribution": "Copyright (c) 2017 Eric Bruneton; Copyright (c) 2008 INRIA",
+      "sourceUrl": "https://github.com/ebruneton/precomputed_atmospheric_scattering",
+      "sourceEvidence": ["LICENSE in upstream atmospheric scattering repository"],
+      "appliesTo": ["Bruneton LUT precompute and runtime equations"]
+    },
+    {
+      "id": "vthawk-bsm-mit",
+      "status": "approved",
+      "name": "Cascaded Shadow Maps reference",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2019 vtHawk",
+      "sourceUrl": "https://github.com/vtHawk/cascaded-shadow-maps",
+      "sourceEvidence": ["MIT license in upstream repository"],
+      "appliesTo": ["cascaded shadow map shader reference"]
+    },
+    {
+      "id": "mjp-catmull-rom-mit",
+      "status": "approved",
+      "name": "Catmull-Rom texture sampling reference",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2019 MJP",
+      "sourceUrl": "https://github.com/TheRealMJP/BakingLab",
+      "sourceEvidence": ["MIT license in upstream repository"],
+      "appliesTo": ["Catmull-Rom cloud history sampling"]
+    },
+    {
+      "id": "hillaire-tileable-volume-noise-mit",
+      "status": "approved",
+      "name": "TileableVolumeNoise",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2017 Sebastien Hillaire",
+      "sourceUrl": "https://github.com/sebh/TileableVolumeNoise",
+      "sourceEvidence": ["LICENSE in upstream repository"],
+      "appliesTo": ["tileable cloud volume noise"]
+    },
+    {
+      "id": "glm-perlin-mit",
+      "status": "approved",
+      "name": "OpenGL Mathematics Perlin noise",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2005 G-Truc Creation",
+      "sourceUrl": "https://github.com/g-truc/glm",
+      "sourceEvidence": ["copying.txt MIT option in GLM"],
+      "appliesTo": ["cloud turbulence Perlin branch"]
+    },
+    {
+      "id": "poly-haven-wooden-lounge-cc0-1.0",
+      "status": "approved",
+      "name": "Poly Haven Wooden Lounge",
+      "licenseExpression": "CC0-1.0",
+      "attribution": "Wooden Lounge by Greg Zaal, Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/wooden_lounge",
+      "sourceEvidence": ["Poly Haven asset page declares CC0"],
+      "appliesTo": ["hdri/wooden_lounge_4k.hdr"]
+    },
+    {
+      "id": "littlest-tokyo-cc-by-4.0",
+      "status": "approved",
+      "name": "Littlest Tokyo",
+      "licenseExpression": "CC-BY-4.0",
+      "attribution": "Littlest Tokyo by Glen Fox (glenatron)",
+      "sourceUrl": "https://sketchfab.com/3d-models/littlest-tokyo-0b2a66f246a2407aa2d356b6d2f9fbdb",
+      "sourceEvidence": ["Sketchfab model page license declaration"],
+      "appliesTo": ["demos/littlest_tokyo.glb", "demos/littlest_tokyo_emissive.jpg"]
+    },
+    {
+      "id": "nasa-media-guidelines-iss",
+      "status": "approved",
+      "name": "NASA International Space Station 3D Model",
+      "licenseExpression": "LicenseRef-NASA-Media-Guidelines",
+      "attribution": "Credit: NASA; use does not imply NASA endorsement",
+      "sourceUrl": "https://science.nasa.gov/resource/international-space-station-3d-model/",
+      "sourceEvidence": ["NASA source page and NASA Images and Media Usage Guidelines"],
+      "appliesTo": ["demos/iss.glb"]
+    },
+    {
+      "id": "yale-bsc5-factual-data",
+      "status": "approved",
+      "name": "Yale Bright Star Catalogue version 5 factual data",
+      "licenseExpression": "LicenseRef-Not-Copyrightable",
+      "attribution": "Hoffleit and Warren (1991), Bright Star Catalogue 5th Revised Ed.; CDS VizieR V/50",
+      "sourceUrl": "https://cdsarc.cds.unistra.fr/viz-bin/cat/V/50",
+      "sourceEvidence": ["CDS catalogue provenance and Fedora starplot-yale5 LicenseRef-Not-Copyrightable metadata"],
+      "appliesTo": ["atmosphere/stars.bin"]
+    },
+    {
+      "id": "smaa-reference-mit",
+      "status": "approved",
+      "name": "SMAA reference implementation and lookup data",
+      "licenseExpression": "MIT",
+      "attribution": "Copyright (c) 2013 Jorge Jimenez and contributors",
+      "sourceUrl": "https://github.com/iryoku/smaa/tree/71c806a838bdd7d517df19192a20f0c61b3ca29d",
+      "sourceEvidence": ["LICENSE and canonical AreaTex/SearchTex at fixed commit; pinned postprocessing 6.39.1 embedded SMAA lookups, additionally covered by postprocessing-6.39.1-zlib"],
+      "appliesTo": ["postprocess/smaa/area.bin", "postprocess/smaa/search.bin"]
+    },
+    {
+      "id": "nvidia-stbn-data-pending",
+      "status": "pending",
+      "name": "NVIDIA STBN packed data",
+      "licenseExpression": "NOASSERTION",
+      "attribution": "NVIDIA STBN data; non-commercial research/evaluation license",
+      "sourceUrl": "https://github.com/NVIDIA-RTX/STBN/blob/main/License.txt",
+      "sourceEvidence": ["Official License.txt grants non-commercial research/evaluation use and conditional redistribution; commercial delivery scope is unresolved"],
+      "appliesTo": ["development-time reference URL for exact core/stbn.bin; prohibited from bundled manifest until delivery decision"]
+    },
+    {
+      "id": "rawtherapee-hald-pending",
+      "status": "pending",
+      "name": "RawTherapee Film Simulation Hald collection",
+      "licenseExpression": "NOASSERTION",
+      "attribution": "RawTherapee Film Simulation collection; per-file rights unresolved",
+      "sourceUrl": "https://github.com/cedeber/hald-clut",
+      "sourceEvidence": ["Pinned README points to the collection without per-file license evidence"],
+      "appliesTo": ["prohibited unresolved Hald PNG assets"]
+    }
+  ]
+}

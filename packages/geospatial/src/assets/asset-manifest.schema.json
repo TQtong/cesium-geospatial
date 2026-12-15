@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceRepository", "sourceCommit", "assets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sourceRepository": { "const": "three-geospatial" },
+    "sourceCommit": { "const": "b012ad06d858fc035d88aacfd73f092f93c994e4" },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset" }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "sourceRepository", "sourceCommit", "sourcePath", "targetPath",
+        "sourceSha256", "targetSha256", "byteLength", "mediaType",
+        "logicalDimensions", "cpuEncoding", "gpuFormat", "colorSpace",
+        "consumers", "licenseId"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourceRepository": { "type": "string", "minLength": 1 },
+        "sourceCommit": { "const": "b012ad06d858fc035d88aacfd73f092f93c994e4" },
+        "sourcePath": { "type": "string", "minLength": 1 },
+        "targetPath": { "type": "string", "pattern": "^textures/EffectList/three-geospatial/" },
+        "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "targetSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "byteLength": { "type": "number", "minimum": 1 },
+        "mediaType": { "type": "string", "minLength": 1 },
+        "logicalDimensions": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 1 } },
+        "cpuEncoding": { "type": "string", "minLength": 1 },
+        "gpuFormat": { "type": "string", "minLength": 1 },
+        "colorSpace": { "type": "string", "minLength": 1 },
+        "minFilter": { "type": "string", "minLength": 1 },
+        "magFilter": { "type": "string", "minLength": 1 },
+        "wrap": { "type": "string", "minLength": 1 },
+        "consumers": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "licenseId": { "type": "string", "minLength": 1 },
+        "attribution": { "type": "string", "minLength": 1 },
+        "provenanceUrl": { "type": "string", "format": "uri" },
+        "generatedFrom": { "type": "object", "minProperties": 1 }
+      }
+    }
+  }
+}
