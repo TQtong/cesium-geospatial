@@ -2,6 +2,8 @@ import { defineConfig } from 'vite'
 import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
+  // The library resolves texture and model URLs through import.meta.env.BASE_URL.
+  base: process.env.NEXT_PUBLIC_BASE_PATH || '/',
   publicDir: false,
   build: {
     target: 'es2022',

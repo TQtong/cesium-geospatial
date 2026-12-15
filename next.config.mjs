@@ -1,5 +1,9 @@
+const pagesBuild = process.env.NEXT_PUBLIC_PAGES_BUILD === 'true'
+
 /** @type {import('next').NextConfig} */
 const config = {
+  basePath: (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, ''),
+  ...(pagesBuild && { output: 'export', trailingSlash: true }),
   devIndicators: false,
   poweredByHeader: false,
   allowedDevOrigins: ['127.0.0.1'],

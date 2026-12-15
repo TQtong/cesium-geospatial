@@ -16,6 +16,7 @@ import {
   KeyRound
 } from 'lucide-react'
 import { featured, gallery, getExample, groups } from './data'
+import { publicPath } from './public-path'
 
 export function Hero() {
   const [index, setIndex] = useState(0)
@@ -24,7 +25,7 @@ export function Hero() {
   const go = (step: number) => setIndex((n) => (n + step + featured.length) % featured.length)
   return (
     <section className="hero" aria-label="精选案例" aria-roledescription="轮播">
-      <img className="cover" src={scene.image} key={scene.id} fetchPriority="high" alt="" />
+      <img className="cover" src={publicPath(scene.image)} key={scene.id} fetchPriority="high" alt="" />
       <div className="wrap hero-inside">
         <div key={index} className="intro" aria-live="polite">
           <div className="location">
@@ -69,9 +70,9 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <a className="art-credit" href="/docs#credits">
+      <Link className="art-credit" href="/docs#credits">
         © Shota Matsuda · three-geospatial{scene.online ? ' / Google Maps' : ' / Glen Fox'}
-      </a>
+      </Link>
     </section>
   )
 }
@@ -154,7 +155,7 @@ export function Gallery() {
         {results.map((item) => (
           <Link key={item.slug} className="card" href={'/examples/' + item.slug} prefetch={false}>
             <div className="art">
-              <img src={item.image} loading="lazy" alt="" />
+              <img src={publicPath(item.image)} loading="lazy" alt="" />
               <span className="launch">
                 <CirclePlay size={36} strokeWidth={1.4} />
               </span>

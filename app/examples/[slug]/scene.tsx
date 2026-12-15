@@ -2,6 +2,7 @@
 import { Component, type ReactNode, useEffect, useState } from 'react'
 import { AccessForm, getKeys } from '../../keys'
 import type { Example } from '../../data'
+import { publicPath } from '../../public-path'
 import Link from 'next/link'
 
 type Engine = typeof import('@cesium-geospatial/core')
@@ -11,18 +12,19 @@ let loading: Promise<Engine> | undefined
 function boot() {
   if (loading) return loading
   const host = window as Global
-  host.CESIUM_BASE_URL = '/cesium/'
+  const cesiumBase = publicPath('/cesium/')
+  host.CESIUM_BASE_URL = cesiumBase
   if (!document.querySelector('link[data-cesium]')) {
     const css = document.createElement('link')
     css.dataset.cesium = 'true'
     css.rel = 'stylesheet'
-    css.href = '/cesium/Widgets/widgets.css'
+    css.href = cesiumBase + 'Widgets/widgets.css'
     document.head.append(css)
   }
   loading = new Promise<void>((resolve, reject) => {
     if (host.Cesium) return resolve()
     const script = document.createElement('script')
-    script.src = '/cesium/Cesium.js'
+    script.src = cesiumBase + 'Cesium.js'
     script.onload = () => (host.Cesium ? resolve() : reject(Error('Cesium 未完成初始化。')))
     script.onerror = () => {
       script.remove()

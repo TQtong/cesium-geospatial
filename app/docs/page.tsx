@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Header, Footer } from '../chrome'
 import { pinned, reference } from '../data'
 import { AccessForm } from '../keys'
+import { publicPath } from '../public-path'
 export const metadata = { title: '使用指南' }
 export default function Docs() {
   return (
@@ -85,7 +86,7 @@ export default function Docs() {
             Littlest Tokyo 由 Glen Fox 创作。实时图像以案例页 Cesium 渲染及场景内署名为准。
           </p>
           <p>
-            <a href="/textures/EffectList/three-geospatial/THIRD_PARTY_NOTICES.md">
+            <a href={publicPath('/textures/EffectList/three-geospatial/THIRD_PARTY_NOTICES.md')}>
               第三方资源与许可清单
             </a>
           </p>

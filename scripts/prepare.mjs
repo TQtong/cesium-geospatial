@@ -10,4 +10,7 @@ await mkdir(target, { recursive: true })
 for (const name of ['Cesium.js', 'Assets', 'ThirdParty', 'Widgets', 'Workers']) {
   await cp(join(base, 'Build', 'Cesium', name), new URL(name, target), { recursive: true })
 }
+for (const name of ['LICENSE.md', 'ThirdParty.json', 'ThirdParty.extra.json']) {
+  await cp(join(base, name), new URL(name, target))
+}
 console.log('Cesium ' + version + ' assets ready.')
