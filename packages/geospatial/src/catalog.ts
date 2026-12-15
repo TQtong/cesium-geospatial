@@ -7,6 +7,7 @@ import scene06 from './scenarios/06-atmosphere-minimal'
 import scene07 from './scenarios/07-lut-transmittance'
 import scene08 from './scenarios/08-lut-scattering'
 import scene09 from './scenarios/09-lut-irradiance'
+import scene10 from './scenarios/10-lut-single-mie'
 
 export const scenarios = [
   scene01,
@@ -17,5 +18,6 @@ export const scenarios = [
   scene06,
   scene07,
   scene08,
-  scene09
+  scene09,
+  scene10
 ]
