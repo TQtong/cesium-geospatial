@@ -1,0 +1,318 @@
+.viewer-page {
+  background: #0d141f;
+  color: #edf5ff;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.viewer-bar,
+.viewer-bar a,
+.viewer-bar nav,
+.scene-title,
+.actions,
+.toggle-control,
+.gate-links {
+  display: flex;
+  align-items: center;
+}
+.viewer-bar {
+  height: 60px;
+  flex: none;
+  background: #111a28;
+  border-bottom: 1px solid #ffffff1a;
+  padding: 0 22px;
+  gap: 21px;
+  font-size: 14px;
+}
+.viewer-bar a {
+  padding: 8px;
+  gap: 9px;
+  border-radius: 7px;
+}
+.viewer-bar a:hover {
+  background: #ffffff15;
+}
+.viewer-bar nav {
+  margin-left: auto;
+  gap: 7px;
+  color: #d6e3f4;
+}
+.viewer-bar nav a:last-child {
+  margin-left: 10px;
+}
+.scene-title {
+  gap: 14px;
+  padding-left: 21px;
+  border-left: 1px solid #ffffff35;
+}
+.scene-title b {
+  font-weight: 620;
+  color: #92b5e5;
+}
+.scene-title h1 {
+  font-size: 16px;
+  font-weight: 560;
+}
+.scene-host {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+}
+.geospatial-case,
+.cesium-host,
+.gate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cesium-host .cesium-viewer,
+.cesium-host .cesium-widget {
+  width: 100%;
+  height: 100%;
+}
+.panel-toggle,
+.control-panel,
+.status-card,
+.gate section {
+  font-size: 14px;
+  color: #f1f6ff;
+  border: 1px solid #ffffff21;
+  background: #101928eb;
+  backdrop-filter: blur(18px);
+  border-radius: 13px;
+  box-shadow: 0 8px 26px #030c211c;
+}
+.panel-toggle,
+.control-panel {
+  position: absolute;
+  right: 18px;
+}
+.panel-toggle {
+  z-index: 2;
+  top: 16px;
+  font-size: 12px;
+  border-radius: 9px;
+  padding: 7px 13px;
+}
+.control-panel {
+  width: min(312px, 100% - 34px);
+  top: 60px;
+  max-height: calc(100% - 108px);
+  padding: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #607189 transparent;
+  color-scheme: dark;
+}
+.control-panel h1,
+.status-card h1 {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 660;
+}
+.control-panel .description,
+.control-panel footer,
+.control-panel small {
+  font-size: 12px;
+  color: #acbdd2;
+  line-height: 1.65;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.control-panel .description {
+  margin: 7px 0 15px;
+}
+.control-panel label {
+  display: grid;
+  gap: 6px;
+  margin: 13px 0;
+  font-size: 13px;
+}
+.control-panel label.toggle-control,
+.control-panel label.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.control-panel label span {
+  overflow-wrap: anywhere;
+}
+.control-panel select,
+.control-panel input[type='number'],
+.control-panel button,
+.status-card button {
+  min-width: 0;
+  font: inherit;
+  background: #203149;
+  color: #e8f0fe;
+  border: 1px solid #ffffff20;
+  border-radius: 7px;
+  padding: 7px 9px;
+}
+.control-panel select,
+.control-panel input[type='range'] {
+  display: block;
+  width: 100%;
+}
+.control-panel input {
+  accent-color: #6bb4ff;
+  margin: 0;
+}
+.control-panel input[type='range'] {
+  height: 12px;
+}
+.control-panel input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+.control-panel button:hover,
+.panel-toggle:hover,
+.status-card button:hover {
+  background: #354b68;
+}
+.control-panel button {
+  margin: 4px 0;
+  font-size: 12px;
+}
+.actions {
+  margin: 12px 0 7px;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.actions button {
+  flex: auto;
+}
+.control-panel details,
+.control-panel footer {
+  border-top: 1px solid #ffffff20;
+  padding: 9px 0;
+}
+.control-panel summary {
+  font-weight: 620;
+  cursor: pointer;
+}
+.control-panel details[open] > summary {
+  color: #96cdff;
+}
+.control-panel fieldset {
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  min-width: 0;
+}
+.control-panel .runtime-warning {
+  font-size: 12px;
+  color: #ffd39c;
+  overflow-wrap: anywhere;
+}
+.status-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 85%;
+  width: min(425px, 90%);
+  padding: 26px;
+  overflow: auto;
+}
+.status-card p {
+  margin: 10px 0;
+  color: #c2d6ef;
+}
+.status-card pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 monospace;
+}
+.status-error pre {
+  color: #ffc6b2;
+}
+.status-loading:before {
+  content: '';
+  display: block;
+  width: 21px;
+  height: 21px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  border: 2px solid #6caaff45;
+  border-top-color: #6caaff;
+  animation: rotate 1s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.gate {
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 28px 20px;
+  background: radial-gradient(ellipse at 45% 110%, #284264aa, transparent 75%);
+}
+.gate section {
+  width: min(490px, 100%);
+  padding: 28px;
+  color: #e6edfb;
+  background: #192537;
+}
+.gate h2 {
+  font-size: 21px;
+}
+.gate p {
+  color: #bdc9db;
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.gate .access {
+  padding: 10px 0;
+  background: none;
+  color: white;
+}
+.gate-links {
+  justify-content: space-between;
+  margin-top: 14px;
+  color: #a7ceff;
+}
+.gate-links a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .viewer-bar {
+    height: 54px;
+    gap: 8px;
+    padding: 0 8px;
+  }
+  .viewer-bar nav {
+    gap: 0;
+  }
+  .viewer-bar a span {
+    display: none;
+  }
+  .viewer-bar nav a:last-child {
+    margin: 0;
+  }
+  .scene-title {
+    gap: 6px;
+    padding-left: 10px;
+    min-width: 0;
+  }
+  .scene-title h1 {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .control-panel,
+  .panel-toggle {
+    right: 12px;
+  }
+  .gate section {
+    padding: 19px;
+  }
+}
