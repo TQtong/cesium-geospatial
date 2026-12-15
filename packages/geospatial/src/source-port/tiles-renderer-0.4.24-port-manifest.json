@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "3d-tiles-renderer",
+  "sourceVersion": "0.4.24",
+  "policy": "Port the active TilesFadePlugin path, selected camera-clipping math and fixed default error target. Cesium owns traversal, tile events, materials, draw scheduling, Camera and native input; no source controls runtime is imported and full traversal equivalence is not claimed.",
+  "entries": [
+    {
+      "sourcePath": "src/core/plugins/GoogleCloudAuthPlugin.js",
+      "sourceSha256": "d26d87c52784321ee89b95f943ddde29fa37b23b1a2ed82d23093fb0ffc2eaa1",
+      "targets": ["_shared/tiles/SourceTilesetOptions.ts"],
+      "scope": "Recommended photorealistic errorTarget=20 overrides the base default. Authentication, requests and attribution remain owned by Cesium."
+    },
+    {
+      "sourcePath": "src/core/plugins/CesiumIonAuthPlugin.js",
+      "sourceSha256": "d4af26e5f9c0bada8722cb968ec2cd1037f11aa21b7fd4dfbaf01dc0bfd5f4c7",
+      "targets": ["_shared/tiles/SourceTilesetOptions.ts"],
+      "scope": "External Google ion assets install GoogleCloudAuthPlugin with recommended settings enabled by default; not a port of authentication or credentials."
+    },
+    {
+      "sourcePath": "src/three/plugins/TileCompressionPlugin.js",
+      "sourceSha256": "5d4d2390253e16887e301608c6e55e73f9a9861d690926e3955ae3a81c9f079f",
+      "targets": ["_shared/bridge/cesium-1.133/SourceSrgbTexture.ts"],
+      "scope": "Ordinary byte-image texture minification only: generated mipmaps are disabled and minFilter becomes LinearFilter. This is not a port of geometry compression or compressed texture handling."
+    },
+    {
+      "sourcePath": "src/core/renderer/tiles/TilesRendererBase.js",
+      "sourceSha256": "e29bacaa6fefb4cfe14394db2992a813c460a580f528c994bbbd0615bc6a8656",
+      "targets": ["_shared/tiles/SourceTilesetOptions.ts"],
+      "scope": "Generic default errorTarget=16, overridden to 20 by the Google plugin; disable additional Cesium dynamic/foveated SSE. Not a port of the source traversal/cache/request engine."
+    },
+    {
+      "sourcePath": "src/three/renderer/controls/EnvironmentControls.js",
+      "sourceSha256": "bf27c58943ee500c9371a43d3f5b32e38da200404e6acea47047e15ecbbd86ee",
+      "targets": ["_shared/core/SourceGlobeCameraZoom.ts", "_shared/bridge/cesium-1.133/orthographicInput.ts", "_shared/core/SourceCoreCases.ts"],
+      "scope": "Orthographic projection zoom scalar, pointer anchor subtraction and pivot selection, plus the initial idle _alignCameraUp pose math for Tiles POV; native Cesium controller remains the input/orientation owner, not a full EnvironmentControls clone"
+    },
+    {
+      "sourcePath": "src/three/renderer/controls/GlobeControls.js",
+      "sourceSha256": "3fdc0b1f598ab2c7337e6b8f8fe4d45e52f54843282a57b27ef9fc4cc55ccc2d",
+      "targets": ["_shared/core/SourceGlobeCameraClipping.ts", "_shared/core/SourceGlobeCameraZoom.ts", "_shared/bridge/cesium-1.133/orthographicInput.ts", "_shared/core/SourceCoreCases.ts"],
+      "scope": "Perspective clip calculation, orthographic position/zero-near adjustment, zoom scalar/limits and pivot selection with native hits; no imported controls or full source orientation/input-equivalence claim"
+    },
+    {
+      "sourcePath": "src/three/renderer/math/Ellipsoid.js",
+      "sourceSha256": "8bc92a5b44c1e1281ce6bde539b9afe71e02aac40643279805af01b7edaf0da9",
+      "targets": ["_shared/core/SourceGlobeCameraClipping.ts", "_shared/core/SourceCoreCases.ts"],
+      "scope": "Effective-radius/horizon and closestPointToRayEstimate expressions; geodetic projection delegated to Cesium's public equivalent and numerically compared"
+    },
+    {
+      "sourcePath": "src/three/plugins/fade/TilesFadePlugin.js",
+      "sourceSha256": "7b8bca77e5bf592f34113711fc6ee89bdaedd1c11f44523db1a43152d78538e0",
+      "targets": ["_shared/tiles/SourceTilesRendererPlugins.ts"]
+    },
+    {
+      "sourcePath": "src/three/plugins/fade/FadeManager.js",
+      "sourceSha256": "e53d36296d3927df474976db47b889ecf970c677e89c907de362a4d76eb41e6a",
+      "targets": ["_shared/tiles/SourceTilesRendererPlugins.ts"]
+    },
+    {
+      "sourcePath": "src/three/plugins/fade/wrapFadeMaterial.js",
+      "sourceSha256": "23846cb763443ef791ff73c548ba0bca0ee1405e59850b5e4e543d4a673c8876",
+      "targets": ["_shared/tiles/SourceTilesRendererPlugins.ts"]
+    },
+    {
+      "sourcePath": "src/three/plugins/fade/FadeMaterialManager.js",
+      "sourceSha256": "d78f1af7ce929aa5f53287bd5e09af39f05962cdb6e9c85358ea1209198c7878",
+      "targets": ["_shared/tiles/SourceTilesRendererPlugins.ts"]
+    }
+  ]
+}
