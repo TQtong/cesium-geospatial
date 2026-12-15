@@ -25,6 +25,7 @@ import scene24 from './scenarios/24-cloud-shape-detail'
 import scene25 from './scenarios/25-cloud-turbulence'
 import scene26 from './scenarios/26-cloud-volumetric-shape'
 import scene27 from './scenarios/27-clouds-basic'
+import scene28 from './scenarios/28-clouds-custom-layers'
 
 export const scenarios = [
   scene01,
@@ -53,5 +54,6 @@ export const scenarios = [
   scene24,
   scene25,
   scene26,
-  scene27
+  scene27,
+  scene28
 ]
