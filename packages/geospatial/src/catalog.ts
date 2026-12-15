@@ -3,11 +3,13 @@ import scene02 from './scenarios/02-east-north-up'
 import scene03 from './scenarios/03-osculating-sphere'
 import scene04 from './scenarios/04-lens-flare'
 import scene05 from './scenarios/05-gbuffer'
+import scene06 from './scenarios/06-atmosphere-minimal'
 
 export const scenarios = [
   scene01,
   scene02,
   scene03,
   scene04,
-  scene05
+  scene05,
+  scene06
 ]
