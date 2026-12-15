@@ -6,6 +6,7 @@ import scene05 from './scenarios/05-gbuffer'
 import scene06 from './scenarios/06-atmosphere-minimal'
 import scene07 from './scenarios/07-lut-transmittance'
 import scene08 from './scenarios/08-lut-scattering'
+import scene09 from './scenarios/09-lut-irradiance'
 
 export const scenarios = [
   scene01,
@@ -15,5 +16,6 @@ export const scenarios = [
   scene05,
   scene06,
   scene07,
-  scene08
+  scene08,
+  scene09
 ]
