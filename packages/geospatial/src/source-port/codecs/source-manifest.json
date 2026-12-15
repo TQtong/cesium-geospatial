@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "sourceVersion": "three 0.184.0 / float16 3.9.3",
+  "compressionDependency": "fflate 0.8.2 (independent MIT codec, not Three)",
+  "scope": "Original parser bodies and encoder buffer/header/compression helpers. GPU readback stays in Cesium; no engine classes or loading managers are copied.",
+  "entries": [
+    {
+      "source": "src/extras/DataUtils.js",
+      "sha256": "c13af55f853b7882c7435d06b9c66333e9d68b42b22f6c257a060d6248052d6b"
+    },
+    {
+      "source": "@petamoriken/float16@3.9.3/src/_util/converter.mjs",
+      "sha256": "37b1de65abe3784d87c6149d9cfb88f75b0af735d9353ad6160a9d3045a19aca"
+    },
+    {
+      "source": "examples/jsm/loaders/EXRLoader.js",
+      "sha256": "e90a227db98820bcafd0b796456acf31d71f94f4678d779f6a735fc267d1eba0"
+    },
+    {
+      "source": "examples/jsm/loaders/HDRLoader.js",
+      "sha256": "fda66a24e0834b8fd166444d695589bf76dab1eb41f40cf1ba66a4fd4a9460ec"
+    },
+    {
+      "source": "examples/jsm/exporters/EXRExporter.js",
+      "sha256": "5a677f814a305427664333fb6787c65c43e34c794d37f86314fd6dd7b1ae5a3a"
+    }
+  ]
+}

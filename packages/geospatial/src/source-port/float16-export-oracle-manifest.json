@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "sourceLockPath": "pnpm-lock.yaml",
+  "sourceLockSha256": "69fbae6ffe573cc1a9285332484181b30cc06281a88da8563b0d0f864a642b36",
+  "sourcePackage": "@petamoriken/float16",
+  "sourceVersion": "3.9.3",
+  "sourceBundlePath": "browser/float16.mjs",
+  "sourceBundleSha256": "e372be8270097b11a430a1df00d471d04b1d5563c907aeb5152fae70975f07f0",
+  "scope": "Read-only CPU oracle from the reference installation; no production import, algorithm replacement, GPU or browser-download claim. The application root has a different 3.8.7 dependency and must not be substituted."
+}
