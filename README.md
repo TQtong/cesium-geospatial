@@ -10,7 +10,11 @@ Explore **33 interactive WebGL2 examples** built with CesiumJS. Move the Sun acr
 
 *These previews visualize the example data. Select a title or image to run the example.*
 
-**Primary reference** — [takram-design-engineering/three-geospatial](https://github.com/takram-design-engineering/three-geospatial) by Shota Matsuda. This independent port follows the GLSL, parameters and pass order at [commit b012ad06](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4). Each scene uses one **CesiumJS 1.133.1** Viewer and its WebGL2 context. No Three.js or Vue runtime is required.
+## Special Thanks
+
+**Cesium Geospatial would not exist without [three-geospatial](https://github.com/takram-design-engineering/three-geospatial).**
+
+Thank you to Shota Matsuda and every contributor to three-geospatial. By sharing your algorithms, GLSL shaders and working examples, you made it possible to bring atmospheric scattering, star fields and volumetric clouds to CesiumJS.
 
 ## Quick start
 
@@ -71,7 +75,9 @@ For build-time settings, copy [.env.example](.env.example) to `.env.local`, then
 
 ## Development
 
-The site grew out of the EffectList examples in `cesium-app`. The site and the library are both marked private. The source tree contains the site and its rendering library. This release covers the WebGL2 examples only.
+The site grew out of the EffectList examples in `cesium-app`. The site and its rendering library are both marked private in their npm manifests. This release covers the WebGL2 examples only.
+
+The port follows the shaders, scene parameters and rendering pass order in [three-geospatial at b012ad06](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4). Each scene uses one **CesiumJS 1.133.1** Viewer and its WebGL2 context. No Three.js or Vue runtime is required.
 
 | Path | Responsibility |
 | --- | --- |

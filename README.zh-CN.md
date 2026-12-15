@@ -10,9 +10,11 @@
 
 *上图为案例数据的可视化预览。点击标题或图片即可在线运行。*
 
-**本项目主要参考 [takram-design-engineering/three-geospatial](https://github.com/takram-design-engineering/three-geospatial)**，作者为 Shota Matsuda。算法、GLSL、案例参数和渲染顺序以 [上游提交 b012ad06d858fc035d88aacfd73f092f93c994e4](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4) 为基准。每个案例的「参考源码」会打开该版本的 Story。
+## 特别感谢
 
-本项目从 `cesium-app` 的 EffectList 独立而来。场景、相机、三维瓦片和渲染命令由 **CesiumJS 1.133.1** 承载，各渲染阶段共享当前 Viewer 的 WebGL2 上下文。运行时无需 Three.js、Vue、原应用或上游源码目录。本项目覆盖 EffectList 的 WebGL2 场景，未包含上游的 WebGPU 实现。
+**没有 [three-geospatial](https://github.com/takram-design-engineering/three-geospatial)，就没有今天的 Cesium Geospatial。**
+
+特别感谢 Shota Matsuda 和 three-geospatial 的每一位贡献者。正是因为你们公开了算法、GLSL 着色器和完整的示例，我们才能将大气散射、星空和体积云等效果移植到 CesiumJS 中。
 
 ## 快速开始
 
@@ -75,6 +77,10 @@ npm run dev
 
 ## 项目结构
 
+本项目从 `cesium-app` 的 EffectList 独立而来。移植以 [three-geospatial 的 b012ad06 版本](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4) 为基准，沿用其着色器、案例参数和渲染顺序。每个案例的「参考源码」会打开该版本的 Story。
+
+场景、相机、三维瓦片和渲染命令由 **CesiumJS 1.133.1** 承载，各渲染阶段共享当前 Viewer 的 WebGL2 上下文。运行时无需 Three.js、Vue、原应用或上游源码目录。本项目覆盖 EffectList 的 WebGL2 场景，未包含上游的 WebGPU 实现。
+
 网站和渲染库通过 npm workspaces 管理，均标记为私有包。**Next.js App Router、React 和 TypeScript** 负责静态案例页、导航、使用指南和交互。**Vite** 将渲染核心、GLSL、Worker 与 React 控件构建为工作区模块 `@cesium-geospatial/core`。进入案例后，浏览器加载本地 Cesium 发行版和渲染模块。
 
 | 路径 | 内容 |
@@ -101,7 +107,7 @@ npm start
 
 ## 来源与署名
 
-感谢 [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) 的作者与贡献者。保留了 [上游 MIT 许可证](packages/geospatial/src/vendor/three-geospatial/LICENSE)。首页部分封面来自上游文档，其余为数据可视化与示意图。封面仅供导航，实际效果请以运行中的 Cesium 场景为准。
+本项目保留了 [three-geospatial 的 MIT 许可证](packages/geospatial/src/vendor/three-geospatial/LICENSE)。首页部分封面来自上游文档，其余为数据可视化与示意图。封面仅供导航，实际效果请以运行中的 Cesium 场景为准。
 
 第三方代码、模型、星表、封面和数据各有对应的许可与署名，详见 [第三方声明](THIRD_PARTY_NOTICES.zh-CN.md) 和 [资产清单](public/textures/EffectList/three-geospatial/asset-manifest.json)。
 
