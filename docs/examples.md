@@ -9,7 +9,7 @@ Select a title to run the example in the [live gallery](https://tqtong.github.io
 | Local | Files included with the asset ZIP or Git LFS checkout |
 | STBN | Noise data fetched at runtime over HTTPS or localhost |
 | Terrain | Cesium ion access to World Terrain |
-| Tiles | Google Map Tiles API key or authorized ion token |
+| Tiles | Cesium ion access to Google Photorealistic 3D Tiles (asset `2275207`) |
 
 **No keys yet?** Try 14 for lighting, 18 for stars or 26 for volume rendering.
 
@@ -81,4 +81,4 @@ Select a title to run the example in the [live gallery](https://tqtong.github.io
 | [32](../packages/geospatial/src/scenarios/32-clouds-tiles-fuji.ts) | [Mount Fuji above the clouds](https://tqtong.github.io/cesium-geospatial/examples/32-clouds-tiles-fuji/) | Change the cloud base and watch the summit emerge. | Tiles + STBN |
 | [33](../packages/geospatial/src/scenarios/33-clouds-tiles-london.ts) | [London in winter](https://tqtong.github.io/cesium-geospatial/examples/33-clouds-tiles-london/) | Compare haze and light shafts with a low winter Sun. | Tiles + STBN |
 
-[Data and access](../README.md#data-and-access) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+[Data and access](setup.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)

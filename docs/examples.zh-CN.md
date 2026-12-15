@@ -9,7 +9,7 @@
 | 本地 | 完整资源包或 Git LFS 检出的本地数据 |
 | STBN | 运行时加载噪声数据，需要 HTTPS 或 localhost |
 | 地形 | 可访问全球地形的 ion 令牌 |
-| 实景瓦片 | Google 实景瓦片密钥或已授权的 ion 令牌 |
+| 实景瓦片 | 有权读取 Google 实景三维瓦片（资产 `2275207`）的 Cesium ion 令牌 |
 
 **暂时没有密钥？** 可先试试 14 的街区光照、18 的星空或 26 的体渲染。
 
@@ -81,4 +81,4 @@
 | [32](../packages/geospatial/src/scenarios/32-clouds-tiles-fuji.ts) | [富士山 · 云海](https://tqtong.github.io/cesium-geospatial/examples/32-clouds-tiles-fuji/) | 调整云底高度，观察山顶穿出云层。 | 实景瓦片 + STBN |
 | [33](../packages/geospatial/src/scenarios/33-clouds-tiles-london.ts) | [伦敦 · 体积云](https://tqtong.github.io/cesium-geospatial/examples/33-clouds-tiles-london/) | 在冬季低太阳高度角下比较薄雾和光柱。 | 实景瓦片 + STBN |
 
-[数据与凭证](../README.zh-CN.md#数据与凭证) · [第三方声明](../THIRD_PARTY_NOTICES.zh-CN.md)
+[数据与凭证](setup.zh-CN.md) · [第三方声明](../THIRD_PARTY_NOTICES.zh-CN.md)

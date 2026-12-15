@@ -2,34 +2,30 @@
 
 [README](../README.md) · [Chinese guide](setup.zh-CN.md) · [All examples](examples.md)
 
-## Choose a map service
+## Cesium ion access
 
 Start with [14 · Littlest Tokyo](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) to check your browser. It loads the model, lighting data and shaders without a map account.
 
 | Examples | Data | What to enter |
 | --- | --- | --- |
-| 01–11, 14–18, 21–30 | No map service | Leave both fields empty. Some clouds still download noise data. |
+| 01–11, 14–18, 21–30 | No map service | No token required. Some clouds still download noise data. |
 | 12 | Cesium World Terrain | A **Cesium ion Access Token** with access to asset `1`. |
-| 13, 19, 20, 31–33 | Google Photorealistic 3D Tiles | Either an **ion token** with access to asset `2275207` or a **Google Maps API Key** with the Map Tiles API enabled. |
+| 13, 19, 20, 31–33 | Google Photorealistic 3D Tiles | A **Cesium ion Access Token** with access to asset `2275207`. |
 
-For [19 · Manhattan](https://tqtong.github.io/cesium-geospatial/examples/19-atmosphere-tiles-manhattan/), choose **one** route in the [access form](https://tqtong.github.io/cesium-geospatial/docs/#keys).
-
-- **Through Cesium ion** — Enter your [ion token](https://ion.cesium.com/tokens) in the first field and leave the Google field blank. This is how the original `cesium-app` loads these tiles.
-- **Directly through Google** — Enter a browser key for the [Map Tiles API](https://developers.google.com/maps/documentation/tile) in the second field. CesiumJS 1.133.1 uses this key first if both fields are filled. To switch back to ion, clear the Google key and save again.
+Create a [Cesium ion token](https://ion.cesium.com/tokens) with read access to the assets you need. Paste it into the [access form](https://tqtong.github.io/cesium-geospatial/docs/#keys) or directly into a scene such as [19 · Manhattan](https://tqtong.github.io/cesium-geospatial/examples/19-atmosphere-tiles-manhattan/). One token can cover both assets.
 
 > [!IMPORTANT]
-> The browser sends credentials to the selected provider. Use read-only credentials restricted to the intended site and assets. Requests may incur charges. Never commit a secret or paste credentials into a bug report.
+> The browser uses your token to request assets from Cesium ion. Use read-only credentials restricted to the intended site and assets. Requests may incur charges. Never commit a secret or paste credentials into a bug report.
 
 On GitHub Pages, the form keeps credentials in memory until you reload or close the page. Local development uses the current tab’s `sessionStorage`. The guide can clear the values entered in the form. Build-time defaults remain in the bundle until you remove them and rebuild.
 
 ## Optional local settings
 
-Copy [`.env.example`](../.env.example) to `.env.local` in the project root. Set only the values you need, then restart `npm run dev` or rebuild. All four settings are visible to the browser.
+Copy [`.env.example`](../.env.example) to `.env.local` in the project root. Set only the values you need, then restart `npm run dev` or rebuild. All three settings are visible to the browser.
 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_CESIUM_ION_TOKEN` | Default ion token for terrain or tiles |
-| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Default Google key for direct tile requests. Leave it unset to use ion for tiles. |
 | `VITE_STBN_URL` | URL of an authorized copy of the exact STBN binary |
 | `VITE_THREE_GEOSPATIAL_CLUT_ROOT` | URL of a licensed Hald CLUT directory with an `index.json` file |
 
@@ -43,7 +39,7 @@ Copy [`.env.example`](../.env.example) to `.env.local` in the project root. Set 
 | --- | --- |
 | A local model or texture fails to load | Run `git lfs pull` in a clone, then `npm test` to check file sizes and hashes. For a ZIP, use the [release with assets](https://github.com/TQtong/cesium-geospatial/releases/download/v0.1.0/cesium-geospatial-0.1.0-with-assets.zip). |
 | A scene stops while preparing the GPU | Check hardware acceleration, WebGL2 and floating-point render targets. The first run compiles shaders and can generate lookup tables. |
-| Terrain works but Manhattan fails | Check access to asset `2275207` separately from terrain asset `1`. Check the Google field and any local default key. |
+| Terrain works but Manhattan fails | Check access to asset `2275207` separately from terrain asset `1`. Check the token’s allowed URLs. |
 | Clouds fail while other examples work | Try [26 · Volume rendering](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) without STBN. Check the noise request and digest before trying 27 again. |
 
 ## Build and deploy
@@ -58,7 +54,7 @@ Run these commands from the repository root after `npm ci`.
 | `npm run build:lib` | Build just the Vite library in `packages/geospatial/dist` |
 | `npm run build` followed by `npm start` | Build and serve the Next.js app at the domain root with the generated `public/cesium` directory |
 
-The [GitHub Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch on that branch. It checks out Git LFS files and runs the tests. For the static export it sets `NEXT_PUBLIC_PAGES_BUILD=true` and takes `NEXT_PUBLIC_BASE_PATH` from Pages. It [checks routes and assets](../scripts/check-pages.mjs) before publishing `out/`. This build ignores the two default map credentials.
+The [GitHub Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch on that branch. It checks out Git LFS files and runs the tests. For the static export it sets `NEXT_PUBLIC_PAGES_BUILD=true` and takes `NEXT_PUBLIC_BASE_PATH` from Pages. It [checks routes and assets](../scripts/check-pages.mjs) before publishing `out/`. This build ignores the default ion token.
 
 ## Differences from upstream
 
