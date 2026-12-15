@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "three-geospatial",
+  "sourceCommit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "policy": "Algorithms and numeric constants are verbatim source ports; Cesium adapters may only expand includes, bind uniforms/textures, translate coordinates/RTE, declare MRT outputs, and manage GPU lifecycle.",
+  "entries": [
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/aerialPerspectiveEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/aerialPerspectiveEffect.frag",
+      "sourceRawSha256": "4e54ee992ce81eafbf6b330e27145e89ba45a95f0fbf8eac8f3d29e090b464cd",
+      "normalizedSha256": "ef5214d451ae28d02e35cc8dad3d0bc23c4fc8210520f406c737c12a98262607",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/aerialPerspectiveEffect.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/aerialPerspectiveEffect.vert",
+      "sourceRawSha256": "920bf362cbae1f830a6d2d179974f20663d31d7413e5befedcd06e0628ac49be",
+      "normalizedSha256": "c8b5f8b043e53adc3a8d47dfd3620bd7236e386881c8361084f10abdc6e622a0",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/bruneton/common.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/bruneton/common.glsl",
+      "sourceRawSha256": "310b2f543a951b1120134976339c1c43f629350969f95180ac091b51100e2d96",
+      "normalizedSha256": "de7a1f2b12aa9e135a61c36d0d5b4a324071b0b7250fc449f883a8aa1038f610",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/bruneton/definitions.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/bruneton/definitions.glsl",
+      "sourceRawSha256": "5265772eecc6faecfc5a6c42ed4d703ae84c682be4bb3dfacaa4782ea5598e66",
+      "normalizedSha256": "090590d2c0426aba452943d9ab5f77b5d788deb9a1c5d93867cd660b675f5a00",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/bruneton/precompute.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/bruneton/precompute.glsl",
+      "sourceRawSha256": "5e24077cb08c59d0603b84d653f4e14d0995dc8176fe271397d269a6235a46a3",
+      "normalizedSha256": "12d5659839d8fbebeb0ba8054ca63b38fcd91fe069f45be0d8240413086b20c9",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/bruneton/runtime.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/bruneton/runtime.glsl",
+      "sourceRawSha256": "8b85e78cbaca9c152cef52b03359c5eb97fc642a72e3fd8a915ce0de43cb2a85",
+      "normalizedSha256": "31eca3400c9d06be0d4f9f5c7cfa4e1f2d63296f28114e9f5957920ce652769f",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/lightingMask.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/lightingMask.frag",
+      "sourceRawSha256": "a8bbaa118afa74197b5f072f6fb793d9db214b9bcdd55e9bcfe3a601bd75eb33",
+      "normalizedSha256": "d2079d4cff7e81243c2e1b5b9aef1ad07872c820dfb5a41476264e6350208b82",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/precompute/directIrradiance.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/precompute/directIrradiance.frag",
+      "sourceRawSha256": "5008e68c794a5bee9c0cb090e8f16e227597704fb30833289385019c6bf01493",
+      "normalizedSha256": "ca1e6d67ec9e48974f0474f2cc334432c733a6293e6bc9329b248260e7c7bd93",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/precompute/indirectIrradiance.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/precompute/indirectIrradiance.frag",
+      "sourceRawSha256": "83e1eeda16057e72e6bf63e23209f76ec817ceea9d6e8a622d2498c1d9b477b1",
+      "normalizedSha256": "2f0343a0d96be72c42b021b8d50ea104c013bc422fc2560db0f5b52a7d86b4fe",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/precompute/multipleScattering.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/precompute/multipleScattering.frag",
+      "sourceRawSha256": "91434ae5fab8e1b53fa134653296d957eecf1ab710de4e965412e2b4e33b6a5b",
+      "normalizedSha256": "80773e7e35cc7027d8e4617abac1389736f89f17c0901b7942b08f49eb28d9dd",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/precompute/scatteringDensity.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/precompute/scatteringDensity.frag",
+      "sourceRawSha256": "ea4c99551c09db01ad1ebc3ef9d6d78c6285387ec57ac3a578416187fd180a2a",
+      "normalizedSha256": "61a0dd0844f4ec176d879d4cfec81861c8fb9aa521ceb688cef1da1c2066bf42",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/precompute/singleScattering.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/precompute/singleScattering.frag",
+      "sourceRawSha256": "330e2230abdab69e4e1434a2266e718d9cd230dcfe1788f9bfd2dc08d8aa50e1",
+      "normalizedSha256": "bcb23ebfd4cecf733a44aee329c9c9489a12ffb8d7da1218eb005b6f9bc9a894",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/precompute/transmittance.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/precompute/transmittance.frag",
+      "sourceRawSha256": "196a6505fb7fe325d7cbcec0d7dc847e97da3fa9d76baccf3fe9517af8a29a08",
+      "normalizedSha256": "9205ef21ac34b8bf8a556f0b6feba81e6cd9cd2134aa2f9675d672b3152c7f41",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/sky.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/sky.frag",
+      "sourceRawSha256": "0b1c0738c07d9fec1f6e86aacc1dae47a327876f72a9abda1494d92921e76f35",
+      "normalizedSha256": "1f6e74910657f682a2b8187fecb70e5645f4a6c2c970b549d40870e86b5fd3da",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/sky.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/sky.glsl",
+      "sourceRawSha256": "9a1528aba585e0898d970a93406c40e392abf77db5464b4967ac5f0a9e02e111",
+      "normalizedSha256": "79d7ec26f47e8c6a320b4284c2ea79b49345c1342d1807e879388d419a80ffc5",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/sky.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/sky.vert",
+      "sourceRawSha256": "14854797789de0bcd695520f55d0ccaa3322f8ef7b28ff434a3be91a3b109fd1",
+      "normalizedSha256": "c8399649e924c7029e81a1e1b117f541d7d65fb7d9b46139f2ac4086aabb9b5e",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/stars.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/stars.frag",
+      "sourceRawSha256": "2630f1efb8aad1937c75f344f2fa70d1488d26a694a5c200f2e62c0164da0b16",
+      "normalizedSha256": "92d40c3e032cca05a4440eafb25cf8473b54cbba77ebfbd14cb2a38707999aff",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/atmosphere/src/shaders/stars.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/atmosphere/shaders/stars.vert",
+      "sourceRawSha256": "5fd7b9cac91b04754c288424a6959cd2f75be9a824656a294b08377f17d600bf",
+      "normalizedSha256": "4f2c5bec57e0a6c6672b28145ded8450be632a15feac244ec154e9a91a475ff4",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/catmullRomSampling.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/catmullRomSampling.glsl",
+      "sourceRawSha256": "a419c474ab9f0dddafb8c74864c0568dbbfec307995ba247b59342ff84ee2313",
+      "normalizedSha256": "1934d33aa226ca2da34be3bce4af287ca9d2dcaa858ab4c996bae870e9d5980d",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/clouds.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/clouds.frag",
+      "sourceRawSha256": "feae43fe30cea8f7f9a1904dce47e4e75d0d09375c6024e3cde600925301af72",
+      "normalizedSha256": "9bdbae45569399ed43728a374583f75f1ef2e873deab65fa79131e2bfd825994",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/clouds.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/clouds.glsl",
+      "sourceRawSha256": "9dd69a05cfcf548d035176f33388cb8818fd567bc8cf477dab0516fae045dd83",
+      "normalizedSha256": "bbb3f037e55aed6c989d77d197af33f44ee5565b0ca7988eab44f52ddd509eb5",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/clouds.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/clouds.vert",
+      "sourceRawSha256": "a16bb37fdd56a37c7ff800d91925253a7b6c52273020562829e510c62f61bf4e",
+      "normalizedSha256": "5c18ec6948b49764cae6a2498278cea45feeb7a92e703c32ac393fa0839e5947",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/cloudsEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/cloudsEffect.frag",
+      "sourceRawSha256": "0d9a96144832bbb4702cceb038b90607f6461ec82c55e1b1810d7e4e2e05fc12",
+      "normalizedSha256": "a204544e5e17f239d1037506badc9e628e38a2406c9747b90c5b3cdd3d947950",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/cloudShape.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/cloudShape.frag",
+      "sourceRawSha256": "0791b341494b2ac3ef0c5d30f70521ded362c44f5c69f41383b9bcb2dcb12b7f",
+      "normalizedSha256": "0a2e83960f2aa8f29488699c2ba266fdfb3f2c23ff05d930c5792c37df33f764",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/cloudShapeDetail.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/cloudShapeDetail.frag",
+      "sourceRawSha256": "d30d3567da363b2a81bcb4c0b6e2ae0f2aecfb55b9879931c4ee52ec990b8ddc",
+      "normalizedSha256": "0d75842283971b40004919bc5d124e057099ee95a76a2850a66bce4ee297861f",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/cloudsResolve.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/cloudsResolve.frag",
+      "sourceRawSha256": "f2a065a4577975fc11003e086c07fb7b296184ae236b84933347cfdeb4301622",
+      "normalizedSha256": "ed36ccbf85ac017f3e220bd89ed65cfc73a74c40f2e2013439360eaf9421f67c",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/cloudsResolve.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/cloudsResolve.vert",
+      "sourceRawSha256": "6e9f67a53ef0d3518eb3f25f325ded0390f4d8ebe043a15ade95004a608788da",
+      "normalizedSha256": "9b2a5730178336f17216545f68c51bd4eb0877563999293bcc43747c15b4169c",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/localWeather.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/localWeather.frag",
+      "sourceRawSha256": "a9d4076a933f2f52f82163de0bcb782f01727fe13123ddb47512d34bb04f8c15",
+      "normalizedSha256": "b2108dd56f3aa1790e885892aa761f0d134463dbda717f8217a9681dd8045fac",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/parameters.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/parameters.glsl",
+      "sourceRawSha256": "3226fad39a0af252f52f936d9f4cd59f323b61c3c35682ee8a13f907fef5fa31",
+      "normalizedSha256": "2e09f0951d1e9312424bc0b3fe916024e8109bcb5b6856e11044364c61e8226f",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/perlin.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/perlin.glsl",
+      "sourceRawSha256": "eb218eca73c34fff087052d395e0b27ce3d1995d5b0783ace7bf3939f82f32f7",
+      "normalizedSha256": "eb5523c83dd86a848cf61ac2659113df185c561290abc2e2c26cb2e7e68f917d",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/shadow.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/shadow.frag",
+      "sourceRawSha256": "57d65d0e52ac6f89500d5cb96c22af1ede9530149561dc9c9d13f0b3bf892b07",
+      "normalizedSha256": "7c80aceb815e56a639ff8709fc3969eff67cff3ac50894966811d6e39e449c35",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/shadow.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/shadow.vert",
+      "sourceRawSha256": "6e9f67a53ef0d3518eb3f25f325ded0390f4d8ebe043a15ade95004a608788da",
+      "normalizedSha256": "9b2a5730178336f17216545f68c51bd4eb0877563999293bcc43747c15b4169c",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/shadowResolve.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/shadowResolve.frag",
+      "sourceRawSha256": "b54258d27cffb1a26c86958126c874b62fa8a57dcd66acd99807340229b254ec",
+      "normalizedSha256": "b23889a2bc99631bb29b721588e09a0cacc5b571b6618b9b27d35daf5d447926",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/shadowResolve.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/shadowResolve.vert",
+      "sourceRawSha256": "6e9f67a53ef0d3518eb3f25f325ded0390f4d8ebe043a15ade95004a608788da",
+      "normalizedSha256": "9b2a5730178336f17216545f68c51bd4eb0877563999293bcc43747c15b4169c",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/structuredSampling.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/structuredSampling.glsl",
+      "sourceRawSha256": "4f2acfee22d5a001afe041ceeb5a61a8cdf3386f295d9bd395c32fc32552fe7c",
+      "normalizedSha256": "057e53764ffb6cc2dd510316f62aedc6821baf9b4d14acba7c1812e2c93756d7",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/tileableNoise.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/tileableNoise.glsl",
+      "sourceRawSha256": "f3fdf0fc0601e9f961f1bda51f4aaade6b8b57b64fe1b880e76e3047599086bf",
+      "normalizedSha256": "7746f7ec38efbe4e547fe7140838d3fea67e87228176e8a68ff1a3c3c397146c",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/turbulence.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/turbulence.frag",
+      "sourceRawSha256": "567d462963e49edb8c9580fb12aeff084d5b2853534dd3b442f552e0b4300159",
+      "normalizedSha256": "417c19cfa5541eed068ec93538636c9b7c279a815be11101797f139fe1885978",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/types.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/types.glsl",
+      "sourceRawSha256": "6d342194f85f7a11cf7efa892ca38a0feea18c209f3c8b064338dc3007b1c19b",
+      "normalizedSha256": "c7c351a59bf3b58648de4447cb1d9a3a8317a713c83fc6f5e804866d7c4fe397",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/clouds/src/shaders/varianceClipping.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/clouds/shaders/varianceClipping.glsl",
+      "sourceRawSha256": "d306ee26ea111ab5e3b4cf512ad7b53ba319a296d7609f8299c3b073e9a86d22",
+      "normalizedSha256": "b7ef065e7e7b9e8069ea3f6a3597f4e25e3ca4809b0ad2aa1bdae10abcbeaba6",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/cascadedShadowMaps.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/cascadedShadowMaps.glsl",
+      "sourceRawSha256": "6195647035f1a964c0a953df22f5d79bfa0e0e916f543e6acdcb20a2465e58e9",
+      "normalizedSha256": "21294861fe7f3c08e2843446fded66e6e748c0d0cc1d0260b83a5398539ec8cc",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/depth.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/depth.glsl",
+      "sourceRawSha256": "8e9a51f7743558281b33f5acb07a68879f4a9858a1b85103b27f22a44997449a",
+      "normalizedSha256": "ad6de9e39951d3bf8a5205f7cd1f4474f06499ae42d7808f5588d17a05bfe3d2",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/generators.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/generators.glsl",
+      "sourceRawSha256": "f05d0712263136dfd419da95101cd3c6e7d0b33ca10856b9fc3c704a81ba13a1",
+      "normalizedSha256": "eb7369ca4676391b7754ce21b32cda02004a18cc628189b8ad485c5110e0036a",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/interleavedGradientNoise.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/interleavedGradientNoise.glsl",
+      "sourceRawSha256": "73ab8a09f4dc2d6b1e9892e214424afb8bec1850811534dad2daaf25ceb84cb3",
+      "normalizedSha256": "a557f5b3929198c009ba24f942c31871839e06b56d8d8eb038b853baf388bbd4",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/math.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/math.glsl",
+      "sourceRawSha256": "65e8cde8db8ae3bce15d4fa358ae28b4506039ddd62fc0c57cb9060f527d76a3",
+      "normalizedSha256": "55373dcef9485064c15de7f1df586ee1e4865a32a340d77494b32eb20470448e",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/packing.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/packing.glsl",
+      "sourceRawSha256": "245a2cadd67b311add1d1cb26204456422a18c42909db6abd987304fd45b2bfe",
+      "normalizedSha256": "e46993470503af7aba5a974259725b433b3cc8c61eaa347274a561d868e985af",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/raySphereIntersection.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/raySphereIntersection.glsl",
+      "sourceRawSha256": "0fd1239aa0921f2630f17c3b0907150d03a72a554407f8e5738b0472fb472e5c",
+      "normalizedSha256": "bafb3ff6d6c9d60aa8a5b3a098906b8cc712a3a3e9cc7119d0688e9bb2b82463",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/transform.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/transform.glsl",
+      "sourceRawSha256": "eab21b1c958093ab38f9b223bf4b7be58e3d41ab4d7f50086d7740931dd7e7db",
+      "normalizedSha256": "81a99ca8d25eb1fbbadc49cbb9a799af4da2f1b317cedb1cea349a222f55e551",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/turbo.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/turbo.glsl",
+      "sourceRawSha256": "712915bd9e1f7a6e90ddfa4fbd5b9a9adaf69498ad9103cb77d309bf833b5831",
+      "normalizedSha256": "7c551505d6fe3c640f9cb040cf54639ae6a9b97dd56eaa976e665f1b23a13e7e",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/core/src/shaders/vogelDisk.glsl",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/core/shaders/vogelDisk.glsl",
+      "sourceRawSha256": "4a9efea72be7ecf2b82fcba45fe9f4aac23103b2076205eaab539963bbf33a02",
+      "normalizedSha256": "2171ac44bf7ab3c34d03c62da8ea2114bf45ec0cb526949d5da1c90c393acdc5",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/depthEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/depthEffect.frag",
+      "sourceRawSha256": "a00c756940fada816cbe4997864215aa2de32e0222d037657056d6136a6ec3b0",
+      "normalizedSha256": "5f2f968911f435699c7d502a6c806810ab0a045ba114c0f29bb827164852acb0",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/ditheringEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/ditheringEffect.frag",
+      "sourceRawSha256": "0ffe4d2f58b22c281b0e46ab81baec663d50b4c10d05ff7f4c77b06bc197c52c",
+      "normalizedSha256": "1e0a027ee24375fbe76adc56d809a95ff66278783a4b47eade092c7550669eda",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/downsampleThreshold.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/downsampleThreshold.frag",
+      "sourceRawSha256": "c790ff97ee6e2fba241059eacfd322b92df3eac43f2a16812077504af70d243e",
+      "normalizedSha256": "efe4e0541955d5ba53990b1c2f6e9e7fff441ef565ed446dd5ecc7cf49781860",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/downsampleThreshold.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/downsampleThreshold.vert",
+      "sourceRawSha256": "99c246ce91199428f755869c12ff256d0c5d595b00087a2c386bf8de658d2b99",
+      "normalizedSha256": "20789ba91777e66998731e4855b3a5bd216f9f21cf6a537b71b4baa17d55abb4",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/geometryEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/geometryEffect.frag",
+      "sourceRawSha256": "a4d34c5a17ac1240f3bfa265912fd9e587dc989ef4a59bb7bf0421ff435d92ad",
+      "normalizedSha256": "1688c5664c8d48f597980d1818a80115939884670b34ed659f891b15b10f1d4f",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/lensFlareEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/lensFlareEffect.frag",
+      "sourceRawSha256": "c63007ff17dc53d47b7d237c0fae4623f7b9914ad852547dc6eff62fd71d63d4",
+      "normalizedSha256": "772354fc69902763eabf3ccf93a6778b06a4f5ff7ff642e2b995e27ecf8aea44",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/lensFlareFeatures.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/lensFlareFeatures.frag",
+      "sourceRawSha256": "73f1009357c85ce90ac01d160c358ee16743505016ddcf22b95904b85f7b9548",
+      "normalizedSha256": "7d77cb2a81f83cb4ddb185bdbf6062af0d4f3b482dfe7e550d135403db2c9e75",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/lensFlareFeatures.vert",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/lensFlareFeatures.vert",
+      "sourceRawSha256": "308051588e6b8948db6f7107d630bf6abe4886f15ad8dc093daeed00177267c1",
+      "normalizedSha256": "3e7d7a288483fff5d8b8470f68d5fa93333e848645d3882b9b9aa4e2ae3cb0ef",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    },
+    {
+      "sourcePath": "packages/effects/src/shaders/normalEffect.frag",
+      "targetPath": "src/pages/EffectList/CesiumEffects/_shared/vendor/three-geospatial/effects/shaders/normalEffect.frag",
+      "sourceRawSha256": "733d443f2bebbf491abfac11b1f1669adb9599c921bdd179957947a53ca27330",
+      "normalizedSha256": "1817c194b230cfe431d388b005772cd36cc65260cf0a1793cef6c7980353651d",
+      "normalization": "utf8-lf-final-newline",
+      "status": "source-verbatim"
+    }
+  ]
+}
