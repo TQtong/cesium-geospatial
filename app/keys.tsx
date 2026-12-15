@@ -2,18 +2,25 @@
 import { useEffect, useState } from 'react'
 
 type Keys = { ion: string; google: string }
-export function getKeys(): Keys {
-  const defaults = {
-    ion: process.env.NEXT_PUBLIC_CESIUM_ION_TOKEN || '',
-    google: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''
-  }
+// GitHub project sites under the same account share a storage origin.
+const memoryOnly = process.env.NEXT_PUBLIC_PAGES_BUILD === 'true'
+let pageKeys: Keys = { ion: '', google: '' }
+
+function readOverrides(): Keys {
+  if (memoryOnly) return pageKeys
   try {
-    return {
-      ion: sessionStorage.getItem('cg.ion') || defaults.ion,
-      google: sessionStorage.getItem('cg.google') || defaults.google
-    }
+    return { ion: sessionStorage.getItem('cg.ion') || '', google: sessionStorage.getItem('cg.google') || '' }
   } catch {
-    return defaults
+    return pageKeys
+  }
+}
+
+export function getKeys(): Keys {
+  const keys = readOverrides()
+  if (memoryOnly) return keys
+  return {
+    ion: keys.ion || process.env.NEXT_PUBLIC_CESIUM_ION_TOKEN || '',
+    google: keys.google || process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''
   }
 }
 export function AccessForm({
@@ -27,10 +34,9 @@ export function AccessForm({
   const [ion, setIon] = useState('')
   const [google, setGoogle] = useState('')
   useEffect(() => {
-    try {
-      setIon(sessionStorage.getItem('cg.ion') || '')
-      setGoogle(sessionStorage.getItem('cg.google') || '')
-    } catch {}
+    const keys = readOverrides()
+    setIon(keys.ion)
+    setGoogle(keys.google)
   }, [])
   return (
     <form
@@ -42,12 +48,18 @@ export function AccessForm({
           setMessage(terrain ? '需要 Cesium ion 访问令牌。' : '请填写任意一种凭证。')
           return
         }
-        try {
-          sessionStorage.setItem('cg.ion', current.ion)
-          if (!terrain) sessionStorage.setItem('cg.google', current.google)
-          setMessage('已保存到当前标签页。')
-        } catch {
-          setMessage('浏览器禁止会话存储，凭证仅用于本次加载。')
+        if (memoryOnly) {
+          pageKeys = current
+          setMessage('凭证仅在当前页面有效，刷新后清除。')
+        } else {
+          try {
+            sessionStorage.setItem('cg.ion', current.ion)
+            if (!terrain) sessionStorage.setItem('cg.google', current.google)
+            setMessage('已保存到当前标签页。')
+          } catch {
+            pageKeys = current
+            setMessage('浏览器禁止会话存储，刷新后将清除凭证。')
+          }
         }
         onSave?.(current)
       }}
@@ -82,10 +94,13 @@ export function AccessForm({
           <button
             type="button"
             onClick={() => {
-              try {
-                sessionStorage.removeItem('cg.ion')
-                sessionStorage.removeItem('cg.google')
-              } catch {}
+              pageKeys = { ion: '', google: '' }
+              if (!memoryOnly) {
+                try {
+                  sessionStorage.removeItem('cg.ion')
+                  sessionStorage.removeItem('cg.google')
+                } catch {}
+              }
               setIon('')
               setGoogle('')
               setMessage('已清除标签页凭证。')

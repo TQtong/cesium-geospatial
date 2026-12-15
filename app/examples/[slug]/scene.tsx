@@ -110,7 +110,12 @@ export default function Scene({ item }: { item: Example }) {
                 ? '此案例使用 Cesium World Terrain，需要能访问 ion 资产 1 的令牌。'
                 : '可填写启用 Map Tiles API 的 Google 密钥，或有权访问 Google 实景瓦片的 Cesium ion 令牌。'}
             </p>
-            <p>凭证保存在当前标签页。请求在线资源可能产生服务商费用。</p>
+            <p>
+              {process.env.NEXT_PUBLIC_PAGES_BUILD === 'true'
+                ? '凭证只保存在页面内存中，刷新后清除。'
+                : '凭证保存在当前标签页。'}
+              请求在线资源可能产生服务商费用。
+            </p>
             <AccessForm terrain={item.online === 'terrain'} onSave={setAccess} />
             <div className="gate-links">
               <Link href="/docs#keys">配置指南</Link>

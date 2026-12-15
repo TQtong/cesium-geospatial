@@ -55,7 +55,11 @@ export default function Docs() {
             的浏览器密钥。
           </p>
           <p>
-            仅使用限制来源、具有最小读取权限的浏览器凭证。凭证保存在当前标签页的会话存储中，加载资源时会发给相应服务商。在线服务按各自条款计费。
+            仅使用限制来源、具有最小读取权限的浏览器凭证。
+            {process.env.NEXT_PUBLIC_PAGES_BUILD === 'true'
+              ? '凭证只保存在当前页面内存中，刷新后清除。'
+              : '凭证保存在当前标签页的会话存储中。'}
+            加载资源时会将凭证发给相应服务商。在线服务按各自条款计费。
           </p>
           <AccessForm />
           <h2 id="modules">开发接入</h2>
@@ -86,6 +90,8 @@ export default function Docs() {
             Littlest Tokyo 由 Glen Fox 创作。实时图像以案例页 Cesium 渲染及场景内署名为准。
           </p>
           <p>
+            <a href="https://github.com/TQtong/cesium-geospatial/blob/main/LICENSE">MIT 许可证</a>
+            {' · '}
             <a href={publicPath('/textures/EffectList/three-geospatial/THIRD_PARTY_NOTICES.md')}>
               第三方资源与许可清单
             </a>
