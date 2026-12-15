@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "@react-three/drei",
+  "sourceVersion": "10.7.7",
+  "sourceRoot": "three-geospatial/node_modules/@react-three/drei",
+  "policy": "Preserve the pinned Story's GizmoHelper/GizmoViewport, Environment and RenderCubeTexture active paths; adapt only the React/Fiber scene and HDR resource carrier to persistent Cesium WebGL2 commands and lifecycle hooks. Source hashes do not certify incomplete adapters.",
+  "entries": [
+    {
+      "sourcePath": "core/RenderCubeTexture.js",
+      "sourceSha256": "7ccabefb5c61c32a3044bc34470f0e14f1c6adaa2a366ffa030ca991c93578b4",
+      "targets": ["_shared/sky/SourceSkyEnvironmentMap.ts", "_shared/sky/SourceSkyPmrem.ts"],
+      "activePath": "resolution times initial viewport.dpr; memo dependencies [resolution, flip]; HalfFloatType, no mipmaps; Container frames=Infinity and renderPriority=-1",
+      "adaptationStatus": "incomplete: initial DPR/memo and consumer-driven PMREM updates are not carried",
+      "remainingGap": "The Cesium sky cube/PMREM carrier is fixed at 64 pixels, does not carry source DPR/memo semantics, and prefilters unconditionally instead of the source consumer/version path. See architecture document 06 section 7."
+    },
+    {
+      "sourcePath": "core/useEnvironment.js",
+      "sourceSha256": "1132fe1112d56434e559210cc8a95233e09b1a94b39a7d7fd9be82d0f8415d8e",
+      "targets": ["_shared/assets/AssetStore.ts", "_shared/effects/SourceLensFlareEnvironment.ts"],
+      "activePath": "Lens Story .hdr uses three-stdlib RGBELoader, EquirectangularReflectionMapping and srgb-linear"
+    },
+    {
+      "sourcePath": "core/GizmoHelper.js",
+      "sourceSha256": "93526ec2316af990bd7709a0514d710e5d9aaf5845fe2d40023f9093b95a2841",
+      "targets": [
+        "_shared/core/SourceGizmoViewport.ts",
+        "_shared/components/GeospatialCasePage.vue"
+      ],
+      "activePath": "top-left alignment, [80,80] margin, virtual orthographic camera at z=200, inverse main-camera matrix and 2π rad/s rotateTowards tween",
+      "adaptationStatus": "incomplete: focus-cache/rebase updates, public Cesium pose transfer and native input suspension/restoration are fixed; source default-controls ownership, case 29 depth and full visual equivalence remain unverified",
+      "remainingGap": "All five pinned Stories omit OrbitControls makeDefault and Gizmo onTarget/onUpdate. Original GizmoHelper throws after partial camera mutation when state.controls is undefined; this is an isolated CPU source-boundary observation, not a browser-crash certification or authority to change the dependency. Current setFocusTarget refreshes sourceFocus immediately; page rebase diagnostics now match the new geographic focus. Six-axis CPU regression covers public Cesium pose transfer, native input pause and completion/cancellation/destruction restoration. Case 01 keeps the native Cesium POV target reference while inputs are disabled; its navigation distance comes from Camera.getMagnitude instead of ECEF-origin radius. Other cases retain the source-origin radius. No external controls are installed. Case 29 requests source Canvas depth=false but carrier Gizmo depth=true. See architecture document 09 section 6.6; visual and full lifecycle behavior remain unverified."
+    },
+    {
+      "sourcePath": "core/GizmoViewport.js",
+      "sourceSha256": "01c5a87b747108cb9b637a710ca459207f18dd345fc3a5d7b4d710be36daeb70",
+      "targets": ["_shared/core/SourceGizmoViewport.ts"],
+      "activePath": "three axis boxes, group scale 40, six CanvasTexture axis heads, labels/colors/opacity/alphaTest and hover scale"
+    }
+  ]
+}
