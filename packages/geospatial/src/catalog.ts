@@ -11,6 +11,7 @@ import scene10 from './scenarios/10-lut-single-mie'
 import scene11 from './scenarios/11-lut-higher-order'
 import scene12 from './scenarios/12-atmosphere-lighting'
 import scene13 from './scenarios/13-atmosphere-lighting-mask'
+import scene14 from './scenarios/14-atmosphere-origin-rebasing'
 
 export const scenarios = [
   scene01,
@@ -25,5 +26,6 @@ export const scenarios = [
   scene10,
   scene11,
   scene12,
-  scene13
+  scene13,
+  scene14
 ]
