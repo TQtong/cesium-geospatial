@@ -100,3 +100,7 @@ npm start
 感谢 [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) 的作者与贡献者。保留了 [上游 MIT 许可证](packages/geospatial/src/vendor/three-geospatial/LICENSE)。首页部分封面来自上游文档，其余为数据可视化与示意图。封面仅供导航，实际效果请以运行中的 Cesium 场景为准。
 
 第三方代码、模型、星表、封面和数据各有对应的许可与署名，详见 [第三方声明](THIRD_PARTY_NOTICES.zh-CN.md) 和 [资产清单](public/textures/EffectList/three-geospatial/asset-manifest.json)。
+
+## 许可证
+
+本项目原创代码采用 [MIT 许可证](LICENSE)，版权归 TQtong 所有（2026）。第三方代码、模型、影像和数据遵循[各自的许可与署名要求](THIRD_PARTY_NOTICES.zh-CN.md)。

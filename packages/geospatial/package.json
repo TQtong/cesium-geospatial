@@ -2,6 +2,7 @@
   "name": "@cesium-geospatial/core",
   "version": "0.1.0",
   "description": "CesiumJS rendering passes, GLSL shaders and React controls for Cesium Geospatial.",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/TQtong/cesium-geospatial.git",

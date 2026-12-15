@@ -94,3 +94,7 @@ During development Vite watches the rendering library, GLSL and workers, while N
 ## Credits
 
 The [upstream MIT license](packages/geospatial/src/vendor/three-geospatial/LICENSE) is preserved. Some gallery covers come from the upstream documentation. Others are diagrams and data visualizations. See the [third-party notices](THIRD_PARTY_NOTICES.md) and [asset manifest](public/textures/EffectList/three-geospatial/asset-manifest.json) for the individual credits and terms.
+
+## License
+
+[MIT](LICENSE) © 2026 TQtong. Third-party code, models, imagery and data retain their [individual licenses and credits](THIRD_PARTY_NOTICES.md).
