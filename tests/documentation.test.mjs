@@ -18,10 +18,13 @@ test('English guides keep Chinese text confined to the README language switcher'
   }
 })
 
-test('both example guides link every registered scene exactly once, in catalog order', async () => {
+test('both example guides link each scene to its source and live demo in catalog order', async () => {
   for (const file of ['docs/examples.md', 'docs/examples.zh-CN.md']) {
     const guide = await readFile(file, 'utf8')
     const links = [...guide.matchAll(/\]\(\.\.\/packages\/geospatial\/src\/scenarios\/([a-z0-9-]+)\.ts\)/g)]
-    assert.deepEqual(links.map(match => match[1]), catalog.map(scene => scene.slug), file)
+    const demos = [...guide.matchAll(/\]\(https:\/\/tqtong\.github\.io\/cesium-geospatial\/examples\/([a-z0-9-]+)\/\)/g)]
+    const slugs = catalog.map(scene => scene.slug)
+    assert.deepEqual(links.map(match => match[1]), slugs, file + ' sources')
+    assert.deepEqual(demos.map(match => match[1]), slugs, file + ' demos')
   }
 })
