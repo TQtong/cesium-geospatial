@@ -16,9 +16,9 @@
 
 ## 特别感谢
 
-**没有 [three-geospatial](https://github.com/takram-design-engineering/three-geospatial)，就没有今天的 Cesium Geospatial。**
+**没有** [three **Geospatial**](https://github.com/takram-design-engineering/three-geospatial)**，就没有今天的 Cesium Geospatial。**
 
-特别感谢 Shota Matsuda 和 three-geospatial 的每一位贡献者。正是因为你们公开了算法、GLSL 着色器和完整的示例，我们才能将这些效果移植到 CesiumJS 中。
+特别感谢 Shota Matsuda 和 three **Geospatial** 的每一位贡献者。正是因为你们公开了算法、GLSL 着色器和完整的示例，我们才能将这些效果移植到 CesiumJS 中。
 
 ## 体验案例
 
@@ -28,11 +28,11 @@
 
 | 在线运行 | 可以试试 | 源码 |
 | --- | --- | --- |
-| [07 · 透射率](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | 切换 **Source** 下的 `generator`、`binary` 和 `exr`，对比实时生成和预计算的查找表。 | [场景定义](packages/geospatial/src/scenarios/07-lut-transmittance.ts) |
-| [14 · 小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | 展开 **Pass graph**，查看光照和阴影经过哪些渲染阶段。 | [场景定义](packages/geospatial/src/scenarios/14-atmosphere-origin-rebasing.ts) |
-| [18 · 星表与天球](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | 点击 **Local date → Animate**，观察 9,096 颗恒星的视运动。 | [场景定义](packages/geospatial/src/scenarios/18-stars-basic.ts) |
-| [26 · 体积形状](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | 调高 **Threshold**，观察云团中密度较高的部分。 | [场景定义](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
-| [27 · 体积云与光柱](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | 将 **Coverage** 从 0.30 调至 0.60，再开关 **Rendering → Light shafts** 对比光柱。 | [场景定义](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
+| [07 · 透射率](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | 在「Source」中切换 generator、binary 和 exr，对比实时生成和预计算的查找表。 | [场景定义](packages/geospatial/src/scenarios/07-lut-transmittance.ts) |
+| [14 · 小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | 展开「Pass graph」，查看光照和阴影经过哪些渲染阶段。 | [场景定义](packages/geospatial/src/scenarios/14-atmosphere-origin-rebasing.ts) |
+| [18 · 星表与天球](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | 点击「Local date → Animate」，观察 9,096 颗恒星的视运动。 | [场景定义](packages/geospatial/src/scenarios/18-stars-basic.ts) |
+| [26 · 体积形状](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | 调高「Threshold」，观察云团中密度较高的部分。 | [场景定义](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
+| [27 · 体积云与光柱](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | 将「Coverage」从 0.30 调至 0.60，再切换「Rendering → Light shafts」对比光柱效果。 | [场景定义](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
 
 在案例库首页按 `/`，输入两位编号即可定位案例。
 

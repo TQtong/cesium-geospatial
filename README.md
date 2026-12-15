@@ -16,9 +16,9 @@
 
 ## Special Thanks
 
-**Cesium Geospatial would not exist without [three-geospatial](https://github.com/takram-design-engineering/three-geospatial).**
+**Cesium Geospatial would not exist without** [three **Geospatial**](https://github.com/takram-design-engineering/three-geospatial).
 
-Thank you to Shota Matsuda and every contributor to three-geospatial. Your open source shaders, algorithms and working examples made this CesiumJS port possible.
+Thank you to Shota Matsuda and every contributor to three **Geospatial**. Your open source shaders, algorithms and working examples made this CesiumJS port possible.
 
 ## Explore the scenes
 
@@ -28,11 +28,11 @@ Each scene runs in one **CesiumJS 1.133.1** Viewer, using its WebGL2 context. Th
 
 | Run in your browser | What to try | Source |
 | --- | --- | --- |
-| [07 · Transmittance](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | Switch **Source** between `generator`, `binary` and `exr` to compare the same atmospheric lookup table. | [Settings](packages/geospatial/src/scenarios/07-lut-transmittance.ts) |
-| [14 · Littlest Tokyo](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | Open **Pass graph** to inspect the rendering stages behind the light and shadows. | [Settings](packages/geospatial/src/scenarios/14-atmosphere-origin-rebasing.ts) |
-| [18 · Star catalog](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | Choose **Local date → Animate** to follow the apparent rotation of 9,096 stars. | [Settings](packages/geospatial/src/scenarios/18-stars-basic.ts) |
-| [26 · Cloud density](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | Raise **Threshold** to isolate the densest regions of the volume. | [Settings](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
-| [27 · Volumetric clouds](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | Increase **Coverage** from 0.30 to 0.60, then toggle **Rendering → Light shafts**. | [Settings](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
+| [07 · Transmittance](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | Switch Source between generator, binary and exr to compare the same atmospheric lookup table. | [Settings](packages/geospatial/src/scenarios/07-lut-transmittance.ts) |
+| [14 · Littlest Tokyo](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | Open Pass graph to inspect the rendering stages behind the light and shadows. | [Settings](packages/geospatial/src/scenarios/14-atmosphere-origin-rebasing.ts) |
+| [18 · Star catalog](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | Choose Local date → Animate to follow the apparent rotation of 9,096 stars. | [Settings](packages/geospatial/src/scenarios/18-stars-basic.ts) |
+| [26 · Cloud density](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | Raise Threshold to isolate the densest regions of the volume. | [Settings](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
+| [27 · Volumetric clouds](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | Increase Coverage from 0.30 to 0.60, then toggle Rendering → Light shafts. | [Settings](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
 
 The gallery navigation is in Chinese. Press `/` on the gallery page and enter a two-digit example number. The controls use English labels.
 
