@@ -30,6 +30,7 @@ import scene29 from './scenarios/29-clouds-origin-rebasing'
 import scene30 from './scenarios/30-clouds-vanilla'
 import scene31 from './scenarios/31-clouds-tiles-tokyo'
 import scene32 from './scenarios/32-clouds-tiles-fuji'
+import scene33 from './scenarios/33-clouds-tiles-london'
 
 export const scenarios = [
   scene01,
@@ -63,5 +64,6 @@ export const scenarios = [
   scene29,
   scene30,
   scene31,
-  scene32
+  scene32,
+  scene33
 ]
