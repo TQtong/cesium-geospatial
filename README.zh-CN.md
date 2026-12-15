@@ -1,14 +1,14 @@
 # Cesium Geospatial
 
-[English](README.md) · **简体中文** · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [全部 33 个案例](docs/examples.zh-CN.md) · [版本记录](CHANGELOG.zh-CN.md)
+[English](README.md) · **简体中文** · [**在线运行**](https://tqtong.github.io/cesium-geospatial/) · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [全部 33 个案例](docs/examples.zh-CN.md) · [版本记录](CHANGELOG.zh-CN.md)
 
 用 CesiumJS 运行 **33 个交互式 WebGL2 案例**。你可以调节微缩街区的日照，查看物理天空背后的大气散射查找表，或改变山顶上方的云层高度。**其中 26 个案例无需地图密钥。**
 
-| [07 · 透射率](packages/geospatial/src/scenarios/07-lut-transmittance.ts) | [18 · 星表](packages/geospatial/src/scenarios/18-stars-basic.ts) | [27 · 体积云](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
+| [07 · 透射率](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | [18 · 星表](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | [27 · 体积云](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) |
 | :---: | :---: | :---: |
-| ![大气透射率的颜色分布](public/covers/transmittance.webp) | ![星等不同的恒星](public/covers/stars.webp) | ![穿过云层的阳光](public/covers/cloud-rays.webp) |
+| [![大气透射率的颜色分布](public/covers/transmittance.webp)](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | [![星等不同的恒星](public/covers/stars.webp)](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | [![穿过云层的阳光](public/covers/cloud-rays.webp)](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) |
 
-*上图为案例数据的可视化预览。点击标题可查看场景定义。*
+*上图为案例数据的可视化预览。点击标题或图片即可在线运行。*
 
 **本项目主要参考 [takram-design-engineering/three-geospatial](https://github.com/takram-design-engineering/three-geospatial)**，作者为 Shota Matsuda。算法、GLSL、案例参数和渲染顺序以 [上游提交 b012ad06d858fc035d88aacfd73f092f93c994e4](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4) 为基准。每个案例的「参考源码」会打开该版本的 Story。
 
@@ -36,15 +36,15 @@ npm ci
 npm run dev
 ```
 
-打开 [案例库](http://localhost:3000/) 或 [使用指南](http://localhost:3000/docs)。首次启动会准备 Cesium 静态资源并构建渲染库。可以先打开下面几个免凭证案例。
+打开[本地案例库](http://localhost:3000/) 或 [使用指南](http://localhost:3000/docs)。首次启动会准备 Cesium 静态资源并构建渲染库。可以先打开下面几个免凭证案例。
 
-| 案例 | 可以试试 |
+| 在线运行 | 可以试试 |
 | --- | --- |
-| [01 视点与相机](http://localhost:3000/examples/01-point-of-view) | 调整经纬度，点击 Source defaults 恢复初始视点 |
-| [07 透射率查找表](http://localhost:3000/examples/07-lut-transmittance) | 在 GPU 实时生成和预计算的 EXR 之间切换 |
-| [14 小东京](http://localhost:3000/examples/14-atmosphere-origin-rebasing) | 调整时间、光照与色调映射 |
-| [18 星表与天球](http://localhost:3000/examples/18-stars-basic) | 推进时间，观察 9,096 颗恒星的视运动 |
-| [27 体积云与光柱](http://localhost:3000/examples/27-clouds-basic) | 修改云层覆盖率和渲染质量，需要访问下文的 STBN 数据 |
+| [01 视点与相机](https://tqtong.github.io/cesium-geospatial/examples/01-point-of-view/) | 调整经纬度，点击 Source defaults 恢复初始视点 |
+| [07 透射率查找表](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | 在 GPU 实时生成和预计算的 EXR 之间切换 |
+| [14 小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | 调整时间、光照与色调映射 |
+| [18 星表与天球](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | 推进时间，观察 9,096 颗恒星的视运动 |
+| [27 体积云与光柱](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | 修改云层覆盖率和渲染质量，需要访问下文的 STBN 数据 |
 
 首页按 `/` 聚焦搜索框，可输入编号、中文标题或英文名称。切换案例会销毁上一个 Viewer。首次进入大气或云层场景时，GPU 编译着色器和生成查找表需要一些时间。
 
@@ -52,7 +52,7 @@ npm run dev
 
 ## 数据与凭证
 
-26 个案例无需 Cesium ion 或 Google 密钥。其余 7 个案例带有钥匙图标，可在 [访问凭证](http://localhost:3000/docs#keys) 或案例入口配置。网页表单使用当前标签页的 `sessionStorage`，可在指南中清除。
+26 个案例无需 Cesium ion 或 Google 密钥。其余 7 个案例带有钥匙图标，可在[访问凭证](https://tqtong.github.io/cesium-geospatial/docs/#keys)或案例入口配置。在线版仅在内存中保留凭证，刷新或关闭页面即清除。本地开发时凭证保存在当前标签页的 `sessionStorage` 中。两种模式均可在指南中清除凭证。
 
 | 编号 | 资源 | 配置 |
 | --- | --- | --- |
@@ -93,7 +93,11 @@ npm run build
 npm start
 ```
 
-开发模式下 Vite 监听库源码，Next.js 负责网站热更新。单独构建库可运行 `npm run build:lib`。生产部署从域名根路径提供服务，并保留 `public/cesium` 下的 Workers、Widgets、Assets 和 ThirdParty 资源。升级 Cesium 前请先验证版本桥。
+开发模式下 Vite 监听库源码，Next.js 负责网站热更新。单独构建库可运行 `npm run build:lib`。使用 Node.js 部署时，从域名根路径提供服务，并保留 `public/cesium` 下的 Workers、Widgets、Assets 和 ThirdParty 资源。升级 Cesium 前请先验证版本桥。
+
+## GitHub Pages 部署
+
+推送到 `main` 会触发[部署工作流](.github/workflows/pages.yml)，也可以在 GitHub Actions 中手动运行。工作流会拉取 Git LFS 资源、运行测试、按 Pages 子路径构建静态网站。页面路由和资源校验通过后，才会发布 `out/` 目录。
 
 ## 来源与署名
 

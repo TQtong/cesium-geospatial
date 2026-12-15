@@ -1,14 +1,14 @@
 # Cesium Geospatial
 
-**English** · [简体中文](README.zh-CN.md) · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [All 33 examples](docs/examples.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md) · [**Live demo**](https://tqtong.github.io/cesium-geospatial/) · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [All 33 examples](docs/examples.md) · [Changelog](CHANGELOG.md)
 
 Explore **33 interactive WebGL2 examples** built with CesiumJS. Move the Sun across a miniature city, inspect the scattering tables behind a physical sky, or adjust cloud layers above a landscape. **26 examples run without a map API key.**
 
-| [07 · Transmittance](packages/geospatial/src/scenarios/07-lut-transmittance.ts) | [18 · Star catalog](packages/geospatial/src/scenarios/18-stars-basic.ts) | [27 · Volumetric clouds](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
+| [07 · Transmittance](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | [18 · Star catalog](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | [27 · Volumetric clouds](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) |
 | :---: | :---: | :---: |
-| ![Atmospheric transmittance gradient](public/covers/transmittance.webp) | ![Stars at different magnitudes](public/covers/stars.webp) | ![Sunlight through a cloud layer](public/covers/cloud-rays.webp) |
+| [![Atmospheric transmittance gradient](public/covers/transmittance.webp)](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | [![Stars at different magnitudes](public/covers/stars.webp)](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | [![Sunlight through a cloud layer](public/covers/cloud-rays.webp)](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) |
 
-*These previews visualize the example data. Select a title to read the scene definition.*
+*These previews visualize the example data. Select a title or image to run the example.*
 
 **Primary reference** — [takram-design-engineering/three-geospatial](https://github.com/takram-design-engineering/three-geospatial) by Shota Matsuda. This independent port follows the GLSL, parameters and pass order at [commit b012ad06](https://github.com/takram-design-engineering/three-geospatial/tree/b012ad06d858fc035d88aacfd73f092f93c994e4). Each scene uses one **CesiumJS 1.133.1** Viewer and its WebGL2 context. No Three.js or Vue runtime is required.
 
@@ -36,19 +36,19 @@ npm run dev
 
 Open the [local gallery](http://localhost:3000/). Press `/` and search by number or English title. Use the [guide](http://localhost:3000/docs) for setup, the side panel to adjust scene parameters and the code icon in the toolbar to open the original example. The gallery interface is primarily in Chinese.
 
-| Try locally | What to look for |
+| Run online | What to look for |
 | --- | --- |
-| [01 · Point of View](http://localhost:3000/examples/01-point-of-view) | Change longitude and latitude, then select **Source defaults** to reset the view. |
-| [07 · Transmittance](http://localhost:3000/examples/07-lut-transmittance) | Compare GPU-generated values with the binary and EXR tables. |
-| [14 · Littlest Tokyo](http://localhost:3000/examples/14-atmosphere-origin-rebasing) | Change the time of day and watch the shadows cross the streets. |
-| [18 · Star catalog](http://localhost:3000/examples/18-stars-basic) | Advance time and follow the apparent rotation of 9,096 stars. |
-| [27 · Clouds and light shafts](http://localhost:3000/examples/27-clouds-basic) | Change cloud coverage and rendering quality. This scene fetches STBN. |
+| [01 · Point of View](https://tqtong.github.io/cesium-geospatial/examples/01-point-of-view/) | Change longitude and latitude, then select **Source defaults** to reset the view. |
+| [07 · Transmittance](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | Compare GPU-generated values with the binary and EXR tables. |
+| [14 · Littlest Tokyo](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | Change the time of day and watch the shadows cross the streets. |
+| [18 · Star catalog](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | Advance time and follow the apparent rotation of 9,096 stars. |
+| [27 · Clouds and light shafts](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | Change cloud coverage and rendering quality. This scene fetches STBN. |
 
 On first use, the GPU compiles shaders and may generate lookup tables. If a model or texture fails to load, run `npm test` to check the local asset sizes and hashes.
 
 ## Data and access
 
-Enter credentials in the [local access form](http://localhost:3000/docs#keys) or when opening a scene marked with a key. The form uses the current tab’s `sessionStorage`. You can clear it from the guide.
+Enter credentials in the [access form](https://tqtong.github.io/cesium-geospatial/docs/#keys) or when opening a scene marked with a key. The live demo keeps them in memory until you reload or close the page. Local development uses the current tab’s `sessionStorage`. You can clear credentials from the guide.
 
 | Examples | Map service | Required access |
 | --- | --- | --- |
@@ -89,7 +89,11 @@ npm run build
 npm start
 ```
 
-During development Vite watches the rendering library, GLSL and workers, while Next.js serves the site. Run `npm run build:lib` to build only `@cesium-geospatial/core`. Deploy from the domain root with the generated `public/cesium` directory intact. Check the version-specific bridge before upgrading CesiumJS.
+During development Vite watches the rendering library, GLSL and workers, while Next.js serves the site. Run `npm run build:lib` to build only `@cesium-geospatial/core`. For Node.js hosting, serve the site from the domain root with the generated `public/cesium` directory intact. Check the version-specific bridge before upgrading CesiumJS.
+
+## GitHub Pages
+
+The [deployment workflow](.github/workflows/pages.yml) runs on pushes to `main` and can also be started manually from GitHub Actions. It downloads the Git LFS assets, runs the tests, builds a static site under the Pages base path and checks the exported routes and assets before publishing `out/`.
 
 ## Credits
 
