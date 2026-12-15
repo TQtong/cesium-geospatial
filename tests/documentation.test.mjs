@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { catalog } from '../app/data.ts'
 
 test('English guides keep Chinese text confined to the README language switcher', async () => {
-  for (const base of ['README', 'CHANGELOG', 'THIRD_PARTY_NOTICES', 'docs/examples']) {
+  for (const base of ['README', 'CHANGELOG', 'THIRD_PARTY_NOTICES', 'docs/examples', 'docs/setup']) {
     const english = await readFile(base + '.md', 'utf8')
     const chinese = await readFile(base + '.zh-CN.md', 'utf8')
     const switcher = '[简体中文](README.zh-CN.md)'
