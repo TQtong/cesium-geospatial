@@ -623,10 +623,16 @@ button:disabled {
   width: 100%;
   border: 1px solid #ced9e7;
   outline-offset: 0;
+  color-scheme: light;
+  color: var(--ink);
   background: white;
   border-radius: 7px;
   padding: 10px 14px;
   margin-top: 6px;
+}
+.access input::placeholder {
+  color: #596a80;
+  opacity: 1;
 }
 .access label {
   font-weight: 650;
