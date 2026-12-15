@@ -1,6 +1,6 @@
 # Cesium Geospatial
 
-**English** · [Simplified Chinese](README.zh-CN.md) · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [All 33 examples](docs/examples.md) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md) · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [All 33 examples](docs/examples.md) · [Changelog](CHANGELOG.md)
 
 Explore **33 interactive WebGL2 examples** built with CesiumJS. Move the Sun across a miniature city, inspect the scattering tables behind a physical sky, or adjust cloud layers above a landscape. **26 examples run without a map API key.**
 
