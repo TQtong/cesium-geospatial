@@ -1,6 +1,6 @@
 # Cesium Geospatial
 
-[English](README.md) · **简体中文** · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [全部 33 个案例](docs/examples.md) · [版本记录](CHANGELOG.md)
+[English](README.md) · **简体中文** · [**v0.1.0**](https://github.com/TQtong/cesium-geospatial/releases/tag/v0.1.0) · [全部 33 个案例](docs/examples.zh-CN.md) · [版本记录](CHANGELOG.zh-CN.md)
 
 用 CesiumJS 运行 **33 个交互式 WebGL2 案例**。你可以调节微缩街区的日照，查看物理天空背后的大气散射查找表，或改变山顶上方的云层高度。**其中 26 个案例无需地图密钥。**
 
@@ -99,4 +99,4 @@ npm start
 
 感谢 [three-geospatial](https://github.com/takram-design-engineering/three-geospatial) 的作者与贡献者。保留了 [上游 MIT 许可证](packages/geospatial/src/vendor/three-geospatial/LICENSE)。首页部分封面来自上游文档，其余为数据可视化与示意图。封面仅供导航，实际效果请以运行中的 Cesium 场景为准。
 
-第三方代码、模型、星表、封面和数据各有对应的许可与署名，详见 [第三方声明](THIRD_PARTY_NOTICES.md) 和 [资产清单](public/textures/EffectList/three-geospatial/asset-manifest.json)。
+第三方代码、模型、星表、封面和数据各有对应的许可与署名，详见 [第三方声明](THIRD_PARTY_NOTICES.zh-CN.md) 和 [资产清单](public/textures/EffectList/three-geospatial/asset-manifest.json)。
