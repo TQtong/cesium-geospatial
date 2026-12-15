@@ -15,6 +15,7 @@ import scene14 from './scenarios/14-atmosphere-origin-rebasing'
 import scene15 from './scenarios/15-atmosphere-vanilla'
 import scene16 from './scenarios/16-sky-basic'
 import scene17 from './scenarios/17-sky-environment-map'
+import scene18 from './scenarios/18-stars-basic'
 
 export const scenarios = [
   scene01,
@@ -33,5 +34,6 @@ export const scenarios = [
   scene14,
   scene15,
   scene16,
-  scene17
+  scene17,
+  scene18
 ]
