@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "three": "0.184.0",
+  "postprocessing": "6.39.1",
+  "scope": "Original EffectPass/EffectMaterial/WebGLProgram output boundary assembled from source Cloud/Aerial fragments, NORMAL blend and SKIP_RENDERING=true. Uniform values are descriptor fixtures; original effect constructors/updates, source vertex math and GPU execution are not tested here. Existing source licenses apply.",
+  "programs": {
+    "aerial": {
+      "main": "void main(){ vec4 color0=texture2D(inputBuffer,UV);vec4 color1=vec4(0.0);e0MainImage(color0, UV, color1);\n\tcolor0 = blend23(color0, color1, e0BlendOpacity); color0.a=clamp(color0.a,0.0,1.0);gl_FragColor=color0;\n#ifdef ENCODE_OUTPUT\ngl_FragColor = linearToOutputTexel( gl_FragColor );\n#endif\n#ifdef DITHERING\n\tgl_FragColor.rgb = dithering( gl_FragColor.rgb );\n#endif\n}",
+      "blend": "vec4 blend23(const in vec4 dst,const in vec4 src,const in float opacity){return mix(dst,src,opacity);}",
+      "transfer": "vec4 sRGBTransferOETF( in vec4 value ) {\n\treturn vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );\n}",
+      "output": "vec4 linearToOutputTexel( vec4 value ) {\n\treturn sRGBTransferOETF( vec4( value.rgb * mat3( 1.0000,-0.0000,-0.0000,-0.0000,1.0000,0.0000,0.0000,0.0000,1.0000 ), value.a ) );\n}",
+      "opacity": {
+        "e0BlendOpacity": 1
+      }
+    },
+    "clouds-aerial": {
+      "main": "void main(){ vec4 color0=texture2D(inputBuffer,UV);vec4 color1=vec4(0.0);e0MainImage(color0, UV, color1);\n\tcolor0 = blend23(color0, color1, e0BlendOpacity);\n\n\te1MainImage(color0, UV, color1);\n\tcolor0 = blend23(color0, color1, e1BlendOpacity); color0.a=clamp(color0.a,0.0,1.0);gl_FragColor=color0;\n#ifdef ENCODE_OUTPUT\ngl_FragColor = linearToOutputTexel( gl_FragColor );\n#endif\n#ifdef DITHERING\n\tgl_FragColor.rgb = dithering( gl_FragColor.rgb );\n#endif\n}",
+      "blend": "vec4 blend23(const in vec4 dst,const in vec4 src,const in float opacity){return mix(dst,src,opacity);}",
+      "transfer": "vec4 sRGBTransferOETF( in vec4 value ) {\n\treturn vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );\n}",
+      "output": "vec4 linearToOutputTexel( vec4 value ) {\n\treturn sRGBTransferOETF( vec4( value.rgb * mat3( 1.0000,-0.0000,-0.0000,-0.0000,1.0000,0.0000,0.0000,0.0000,1.0000 ), value.a ) );\n}",
+      "cloudMain": "void e0MainImage(const vec4 inputColor, const vec2 uv, out vec4 outputColor) {\n  #ifdef e0SKIP_RENDERING\n  outputColor = inputColor;\n  #else // e0SKIP_RENDERING\n  vec4 clouds = texture(e0CloudsBuffer, uv);\n  outputColor.rgb = inputColor.rgb * (1.0 - clouds.a) + clouds.rgb;\n  outputColor.a = inputColor.a * (1.0 - clouds.a) + clouds.a;\n  #endif // e0SKIP_RENDERING\n}",
+      "opacity": {
+        "e0BlendOpacity": 1,
+        "e1BlendOpacity": 1
+      }
+    }
+  }
+}
