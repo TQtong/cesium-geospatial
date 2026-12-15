@@ -7,42 +7,6 @@ import { ArrowUpRight, Check, Copy, Terminal } from 'lucide-react'
 import type { Example } from '../data'
 import styles from './sdk.module.css'
 
-export function Contents({ sections }: { sections: Record<string, string> }) {
-  const nav = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(Object.keys(sections)[0])
-  useEffect(() => {
-    const chapters = Object.keys(sections).map(id => document.getElementById(id)!)
-    function update() {
-      const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-      const current = chapters.filter(section => section.getBoundingClientRect().top <= 110)
-      setActive((bottom ? chapters.at(-1)! : current.at(-1) ?? chapters[0]).id)
-    }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [sections])
-  useEffect(() => {
-    const menu = nav.current
-    const link = menu?.querySelector<HTMLAnchorElement>('[aria-current]')
-    if (menu && link && menu.scrollWidth > menu.clientWidth) {
-      menu.scrollLeft = link.offsetLeft - (menu.clientWidth - link.offsetWidth) / 2
-    }
-  }, [active])
-  return (
-    <nav ref={nav} className={styles.contents} aria-label="SDK 文档目录">
-      {Object.entries(sections).map(([id, title]) => (
-        <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>
-          {title}
-        </a>
-      ))}
-    </nav>
-  )
-}
-
 // Only highlight the tokens used by these snippets. Copy the original text verbatim.
 function highlight(source: string) {
   return source.split(/('[^'\n]*'|\b(?:await|import|from|const|if|new|throw|export|default|function|return|true|false)\b|\b\d+(?:\.\d+)?\b)/g)

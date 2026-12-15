@@ -37,8 +37,58 @@ try {
     if (process.env.SDK_SCREENSHOTS) {
       await page.screenshot({ path: join(process.env.SDK_SCREENSHOTS, 'sdk-' + width + '.png') })
     }
+    const search = page.getByRole('textbox', { name: '搜索参数、方法或用途' })
+    await search.fill('clouds.layers[1].height')
+    await page.locator('#sdk-index a').first().click()
+    await page.waitForURL('**/#cloud-layers-height')
+    const layer = page.locator('#cloud-layers-height')
+    await page.waitForFunction(() => {
+      const top = document.getElementById('cloud-layers-height').getBoundingClientRect().top
+      return top >= 0 && top <= 160
+    })
+    assert.match(await layer.innerText(), /云层厚度/)
+    assert.equal(await search.inputValue(), '')
+    await search.fill('云量')
+    await search.press('ArrowDown')
+    assert.equal(await page.locator('#sdk-index a:focus').getAttribute('href'), '#cloud-options-coverage')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/#cloud-options-coverage')
+    assert.match(await page.locator('#cloud-options-coverage').innerText(), /0\.3/)
+    await search.fill('sky.setCloudParameters')
+    await search.press('Enter')
+    await page.waitForURL('**/#runtime-environment-setCloudParameters')
+    assert.match(await page.locator('tr:target').innerText(), /Partial/)
+    if (process.env.SDK_SCREENSHOTS) {
+      await page.screenshot({ path: join(process.env.SDK_SCREENSHOTS, 'method-' + width + '.png') })
+    }
+    await page.locator('tr:target a[href="#cloud-options"]').click()
+    await page.waitForURL('**/#cloud-options')
+    await page.locator('#cloud-options button').click()
+    assert.match(await page.evaluate(() => window.copiedCode), /sky\.setCloudParameters/)
+    if (width < 940) await page.getByRole('button', { name: '目录' }).click()
+    await page.locator('#sdk-index a[href="#runtime-api"]').click()
+    await page.locator('#runtime-api a[href="#runtime-lifecycle-destroy"]').click()
+    await page.waitForURL('**/#runtime-lifecycle-destroy')
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     console.log('Verified guide layout and copy at', width)
   }
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('main a[href^="#"]')]
+    .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash)), [])
+  for (const [query, anchor] of [
+    ['GeospatialAssetOptions', 'options-assetBaseUrl'],
+    ['AtmosphereParameters.starIntensity', 'atmosphere-starIntensity'],
+    ['CaseController.setControl', 'case-methods-setControl'],
+    ['sky.diagnostics.capabilityReport.maxDrawBuffers', 'runtime-capabilities-maxDrawBuffers']
+  ]) {
+    await page.getByRole('textbox').fill(query)
+    await page.locator('#sdk-index a[href="#' + anchor + '"]').waitFor()
+  }
+  await page.goto(site + '/sdk/#options-celestialTime')
+  await page.waitForSelector('#options-celestialTime:target')
+  await page.locator('#options-celestialTime a[href="#time"]').click()
+  await page.waitForURL('**/#time')
+  assert.match(await page.locator('#time-utc').innerText(), /JulianDate/)
+  console.log('Verified individual parameters, method index, type references and API search')
   const source = await readFile('out/examples/27-clouds-basic/index.html', 'utf8')
   const link = source.match(/href="([^"]*\/sdk\/?\?case=27-clouds-basic#examples)"/)
   assert.ok(link, 'Missing contextual guide link')

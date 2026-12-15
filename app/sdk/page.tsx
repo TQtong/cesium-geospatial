@@ -1,26 +1,22 @@
 import { Suspense } from 'react'
-import { ArrowUpRight, Package } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Package } from 'lucide-react'
 import { Footer, Header } from '../chrome'
 import { catalog, getExample } from '../data'
 import { publicPath } from '../public-path'
-import { CodeBlock, Contents, ExamplePicker } from './controls'
+import { CodeBlock, ExamplePicker } from './controls'
+import { Contents } from './contents'
+import { Reference } from './reference'
 import styles from './sdk.module.css'
 
 export const metadata = {
-  title: 'SDK 接入指南',
-  description: '把大气散射、星空和体积云接入已有的 CesiumJS Viewer，或从 33 个独立案例中选择并复制运行代码。'
+  title: 'SDK 文档与 API 参考',
+  description: '查阅 cesium-geospatial 的参数类型、取值、默认值、方法签名、返回值和示例，接入已有的 CesiumJS Viewer 或运行 33 个独立案例。'
 }
 
-const sections = {
-  quickstart: '快速接入',
-  parameters: '大气与时间',
-  clouds: '体积云',
-  lifecycle: '销毁与取消',
-  examples: '独立案例',
-  react: 'React 控制面板',
-  assets: '资源自托管',
-  faq: '常见问题'
-}
+const shortcuts = [
+  ['options', '初始化参数'], ['runtime-api', '实例方法'], ['atmosphere', '大气与星空'],
+  ['cloud-options', '体积云参数'], ['runtime-diagnostics', '运行诊断'], ['case-api', '案例控制器']
+]
 const examples = catalog.map(({ title, slug, online, hasClouds }) => ({ title, slug, online, hasClouds }))
 const assetDir = 'public/textures/EffectList/three-geospatial'
 const repo = 'https://github.com/TQtong/cesium-geospatial'
@@ -30,56 +26,70 @@ export default function SdkGuide() {
     <>
       <Header sdk />
       <main className={`wrap ${styles.guide}`}>
-        <Contents sections={sections} />
+        <Contents />
         <article className={styles.article}>
           <section id="quickstart">
             <div className={styles.heading}>
-              <h1>SDK 接入指南</h1>
+              <h1>SDK 文档与 API 参考</h1>
               <a href="https://www.npmjs.com/package/cesium-geospatial" className={styles.packageLink}>
                 <Package size={17} aria-hidden /> npm · cesium-geospatial@0.2.0 <ArrowUpRight size={15} aria-hidden />
               </a>
             </div>
             <p className={styles.lead}>
-              在已有的 CesiumJS Viewer 中，一行代码就能添加大气散射和星空。相机、时钟、地形和数据源仍由你的应用管理。
+              为 CesiumJS Viewer 添加大气散射、星空和体积云。可按参数名、方法名或中文用途搜索。
             </p>
+            <nav className={styles.shortcuts} aria-label="常用 API">
+              {shortcuts.map(([id, label]) => (
+                <a key={id} href={'#' + id}>{label}<ArrowRight size={15} aria-hidden /></a>
+              ))}
+            </nav>
+            <h2>快速接入</h2>
             <CodeBlock label="终端" shell>
               {'npm install cesium-geospatial'}
             </CodeBlock>
-            <details>
-              <summary>npm 源未收录或返回 404 时，如何安装？</summary>
-              <p>
-                可直接安装 <a href={repo + '/releases/tag/v0.2.0'}>GitHub Release 的 0.2.0 版本</a>。
-                导入时仍然使用 <code>cesium-geospatial</code>。
-              </p>
-              <CodeBlock label="终端" shell>
-                {'npm install https://github.com/TQtong/cesium-geospatial/releases/download/v0.2.0/cesium-geospatial-0.2.0.tgz'}
-              </CodeBlock>
-            </details>
             <p>
               npm 7+ 默认自动安装匹配的 peer 依赖。SDK 使用 CesiumJS 的内部接口，已有 Viewer 的项目须使用
               <code>cesium@1.133.1</code> 和 <code>@cesium/widgets@13.1.1</code>。
-              使用支持顶层 <code>await</code> 的浏览器 ES 模块（ESM），通过 HTTPS 或 localhost 运行。无需 Three.js 或 React。
+              在支持顶层 <code>await</code> 的浏览器 ES 模块中运行，使用 HTTPS 或 localhost。普通接入无需 Three.js 或 React。
+              以下 <code>viewer</code> 是你的地图实例。还没有 Viewer 时，可直接<a href="#examples">运行独立案例</a>。
             </p>
             <CodeBlock label="JavaScript" image={publicPath(getExample(18).image)}>
               {`import { attachGeospatial } from 'cesium-geospatial'
 
-const sky = await attachGeospatial(viewer)`}
+const sky = await attachGeospatial(viewer, {
+  atmosphere: { stars: true, exposure: 10 }
+})
+sky.setAtmosphereParameters({ exposure: 8 })
+
+// 页面卸载时调用 sky.destroy()，保留原 Viewer`}
             </CodeBlock>
             <p>
               接入时，天空会读取 Viewer 的当前时间。白天看向地平线可见大气散射，夜晚抬头可见星空。默认关闭体积云。
-              还没有 Viewer 时，可以直接<a href="#examples">运行独立案例</a>。
+              如需云层，在初始化时<a href="#clouds">传入 clouds</a>。下文示例中的 <code>sky</code> 均表示创建成功的实例。
             </p>
             <aside className={styles.notice}>
               <strong>同一 Scene 只能接入一次</strong>，包括初始化期间。SDK 独占后处理，临时调整 HDR、天空、雾和内置效果。
               原有后处理阶段会暂停，调用 <code>sky.destroy()</code> 后恢复。
             </aside>
+            <h2 className={styles.entryTitle}>从哪里导入</h2>
+            <dl className={styles.options}>
+              <dt><code>cesium-geospatial</code></dt>
+              <dd>在已有 Viewer 上<a href="#api">创建实例</a>。包含初始化配置、运行时类型和<a href="#constants">默认常量</a>。</dd>
+              <dt><code>cesium-geospatial/examples</code></dt>
+              <dd>用独立 Viewer <a href="#examples">运行 33 个内置案例</a>，通过<a href="#case-methods">控制器</a>订阅状态和修改参数。</dd>
+              <dt><code>cesium-geospatial/react</code></dt>
+              <dd>在 React 19 中使用<a href="#case-react">案例组件</a>。另导入 <code>cesium-geospatial/react.css</code> 加载面板样式。</dd>
+            </dl>
           </section>
 
+          <Reference />
+
           <section id="parameters">
-            <h2>{sections.parameters}</h2>
+            <div className={styles.kicker}>操作指南</div>
+            <h2>调整大气与时间</h2>
             <p>
               用 <code>attachGeospatial(viewer, options)</code> 设置初始参数。接入后可以直接修改返回的
-              <code>sky</code> 实例，无需重新加载。包内提供 TypeScript 类型 <code>GeospatialOptions</code>。
+              <code>sky</code> 实例，无需重新加载。查看<a href="#atmosphere">大气字段表</a>和<a href="#time">时间格式</a>。
             </p>
             <dl className={styles.options}>
               <dt><code>atmosphere</code></dt>
@@ -104,7 +114,8 @@ sky.setCelestialTime({
           </section>
 
           <section id="clouds">
-            <h2>{sections.clouds}</h2>
+            <h2>启用和隐藏云层</h2>
+            <p>查看<a href="#cloud-options">云参数</a>、<a href="#cloud-quality">质量预设</a>和<a href="#cloud-layers">各层格式</a>。</p>
             <p>
               云渲染单独下载 NVIDIA STBN 数据。使用前请核对
               <a href={repo + '/blob/main/' + assetDir + '/THIRD_PARTY_NOTICES.md'}>资源许可说明</a>。
@@ -112,7 +123,8 @@ sky.setCelestialTime({
             </p>
             <p>
               将快速接入中的初始化语句换成下面的代码。如果已经接入，先调用 <code>sky.destroy()</code>。
-              传入 <code>clouds: true</code> 或云参数对象会加载云纹理，显式设置 <code>enabled: false</code> 时除外。
+              给 <code>attachGeospatial</code> 传入 <code>clouds: true</code> 或云参数对象会加载云纹理，显式设置 <code>enabled: false</code> 时除外。
+              使用<a href="#advanced-clouds">底层案例配置</a>时，案例 27～33 即使关闭云仍会加载 STBN。
             </p>
             <CodeBlock label="JavaScript">
               {`const sky = await attachGeospatial(viewer, {
@@ -130,7 +142,7 @@ sky.setCloudParameters({ coverage: 0.6 })`}
           </section>
 
           <section id="lifecycle">
-            <h2>{sections.lifecycle}</h2>
+            <h2>销毁与取消</h2>
             <p>
               只移除天空时调用 <code>sky.destroy()</code>。如果还要销毁地图，随后再调用 <code>viewer.destroy()</code>。
               页面可能在加载完成前卸载时，初始化时传入 <code>AbortSignal</code>。
@@ -153,9 +165,9 @@ export function detach() {
           </section>
 
           <section id="examples">
-            <h2>{sections.examples}</h2>
+            <h2>运行独立案例</h2>
             <p>
-              <code>createCaseController</code> 会在空容器内新建 Viewer，按案例设置相机、数据和渲染参数。
+              <a href="#case-api">createCaseController</a> 会在空容器内新建 Viewer，按案例设置相机、数据和渲染参数。
               将 <code>node_modules/cesium/Build/Cesium/</code> 的内容发布到 <code>/cesium/</code>，
               然后将下面的代码放进支持 CSS 导入的浏览器模块入口。
             </p>
@@ -169,9 +181,9 @@ export function detach() {
           </section>
 
           <section id="react">
-            <h2>{sections.react}（可选）</h2>
+            <h2>React 控制面板（可选）</h2>
             <p>
-              React 19 项目可用 <code>GeospatialCasePage</code> 显示星空和参数面板。
+              React 19 项目可用 <a href="#case-react">GeospatialCasePage</a> 显示星空和参数面板。
               在导入 Cesium 前设置 <code>window.CESIUM_BASE_URL = '/cesium/'</code> 并按上节部署静态文件。
               在客户端挂载组件，保持 <code>scenario</code> 引用稳定。组件卸载时会自动销毁控制器。
             </p>
@@ -195,7 +207,7 @@ export default function Stars() {
           </section>
 
           <section id="assets">
-            <h2>{sections.assets}</h2>
+            <h2>资源自托管</h2>
             <p>
               npm 包不含渲染资源。默认从
               <a href="https://tqtong.github.io/cesium-geospatial/textures/EffectList/three-geospatial/asset-manifest.json">项目站点</a>
@@ -209,10 +221,11 @@ export default function Stars() {
               </dd>
               <dt><code>stbnUrl</code></dt>
               <dd>
-                体积云默认从上游单独加载 <code>stbn.bin</code>。替代地址必须提供获授权的同一份文件，SDK 会校验字节数和 SHA-256。
+                体积云默认从<a href="https://media.githubusercontent.com/media/takram-design-engineering/three-geospatial/9627216cc50057994c98a2118f3c4a23765d43b9/packages/core/assets/stbn.bin">上游</a>单独加载 <code>stbn.bin</code>。替代地址必须提供获授权的同一份文件，
+                长度为 1,048,576 字节，SHA-256 为 <code>51f52f21e5578384585050390821a0a486dcb81e11a716fa7b92fbb6515ba852</code>。
               </dd>
               <dt><code>clutBaseUrl</code></dt>
-              <dd>可选的胶片调色资源目录。自行提供有授权的 Hald PNG 和 <code>index.json</code> 目录索引。</dd>
+              <dd>可选的胶片调色资源目录。自行提供有授权的 Hald PNG 和 <a href="#grading">index.json 目录索引</a>。</dd>
             </dl>
             <CodeBlock label="JavaScript">
               {"const sky = await attachGeospatial(viewer, { assetBaseUrl: '/sky/' })"}
@@ -224,7 +237,17 @@ export default function Stars() {
           </section>
 
           <section id="faq">
-            <h2>{sections.faq}</h2>
+            <h2>常见问题</h2>
+            <details>
+              <summary>npm 镜像未同步时，如何安装？</summary>
+              <p>
+                可直接安装 <a href={repo + '/releases/tag/v0.2.0'}>GitHub Release 的 0.2.0 版本</a>。
+                导入时仍然使用 <code>cesium-geospatial</code>。
+              </p>
+              <CodeBlock label="终端" shell>
+                {'npm install https://github.com/TQtong/cesium-geospatial/releases/download/v0.2.0/cesium-geospatial-0.2.0.tgz'}
+              </CodeBlock>
+            </details>
             <details>
               <summary>如何解决 Cesium 版本冲突？</summary>
               <p>锁定三个包的版本，再确认 Cesium 和 Widgets 共用同一份 <code>@cesium/engine@20.0.1</code>。</p>
