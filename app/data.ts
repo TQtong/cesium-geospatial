@@ -3,7 +3,8 @@ import { scenarios } from '../packages/geospatial/src/catalog'
 
 export const reference = 'https://github.com/takram-design-engineering/three-geospatial'
 export const pinned = 'b012ad06d858fc035d88aacfd73f092f93c994e4'
-const project = 'https://github.com/TQtong/cesium-geospatial/blob/main/'
+export const repository = 'https://github.com/TQtong/cesium-geospatial'
+const project = repository + '/blob/main/'
 export const caseDirs = { source: 'packages/geospatial/src/scenarios', sdk: 'examples/sdk' }
 export const groups = ['全部', '基础', '后期处理', '大气', '天空与星辰', '体积云'] as const
 export const groupNames: Record<typeof groups[number], string> = {

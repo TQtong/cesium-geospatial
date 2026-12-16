@@ -3,7 +3,7 @@
 import { LanguageSwitch, useLocale } from './locale'
 import Link from 'next/link'
 import { ArrowUpRight, Github, KeyRound } from 'lucide-react'
-import { reference } from './data'
+import { reference, repository } from './data'
 
 export function Brand() {
   const { t } = useLocale()
@@ -58,13 +58,13 @@ export function Header({ docs = false, sdk = false, scrolled = false, missing = 
           </Link>
           <a
             className="reference"
-            href={reference}
+            href={repository}
             target="_blank"
             rel="noreferrer"
-            title={t('GitHub · three-geospatial 参考项目', 'GitHub · three-geospatial upstream project')}
+            title={t('在 GitHub 上查看 cesium-geospatial', 'View cesium-geospatial on GitHub')}
           >
             <Github size={19} />
-            <span>{t('参考项目', 'Upstream')}</span>
+            <span>GitHub</span>
             <ArrowUpRight size={15} />
           </a>
           <LanguageSwitch />
