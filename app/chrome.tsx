@@ -26,13 +26,18 @@ export function Brand() {
   )
 }
 
-export function Header({ docs = false, sdk = false }: { docs?: boolean; sdk?: boolean }) {
+export function Header({ docs = false, sdk = false, scrolled = false }: {
+  docs?: boolean
+  sdk?: boolean
+  scrolled?: boolean
+}) {
+  const home = !docs && !sdk
   return (
-    <header className={docs || sdk ? 'top paper' : 'top'}>
+    <header className={`top${home ? ' overlay' : ''}${!home || scrolled ? ' paper' : ''}`}>
       <div className="wrap topline">
         <Brand />
         <nav aria-label="主导航">
-          <Link href="/#examples" aria-current={!docs && !sdk ? 'page' : undefined}>
+          <Link href="/#examples" aria-current={home ? 'page' : undefined}>
             案例库
           </Link>
           <Link href="/sdk" aria-current={sdk ? 'page' : undefined}>

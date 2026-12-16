@@ -20,13 +20,51 @@ try {
     const url = route.request().url()
     if (!url.startsWith(site + '/')) return route.abort()
     const path = decodeURIComponent(new URL(url).pathname).slice(base.length + 1)
-    const file = resolve('out', path, path.endsWith('/') ? 'index.html' : '')
+    const file = resolve('out', path, !path || path.endsWith('/') ? 'index.html' : '')
     if (!file.startsWith(resolve('out') + sep)) return route.abort()
     return route.fulfill({ path: file }).catch(() => route.abort())
   })
+  async function checkScroll(anchor, chapter) {
+    if (anchor) await page.waitForURL('**/#' + anchor)
+    await page.waitForFunction(() => window.scrollY > 0)
+    if (chapter) {
+      // On smaller screens the active link stays in the collapsed menu.
+      await page.locator(`#sdk-index a[href="#${chapter}"][aria-current="location"]`).waitFor({ state: 'attached' })
+    }
+    const { header, menu, search, target, offset, height } = await page.evaluate(() => {
+      const rect = element => element?.getBoundingClientRect().toJSON()
+      const nav = document.getElementById('sdk-index')?.closest('nav')
+      const item = document.querySelector(':target')
+      return {
+        header: rect(document.querySelector('header.top')),
+        menu: rect(nav),
+        search: rect(nav?.querySelector('input')),
+        target: rect(item),
+        offset: item && parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+          + parseFloat(getComputedStyle(item).scrollMarginTop),
+        height: window.innerHeight
+      }
+    })
+    assert.equal(header.top, 0, page.url())
+    assert.ok(header.height > 0)
+    if (menu) {
+      assert.ok(menu.top >= header.bottom && menu.bottom <= height)
+      assert.ok(search.height > 0 && search.top >= menu.top && search.bottom <= menu.bottom)
+    }
+    if (anchor) {
+      // Only the stacked toolbar overlaps the article horizontally.
+      const edge = menu && menu.right > target.left ? menu.bottom : header.bottom
+      assert.ok(target.top >= edge && target.top < height, `${anchor} at ${target.top}, navigation ends at ${edge}`)
+      assert.ok(Math.abs(target.top - offset) <= 1, `${anchor} at ${target.top}, expected ${offset}`)
+    }
+  }
   const picker = page.locator('#case-picker')
-  for (const width of [1440, 390, 320]) {
+  for (const width of [1440, 940, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
+    await page.goto(site + '/#examples')
+    await checkScroll('examples')
+    await page.goto(site + '/docs/#keys')
+    await checkScroll('keys')
     await page.goto(site + '/sdk/')
     await picker.waitFor({ state: 'attached', timeout: 12000 })
     await page.evaluate(() => document.fonts.ready)
@@ -37,40 +75,39 @@ try {
     if (process.env.SDK_SCREENSHOTS) {
       await page.screenshot({ path: join(process.env.SDK_SCREENSHOTS, 'sdk-' + width + '.png') })
     }
+    await page.evaluate(() => window.scrollBy(0, window.innerHeight))
+    await checkScroll()
     const search = page.getByRole('textbox', { name: '搜索参数、方法或用途' })
     await search.fill('clouds.layers[1].height')
     await page.locator('#sdk-index a').first().click()
-    await page.waitForURL('**/#cloud-layers-height')
+    await checkScroll('cloud-layers-height', 'cloud-layers')
     const layer = page.locator('#cloud-layers-height')
-    await page.waitForFunction(() => {
-      const top = document.getElementById('cloud-layers-height').getBoundingClientRect().top
-      return top >= 0 && top <= 160
-    })
     assert.match(await layer.innerText(), /云层厚度/)
     assert.equal(await search.inputValue(), '')
     await search.fill('云量')
     await search.press('ArrowDown')
     assert.equal(await page.locator('#sdk-index a:focus').getAttribute('href'), '#cloud-options-coverage')
     await page.keyboard.press('Enter')
-    await page.waitForURL('**/#cloud-options-coverage')
+    await checkScroll('cloud-options-coverage', 'cloud-options')
     assert.match(await page.locator('#cloud-options-coverage').innerText(), /0\.3/)
     await search.fill('sky.setCloudParameters')
     await search.press('Enter')
-    await page.waitForURL('**/#runtime-environment-setCloudParameters')
+    await checkScroll('runtime-environment-setCloudParameters', 'runtime-environment')
     assert.match(await page.locator('tr:target').innerText(), /Partial/)
     if (process.env.SDK_SCREENSHOTS) {
       await page.screenshot({ path: join(process.env.SDK_SCREENSHOTS, 'method-' + width + '.png') })
     }
     await page.locator('tr:target a[href="#cloud-options"]').click()
-    await page.waitForURL('**/#cloud-options')
+    await checkScroll('cloud-options', 'cloud-options')
     await page.locator('#cloud-options button').click()
     assert.match(await page.evaluate(() => window.copiedCode), /sky\.setCloudParameters/)
-    if (width < 940) await page.getByRole('button', { name: '目录' }).click()
+    if (width <= 940) await page.getByRole('button', { name: '目录' }).click()
     await page.locator('#sdk-index a[href="#runtime-api"]').click()
+    await checkScroll('runtime-api', 'runtime-api')
     await page.locator('#runtime-api a[href="#runtime-lifecycle-destroy"]').click()
-    await page.waitForURL('**/#runtime-lifecycle-destroy')
+    await checkScroll('runtime-lifecycle-destroy', 'runtime-lifecycle')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
-    console.log('Verified guide layout and copy at', width)
+    console.log('Verified sticky navigation, anchor positions, guide layout and copy at', width)
   }
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('main a[href^="#"]')]
     .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash)), [])

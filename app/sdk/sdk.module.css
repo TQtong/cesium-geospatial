@@ -12,8 +12,8 @@
   flex-direction: column;
   align-self: start;
   position: sticky;
-  top: 24px;
-  max-height: calc(100dvh - 48px);
+  top: calc(var(--header-height) + 24px);
+  max-height: calc(100dvh - var(--header-height) - 48px);
   z-index: 2;
 }
 .toc {
@@ -98,8 +98,8 @@
   line-height: 1.88;
   overflow-wrap: anywhere;
 }
-.article section {
-  scroll-margin-top: 32px;
+.article section, .apiTable tr {
+  scroll-margin-top: 24px;
 }
 .article section + section {
   margin-top: 52px;
@@ -227,7 +227,6 @@
   border-top: 1px solid var(--line);
 }
 .apiTable tr {
-  scroll-margin-top: 50px;
   outline-offset: -2px;
 }
 .apiTable tbody tr:hover {
@@ -442,11 +441,14 @@
 }
 @media (max-width: 940px) {
   .guide {
+    --toolbar-height: 68px;
     display: block;
     padding-block: 0 70px;
   }
   .contents {
-    top: 0;
+    top: var(--header-height);
+    height: var(--toolbar-height);
+    max-height: none;
     border-bottom: 1px solid var(--line);
     background: white;
     margin-inline: calc(0px - var(--gutter));
@@ -475,11 +477,11 @@
     background: white;
     border-bottom: 1px solid var(--line);
     padding-inline: var(--gutter);
-    max-height: 60dvh;
+    max-height: min(60dvh, 100dvh - var(--header-height) - var(--toolbar-height));
     box-shadow: 0 14px 18px #15233410;
   }
   .article section, .apiTable tr {
-    scroll-margin-top: 82px;
+    scroll-margin-top: calc(var(--toolbar-height) + 12px);
   }
 }
 @media (max-width: 780px), (min-width: 941px) and (max-width: 1199px) {

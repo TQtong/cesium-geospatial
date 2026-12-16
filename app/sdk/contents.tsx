@@ -74,9 +74,16 @@ export function Contents() {
 
   useEffect(() => {
     const items = chapters.map(item => document.getElementById(item.id)!)
+    let anchorTop: number
+    function measure() {
+      // Keep the highlighted chapter aligned with native fragment navigation.
+      const padding = getComputedStyle(document.documentElement).scrollPaddingTop
+      anchorTop = (parseFloat(padding) || 0) + parseFloat(getComputedStyle(items[0]).scrollMarginTop) + 1
+      update()
+    }
     function update() {
       const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-      const current = items.findLast(item => item.getBoundingClientRect().top <= 112)
+      const current = items.findLast(item => item.getBoundingClientRect().top <= anchorTop)
       setActive((bottom ? items.at(-1)! : current ?? items[0]).id)
     }
     function dismiss(event: Event) {
@@ -93,14 +100,14 @@ export function Contents() {
         input.current?.focus()
       }
     }
-    update()
+    measure()
     window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    window.addEventListener('resize', measure)
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('keydown', handleKey)
     return () => {
       window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('resize', measure)
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('keydown', handleKey)
     }

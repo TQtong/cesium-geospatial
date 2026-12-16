@@ -1,9 +1,9 @@
-import { Footer, Header } from './chrome'
-import { Hero, Gallery } from './gallery'
+import { Footer } from './chrome'
+import { Hero, Gallery, HomeHeader } from './gallery'
 export default function Home() {
   return (
     <>
-      <Header />
+      <HomeHeader />
       <main>
         <Hero />
         <Gallery />

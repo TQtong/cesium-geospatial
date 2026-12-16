@@ -16,7 +16,19 @@ import {
   KeyRound
 } from 'lucide-react'
 import { featured, gallery, getExample, groups } from './data'
+import { Header } from './chrome'
 import { publicPath } from './public-path'
+
+export function HomeHeader() {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 0)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+  return <Header scrolled={scrolled} />
+}
 
 export function Hero() {
   const [index, setIndex] = useState(0)
