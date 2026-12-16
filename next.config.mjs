@@ -16,7 +16,11 @@ const config = {
     // The server generates routes from the lightweight scenario catalog.
     if (isServer) {
       config.resolve.alias['cesium-geospatial/react$'] = false
+      config.resolve.alias['cesium-geospatial/examples$'] = false
     } else {
+      // The source gallery runs the local React build. The standalone demos use
+      // the public npm tarball, with the same imports a consumer would write.
+      config.resolve.alias['cesium-geospatial/examples$'] = 'cesium-geospatial-published/examples'
       config.externals.push({ cesium: 'window Cesium' })
     }
     return config

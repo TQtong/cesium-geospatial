@@ -2,21 +2,19 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   CirclePlay,
-  CodeXml,
   LayoutGrid,
   List,
   MapPin,
-  Play,
   Search,
   X,
   KeyRound
 } from 'lucide-react'
 import { featured, gallery, getExample, groups } from './data'
 import { Header } from './chrome'
+import { ExampleLinks } from './example-links'
 import { publicPath } from './public-path'
 
 export function HomeHeader() {
@@ -48,14 +46,7 @@ export function Hero() {
           <h1>{slide.heading}</h1>
           <p>{slide.subtitle}</p>
           <div className="hero-actions">
-            <Link href={'/examples/' + scene.slug} className="primary">
-              <Play size={15} fill="currentColor" />
-              运行案例
-            </Link>
-            <a href={scene.source} target="_blank" rel="noreferrer" className="secondary">
-              <CodeXml size={19} />
-              参考源码
-            </a>
+            <ExampleLinks item={scene} />
           </div>
         </div>
         <div className="hero-foot">
@@ -165,11 +156,11 @@ export function Gallery() {
       </span>
       <div className={list ? 'cards as-list' : 'cards'}>
         {results.map((item) => (
-          <Link key={item.slug} className="card" href={'/examples/' + item.slug} prefetch={false}>
+          <article key={item.slug} className="card">
             <div className="art">
               <img src={publicPath(item.image)} loading="lazy" alt="" />
               <span className="launch">
-                <CirclePlay size={36} strokeWidth={1.4} />
+                <CirclePlay size={36} strokeWidth={1.4} aria-hidden />
               </span>
               <span className="id">{item.slug.slice(0, 2)}</span>
             </div>
@@ -183,8 +174,8 @@ export function Gallery() {
                 <span className="sr">需要凭证</span>
               </span>
             )}
-            <ArrowUpRight className="open-arrow" size={19} />
-          </Link>
+            <ExampleLinks item={item} />
+          </article>
         ))}
       </div>
       {!results.length && (

@@ -2,6 +2,8 @@ import { scenarios } from '../packages/geospatial/src/catalog'
 
 export const reference = 'https://github.com/takram-design-engineering/three-geospatial'
 export const pinned = 'b012ad06d858fc035d88aacfd73f092f93c994e4'
+const project = 'https://github.com/TQtong/cesium-geospatial/blob/main/'
+export const caseDirs = { source: 'packages/geospatial/src/scenarios', sdk: 'examples/sdk' }
 export const groups = ['全部', '基础', '后期处理', '大气', '天空与星辰', '体积云'] as const
 const titles = [
   '视点与相机',
@@ -85,6 +87,8 @@ export const catalog = scenarios.map((s) => {
     group,
     image: '/covers/' + images[id - 1],
     source: reference + '/blob/' + pinned + '/' + file,
+    projectSource: project + caseDirs.source + '/' + s.caseId + '.ts',
+    sdkSource: project + caseDirs.sdk + '/' + s.caseId + '.ts',
     online: s.tiles ? 'tiles' : s.terrainIonAssetId ? 'terrain' : null,
     hasClouds: s.runtime.clouds?.enabled === true,
     story: s.story,

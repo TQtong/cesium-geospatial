@@ -43,7 +43,7 @@ sky.setAtmosphereParameters({ exposure: 8 })
 
 ## 体验案例
 
-每个场景都在一个 **CesiumJS 1.133.1** Viewer 中运行，共用它的 WebGL2 上下文。你可以在线调节参数，再打开对应的 TypeScript 场景定义，查看初始相机、光照和渲染顺序。
+每个场景都在一个 **CesiumJS 1.133.1** Viewer 中运行，共用它的 WebGL2 上下文。[33 组案例](docs/examples.zh-CN.md)均可在源码版和 SDK 版之间切换。以星空为例，打开[源码版](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/)可调节场景参数，打开[SDK 版](https://tqtong.github.io/cesium-geospatial/sdk/examples/18-stars-basic/)可体验通过 npm 包切换观测时间，再查看[对应的 TypeScript 文件](examples/sdk/18-stars-basic.ts)。
 
 **33 个案例中有 26 个无需地图凭证。** 先打开[小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/)，展开 **Local date**，把 **Time of day** 从 8 点拖到 15 点，观察街道上的影子如何移动。点击 **Source defaults** 恢复初始画面。
 

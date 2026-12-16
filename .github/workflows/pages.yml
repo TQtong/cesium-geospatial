@@ -45,6 +45,7 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
         run: |
           npm run build
+          node --test tests/sdk/*.test.mjs
           node --import tsx scripts/check-pages.mjs
 
       - name: Upload only the exported site

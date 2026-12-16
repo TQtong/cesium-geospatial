@@ -54,6 +54,7 @@ GitHub Pages 只在当前页面的内存中保留凭证，刷新或关闭页面�
 | `npm run build:lib` | 在 `packages/geospatial/dist` 生成 SDK、类型声明、控件和许可文件 |
 | `npm run test:sdk` | 构建 SDK，验证公开入口、资源地址、取消和重试 |
 | `npm run test:webgl` | 先执行 `npm run setup`、`npm run build:lib` 和 `npx playwright install chromium`，再验证真实 Viewer 渲染和卸载。设置 `TEST_CLOUDS=1` 会额外下载 STBN 并测试云渲染 |
+| `npm run test:cases` | 安装 Playwright Chromium 后，按下方 Pages 配置构建，在相同环境变量下逐个检查 33 对案例。免凭证场景检查 WebGL2 像素和 SDK 操作，需要 ion 的场景只检查凭证提示。可设置 `CASE_MODE=sdk` 或 `CASE_MODE=source`，用 `CASE_IDS=1,18,27` 选择编号。涉及体积云时须满足 STBN 使用条件 |
 | `npm run pack:sdk` | 在仓库根目录生成可安装的 npm 压缩包 |
 | 先 `npm run build`，再 `npm start` | 从域名根路径启动 Next.js 生产服务，需保留生成的 `public/cesium` 目录 |
 

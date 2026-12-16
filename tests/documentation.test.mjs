@@ -26,5 +26,9 @@ test('both example guides link each scene to its source and live demo in catalog
     const slugs = catalog.map(scene => scene.slug)
     assert.deepEqual(links.map(match => match[1]), slugs, file + ' sources')
     assert.deepEqual(demos.map(match => match[1]), slugs, file + ' demos')
+    const sdkFiles = [...guide.matchAll(/\]\(\.\.\/examples\/sdk\/([a-z0-9-]+)\.ts\)/g)]
+    const sdkPages = [...guide.matchAll(/\]\(https:\/\/tqtong\.github\.io\/cesium-geospatial\/sdk\/examples\/([a-z0-9-]+)\/\)/g)]
+    assert.deepEqual(sdkFiles.map(match => match[1]), slugs, file + ' SDK sources')
+    assert.deepEqual(sdkPages.map(match => match[1]), slugs, file + ' SDK demos')
   }
 })

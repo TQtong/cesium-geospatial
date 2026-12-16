@@ -43,7 +43,7 @@ Use one runtime per scene. It takes over post-processing until you call `sky.des
 
 ## Explore the scenes
 
-Each scene runs in one **CesiumJS 1.133.1** Viewer, using its WebGL2 context. The gallery pairs each example with the TypeScript settings that control it.
+Each scene runs in one **CesiumJS 1.133.1** Viewer, using its WebGL2 context. Switch between the source and SDK versions of [all 33 scenes](docs/examples.md). Try the [star catalog controls](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/), change the observation time in the [npm SDK example](https://tqtong.github.io/cesium-geospatial/sdk/examples/18-stars-basic/) and open its [TypeScript file](examples/sdk/18-stars-basic.ts).
 
 **26 of the 33 examples need no map credentials.** Start with [Littlest Tokyo](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/). Open **Local date** and drag **Time of day** from 8 to 15. Watch the shadow cross the street, then choose **Source defaults** to return to the opening view.
 

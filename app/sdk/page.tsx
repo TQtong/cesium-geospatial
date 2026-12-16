@@ -17,7 +17,9 @@ const shortcuts = [
   ['options', '初始化参数'], ['runtime-api', '实例方法'], ['atmosphere', '大气与星空'],
   ['cloud-options', '体积云参数'], ['runtime-diagnostics', '运行诊断'], ['case-api', '案例控制器']
 ]
-const examples = catalog.map(({ title, slug, online, hasClouds }) => ({ title, slug, online, hasClouds }))
+const examples = catalog.map(({ title, slug, online, hasClouds, projectSource, sdkSource }) => ({
+  title, slug, online, hasClouds, projectSource, sdkSource
+}))
 const assetDir = 'public/textures/EffectList/three-geospatial'
 const repo = 'https://github.com/TQtong/cesium-geospatial'
 
@@ -167,9 +169,13 @@ export function detach() {
           <section id="examples">
             <h2>运行独立案例</h2>
             <p>
+              每个场景都有两个版本。源码案例运行本库的场景配置，SDK 案例通过
+              <code>cesium-geospatial/examples</code> 接入。点击各自的 GitHub 链接查看对应的 TypeScript 文件。
+            </p>
+            <p>
               <a href="#case-api">createCaseController</a> 会在空容器内新建 Viewer，按案例设置相机、数据和渲染参数。
               将 <code>node_modules/cesium/Build/Cesium/</code> 的内容发布到 <code>/cesium/</code>，
-              然后将下面的代码放进支持 CSS 导入的浏览器模块入口。
+              然后将下面的 JavaScript 示例放进支持 CSS 导入的浏览器模块入口。
             </p>
             <Suspense fallback={<p>正在读取案例…</p>}>
               <ExamplePicker examples={examples} />

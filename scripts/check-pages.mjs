@@ -3,7 +3,12 @@ import { access, readFile, stat } from 'node:fs/promises'
 import { catalog } from '../app/data.ts'
 
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '')
-const pages = ['/', '/docs/', '/sdk/', ...catalog.map(({ slug }) => `/examples/${slug}/`)]
+const pairs = catalog.map(item => ({
+  item,
+  source: '/examples/' + item.slug + '/',
+  sdk: '/sdk/examples/' + item.slug + '/'
+}))
+const pages = ['/', '/docs/', '/sdk/', ...pairs.flatMap(({ source, sdk }) => [source, sdk])]
 const resources = new Set([
   'cesium/Cesium.js',
   'cesium/Widgets/widgets.css',
@@ -21,6 +26,15 @@ for (const route of pages) {
   } else {
     assert.ok(html.includes('href="' + base + '/sdk/'), route + ' must link to the SDK guide')
   }
+  const hasLink = url => assert.ok(html.includes('href="' + url + '"'), route + ' missing ' + url)
+  for (const { item, source, sdk } of pairs) {
+    if (route !== '/' && route !== source && route !== sdk) continue
+    hasLink(base + source)
+    hasLink(base + sdk)
+    if (route !== sdk) hasLink(item.projectSource)
+    if (route !== source) hasLink(item.sdkSource)
+    if (route !== '/') hasLink(base + '/sdk/?case=' + item.slug + '#examples')
+  }
   for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
     assert.ok(url.startsWith(base + '/'), `${route} points outside the site: ${url}`)
     const path = decodeURIComponent(url.slice(base.length + 1).split(/[?#]/)[0])
@@ -30,6 +44,7 @@ for (const route of pages) {
 
 for (const { slug, image } of catalog) {
   assert.ok(resources.has('examples/' + slug + '/index.html'), slug)
+  assert.ok(resources.has('sdk/examples/' + slug + '/index.html'), slug)
   assert.ok(resources.has(image.slice(1)), image)
 }
 for (const path of resources) await access('out/' + path)

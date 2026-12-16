@@ -276,7 +276,6 @@
 .heading,
 .packageLink,
 .picker,
-.picker a,
 .article figcaption,
 .article figcaption span,
 .article figcaption button {
@@ -406,17 +405,6 @@
 }
 .picker select:hover {
   border-color: var(--blue);
-}
-.article .picker a {
-  background: var(--blue);
-  color: white;
-  border-radius: 8px;
-  min-height: 44px;
-  padding-inline: 18px;
-}
-.article .picker a:hover {
-  background: #104aca;
-  text-decoration: none;
 }
 .article .requirements {
   font-size: 14px;
@@ -557,17 +545,13 @@
   }
   .picker {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 8px;
   }
-  .picker label {
+  .picker > div {
     grid-column: 1 / -1;
   }
   .picker select {
     font-size: 16px;
-  }
-  .article .picker a {
-    padding-inline: 12px;
-    font-size: 14px;
   }
 }

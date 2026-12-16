@@ -100,7 +100,9 @@ button:disabled {
 .brand,
 .key-link,
 .reference,
-.hero-actions,
+.example-links,
+.example-pair,
+.example-links a,
 .hero-foot,
 .pager,
 .location,
@@ -246,41 +248,68 @@ button:disabled {
   opacity: 0.94;
   line-height: 1.9;
 }
-.hero-actions {
-  margin-top: 32px;
-  gap: 14px;
-}
-.hero-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  height: 45px;
-  padding: 0 22px;
-  border-radius: 24px;
+.example-links {
+  gap: 20px;
   font-size: 14px;
   font-weight: 600;
-  transition:
-    background-color 0.2s,
-    transform 0.2s;
+  white-space: nowrap;
 }
-.primary {
+.example-pair {
+  gap: 10px;
+}
+.example-links a {
+  justify-content: center;
+  min-height: 40px;
+}
+.example-links .example-run {
+  gap: 6px;
+  color: var(--blue);
+}
+.example-links .example-file {
+  gap: 2px;
+  color: #596a80;
+  font-size: 13px;
+}
+.example-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-actions {
+  margin-top: 32px;
+}
+.hero-actions .example-links {
+  gap: 14px;
+}
+.hero-actions .example-pair {
+  gap: 0;
+  border: 1px solid #ffffff85;
+  border-radius: 24px;
+  background: rgba(24, 41, 67, 0.28);
+  backdrop-filter: blur(12px);
+}
+.hero-actions .example-pair:first-child {
   background: white;
   color: #142039;
 }
-.secondary {
-  border: 1px solid #ffffff85;
-  background: rgba(24, 41, 67, 0.12);
-  backdrop-filter: blur(12px);
+.hero-actions .example-links a {
+  height: 43px;
+  padding: 0 14px;
+  color: inherit;
 }
-.hero-actions a:hover {
-  transform: translateY(-2px);
+.hero-actions .example-run {
+  border-radius: 24px 0 0 24px;
 }
-.secondary:hover {
-  background: #ffffff36;
+.hero-actions .example-file {
+  position: relative;
+  border-radius: 0 24px 24px 0;
 }
-.primary:hover {
-  background: #edf4ff;
+.hero-actions .example-file:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 16px;
+  border-left: 1px solid;
+  opacity: 0.35;
 }
 .hero-foot {
   position: absolute;
@@ -447,6 +476,7 @@ button:disabled {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .card {
+  position: relative;
   flex-wrap: wrap;
   gap: 0 10px;
   min-width: 0;
@@ -477,12 +507,10 @@ button:disabled {
   background: #12274433;
   transition: opacity 0.25s;
 }
-.card:hover .art img,
-.card:focus-visible .art img {
+.card:has(.example-run:is(:hover, :focus-visible)) .art img {
   transform: scale(1.04);
 }
-.card:hover .launch,
-.card:focus-visible .launch {
+.card:has(.example-run:is(:hover, :focus-visible)) .launch {
   opacity: 1;
 }
 .id {
@@ -513,13 +541,37 @@ button:disabled {
   color: var(--muted);
   margin-top: 3px;
 }
-.requires,
-.open-arrow {
+.requires {
   color: #808b9c;
+  z-index: 1;
 }
-.card:hover .open-arrow,
-.card:hover h2 {
+.card:has(.example-run:is(:hover, :focus-visible)) h2 {
   color: var(--blue);
+}
+.card .example-links {
+  flex-basis: 100%;
+  margin-top: 3px;
+  gap: clamp(16px, 2vw, 28px);
+  font-size: 13px;
+}
+.card .example-pair {
+  gap: 8px;
+}
+.card .example-file {
+  font-size: 12px;
+}
+.card .example-run svg {
+  display: none;
+}
+/* Keep the cover and title clickable without nesting the other three links. */
+.card .example-pair:first-child .example-run:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.card .example-file,
+.card .example-pair:last-child .example-run {
+  position: relative;
 }
 .as-list {
   display: block;
@@ -534,6 +586,10 @@ button:disabled {
   width: 130px;
   margin: 0;
   border-radius: 7px;
+}
+.as-list .example-links {
+  flex-basis: auto;
+  margin-top: 0;
 }
 .as-list .id {
   top: 5px;
@@ -695,6 +751,9 @@ button:disabled {
   .caption h2 {
     font-size: 16px;
   }
+  .card .example-file svg {
+    display: none;
+  }
   .manual {
     grid-template-columns: 150px minmax(0, 1fr);
   }
@@ -802,10 +861,16 @@ button:disabled {
   .hero-actions {
     margin-top: 26px;
   }
-  .hero-actions a {
-    height: 42px;
-    padding: 0 18px;
+  .example-links {
+    gap: 12px;
     font-size: 13px;
+  }
+  .hero-actions .example-links {
+    gap: 10px;
+  }
+  .hero-actions .example-links a {
+    height: 40px;
+    padding-inline: 8px;
   }
   .hero-foot {
     bottom: 24px;
@@ -840,7 +905,12 @@ button:disabled {
     width: 86px;
   }
   .as-list .card {
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-bottom: 6px;
+  }
+  .as-list .example-links {
+    flex-basis: 100%;
   }
   .as-list .id,
   .as-list .requires {
@@ -864,6 +934,12 @@ button:disabled {
   }
 }
 @media (max-width: 405px) {
+  .example-links svg {
+    display: none;
+  }
+  .example-links .example-file {
+    font-size: 12px;
+  }
   .top nav .reference {
     display: none;
   }

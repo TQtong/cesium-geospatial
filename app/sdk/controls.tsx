@@ -3,8 +3,9 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Copy, Terminal } from 'lucide-react'
+import { Check, Copy, Terminal } from 'lucide-react'
 import type { Example } from '../data'
+import { ExampleLinks } from '../example-links'
 import styles from './sdk.module.css'
 
 // Only highlight the tokens used by these snippets. Copy the original text verbatim.
@@ -53,7 +54,7 @@ export function CodeBlock({ children, label, shell, image }: CodeProps) {
   )
 }
 
-type GuideExample = Pick<Example, 'slug' | 'title' | 'online' | 'hasClouds'>
+type GuideExample = Pick<Example, 'slug' | 'title' | 'online' | 'hasClouds' | 'projectSource' | 'sdkSource'>
 
 function exampleCode(item: GuideExample) {
   const credentials = item.online ? `
@@ -106,9 +107,7 @@ export function ExamplePicker({ examples }: { examples: GuideExample[] }) {
             <option key={slug} value={slug}>{slug.slice(0, 2)}　{title}</option>
           ))}
         </select>
-        <Link href={'/examples/' + item.slug} prefetch={false}>
-          运行案例 <ArrowUpRight size={16} aria-hidden />
-        </Link>
+        <ExampleLinks item={item} />
       </div>
       <p className={styles.requirements} aria-live="polite">
         {item.online ? (

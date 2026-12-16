@@ -1,13 +1,21 @@
 'use client'
-import { Component, type ReactNode, useEffect, useMemo, useState } from 'react'
+import { Component, type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import type { CaseController } from 'cesium-geospatial/examples'
+import published from 'cesium-geospatial-published/package.json'
 import { AccessForm, getIonToken } from '../../keys'
 import type { Example } from '../../data'
 import { publicPath } from '../../public-path'
 import Link from 'next/link'
 
-type Engine = typeof import('cesium-geospatial/react')
+type Demo = typeof import('../../../examples/sdk').demos[string]
+type Engine = typeof import('cesium-geospatial/react') | { demo: Demo }
 type Global = Window & { Cesium?: typeof import('cesium'); CESIUM_BASE_URL?: string }
-let loading: Promise<Engine> | undefined
+let loading: Promise<void> | undefined
+const assets = {
+  assetBaseUrl: publicPath('/textures/EffectList/three-geospatial'),
+  stbnUrl: process.env.VITE_STBN_URL || undefined,
+  clutBaseUrl: process.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT || undefined
+}
 
 function boot() {
   if (loading) return loading
@@ -31,13 +39,20 @@ function boot() {
       reject(Error('无法加载 Cesium，请检查网站资源。'))
     }
     document.head.append(script)
+  }).catch((e) => {
+    loading = undefined
+    throw e
   })
-    .then(() => import('cesium-geospatial/react'))
-    .catch((e) => {
-      loading = undefined
-      throw e
-    })
   return loading
+}
+
+async function loadEngine(sdk: boolean, slug: string): Promise<Engine> {
+  await boot()
+  if (!sdk) return import('cesium-geospatial/react')
+  const { demos } = await import('../../../examples/sdk')
+  const demo = demos[slug]
+  if (!demo) throw Error('当前 SDK 中没有该案例。')
+  return { demo }
 }
 
 function ErrorCard({ message }: { message: string }) {
@@ -62,7 +77,46 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
     )
   }
 }
-export default function Scene({ item }: { item: Example }) {
+function SdkScene({ demo }: { demo: Demo }) {
+  const host = useRef<HTMLDivElement>(null)
+  const [controller, setController] = useState<CaseController>()
+  useEffect(() => {
+    const instance = demo.mount(host.current!, assets)
+    setController(instance)
+    return instance.destroy
+  }, [demo])
+  return (
+    <div className="geospatial-case" data-case-id={controller?.scenario.caseId}>
+      <div ref={host} className="cesium-host" />
+      {controller && <SdkAction controller={controller} demo={demo} />}
+    </div>
+  )
+}
+
+function SdkAction({ controller, demo }: { controller: CaseController; demo: Demo }) {
+  const ui = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getSnapshot)
+  const [changed, setChanged] = useState(false)
+  if (ui.state === 'error') return <ErrorCard message={ui.errorMessage || ui.statusMessage} />
+  if (ui.state === 'loading') {
+    return <div className="status-card status-loading" role="status">{ui.statusMessage}</div>
+  }
+  function toggle() {
+    if (changed) controller.restoreSource()
+    else demo.adjust(controller)
+    setChanged(!changed)
+  }
+  return (
+    <div className="sdk-tools" data-scene-state={ui.state}>
+      <span>cesium-geospatial@{published.version}</span>
+      <button className="sdk-action" type="button" onClick={toggle} aria-pressed={changed}>
+        {changed ? '恢复初始效果' : demo.actionLabel}
+      </button>
+      {ui.actionError && <p role="alert">{ui.actionError}</p>}
+    </div>
+  )
+}
+
+export default function Scene({ item, sdk }: { item: Example; sdk: boolean }) {
   const [engine, setEngine] = useState<Engine>()
   const [failure, setFailure] = useState('')
   const [access, setAccess] = useState<string>()
@@ -76,7 +130,7 @@ export default function Scene({ item }: { item: Example }) {
     setNeedsKey(false)
     let disposed = false
     let restore: (() => void) | undefined
-    boot()
+    loadEngine(sdk, item.slug)
       .then((module) => {
         if (disposed) return
         if (token) {
@@ -96,20 +150,13 @@ export default function Scene({ item }: { item: Example }) {
       disposed = true
       restore?.()
     }
-  }, [item.online, access])
+  }, [item.online, access, sdk, item.slug])
   const scenario = useMemo(() => {
-    const source = engine?.scenarios.find((s) => s.caseId === item.slug)
-    if (!source) return
-    return {
-      ...source,
-      runtime: {
-        ...source.runtime,
-        assetBaseUrl: publicPath('/textures/EffectList/three-geospatial'),
-        stbnUrl: process.env.VITE_STBN_URL || undefined,
-        clutBaseUrl: process.env.VITE_THREE_GEOSPATIAL_CLUT_ROOT || undefined
-      }
-    }
+    if (!engine || 'demo' in engine) return
+    const source = engine.scenarios.find((s) => s.caseId === item.slug)
+    return source && { ...source, runtime: { ...source.runtime, ...assets } }
   }, [engine, item.slug])
+  const base = sdk ? '/sdk/examples/' : '/examples/'
   return (
     <div className="scene-host">
       {needsKey ? (
@@ -131,9 +178,9 @@ export default function Scene({ item }: { item: Example }) {
             <div className="gate-links">
               <Link href="/docs#keys">配置指南</Link>
               {item.hasClouds ? (
-                <Link href="/examples/27-clouds-basic">免凭证体验体积云</Link>
+                <Link href={base + '27-clouds-basic'}>免凭证体验体积云</Link>
               ) : (
-                <Link href="/examples/14-atmosphere-origin-rebasing">免凭证体验小东京</Link>
+                <Link href={base + '14-atmosphere-origin-rebasing'}>免凭证体验小东京</Link>
               )}
             </div>
           </section>
@@ -145,6 +192,10 @@ export default function Scene({ item }: { item: Example }) {
           <h1>{item.title}</h1>
           <p>正在加载 CesiumJS 1.133.1…</p>
         </div>
+      ) : 'demo' in engine ? (
+        <Boundary>
+          <SdkScene demo={engine.demo} />
+        </Boundary>
       ) : scenario ? (
         <Boundary>
           <engine.GeospatialCasePage

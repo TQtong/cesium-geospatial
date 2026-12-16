@@ -7,7 +7,7 @@
   overflow: hidden;
 }
 .viewer-bar,
-.viewer-bar a,
+.viewer-bar :is(a, button),
 .viewer-bar nav,
 .scene-title,
 .actions,
@@ -25,26 +25,40 @@
   gap: 21px;
   font-size: 14px;
 }
-.viewer-bar a {
+.viewer-bar :is(a, button) {
   padding: 8px;
-  gap: 9px;
+  gap: 7px;
   border-radius: 7px;
+  white-space: nowrap;
 }
-.viewer-bar a:hover {
+.viewer-bar :is(a, button):hover {
   background: #ffffff15;
 }
-.viewer-bar nav {
+.viewer-bar .case-tools {
   margin-left: auto;
-  gap: 7px;
+  gap: 4px;
   color: #d6e3f4;
 }
-.viewer-bar nav a:last-child {
-  margin-left: 10px;
+.case-modes {
+  gap: 2px;
+  border-radius: 9px;
+  padding: 3px;
+  background: #070e1a;
+  color: #afc2d9;
+  font-size: 13px;
+}
+.case-modes a {
+  padding: 5px 12px;
+}
+.case-modes a[aria-current] {
+  color: white;
+  background: #2b4465;
 }
 .scene-title {
   gap: 14px;
   padding-left: 21px;
   border-left: 1px solid #ffffff35;
+  min-width: 0;
 }
 .scene-title b {
   font-weight: 620;
@@ -53,6 +67,9 @@
 .scene-title h1 {
   font-size: 16px;
   font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .scene-host {
   flex: 1;
@@ -71,6 +88,79 @@
 .cesium-host .cesium-widget {
   width: 100%;
   height: 100%;
+}
+.case-code {
+  background: #101928;
+  border: 1px solid #ffffff30;
+  color: #edf5ff;
+  border-radius: 16px;
+  width: min(760px, 94vw);
+  max-height: 88dvh;
+  padding: 18px;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.case-code::backdrop {
+  background: #020712ab;
+}
+.case-code header,
+.case-code figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.case-code h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.case-code p {
+  margin-top: 8px;
+  color: #becde0;
+  line-height: 1.75;
+}
+.case-code figcaption {
+  padding: 6px 10px 6px 16px;
+  color: #b5c6df;
+  font-size: 13px;
+  border-bottom: 1px solid #ffffff21;
+}
+.case-code pre {
+  margin: 0;
+  padding: 16px;
+  font: 14px/1.65 Consolas, monospace;
+  white-space: pre-wrap;
+}
+.sdk-tools {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  max-width: calc(100% - 32px);
+  display: grid;
+  justify-items: stretch;
+  gap: 9px;
+  color: #c7d8ec;
+  font: 12px/1.5 Consolas, monospace;
+  background: #101928eb;
+  border: 1px solid #ffffff29;
+  border-radius: 12px;
+  padding: 12px;
+}
+.sdk-action {
+  color: white;
+  font: 600 14px/1.5 var(--face);
+  background: #185ed6;
+  padding: 8px 14px;
+  border-radius: 7px;
+}
+.sdk-action:hover {
+  background: #246dea;
+}
+.sdk-action[aria-pressed="true"] {
+  background: #354b68;
+}
+.sdk-tools [role="alert"] {
+  color: #ffd6cc;
+  overflow-wrap: anywhere;
 }
 .panel-toggle,
 .control-panel,
@@ -282,23 +372,19 @@
 .gate-links a:hover {
   text-decoration: underline;
 }
-@media (max-width: 700px) {
+@media (max-width: 1080px) {
   .viewer-bar {
     height: 54px;
     gap: 8px;
     padding: 0 8px;
   }
-  .viewer-bar nav {
-    gap: 0;
-  }
-  .viewer-bar a span {
+  .viewer-bar a span,
+  .show-code span {
     display: none;
   }
-  .viewer-bar nav {
+  .viewer-bar .case-tools {
     flex: none;
-  }
-  .viewer-bar nav a:last-child {
-    margin: 0;
+    gap: 0;
   }
   .scene-title {
     gap: 6px;
@@ -307,15 +393,46 @@
   }
   .scene-title h1 {
     font-size: 14px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
+}
+@media (max-width: 700px) {
   .control-panel,
   .panel-toggle {
     right: 12px;
   }
   .gate section {
     padding: 19px;
+  }
+}
+@media (max-width: 660px) {
+  .viewer-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    height: auto;
+    gap: 3px;
+    padding: 6px 6px 3px;
+  }
+  .case-modes a {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .viewer-bar .case-tools {
+    grid-column: 1 / -1;
+    margin: 0;
+    justify-content: space-between;
+  }
+  .case-tools a:last-child span,
+  .show-code span {
+    display: inline;
+    font-size: 12px;
+  }
+  .case-tools :is(a, .show-code) {
+    padding: 8px 5px;
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .show-code span {
+    display: none;
   }
 }

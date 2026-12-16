@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "cesium-geospatial/examples": ["../../node_modules/cesium-geospatial-published/dist/examples.js"]
+    }
+  }
+}

@@ -68,6 +68,11 @@ export default function Docs() {
             <Link href="/sdk#examples">按案例生成独立运行示例</Link>。
           </p>
           <p>
+            每个场景都提供两种运行方式。<Link href="/examples/18-stars-basic">源码案例</Link>包含完整调参面板，
+            <Link href="/sdk/examples/18-stars-basic">SDK 案例</Link>用 npm 包的公开接口演示同一场景。
+            运行页可切换版本，选择“查看代码”可复制当前文件，“GitHub 源码”可直接打开仓库中的对应文件。
+          </p>
+          <p>
             如需修改案例网站或渲染库，克隆项目并拉取 Git LFS 资源后，在项目根目录运行以下命令。
           </p>
           <pre>
@@ -82,7 +87,7 @@ export default function Docs() {
             本项目参考 Shota Matsuda 的{' '}
             <a href={reference}>takram-design-engineering/three-geospatial</a>，按{' '}
             <a href={reference + '/tree/' + pinned}>b012ad06</a>{' '}
-            版本的算法和着色器移植。案例内的参考源码链接指向该版本的原始 Story。
+            版本的算法和着色器移植。源码案例中的“上游参考”链接指向该版本的原始 Story。
           </p>
           <p>
             案例库部分封面来自上游 atmosphere 和 clouds

@@ -54,6 +54,7 @@ Run these commands from the repository root after `npm ci`.
 | `npm run build:lib` | Build the SDK, declarations, controls and notices in `packages/geospatial/dist` |
 | `npm run test:sdk` | Build the SDK and check its public imports, resource URLs, cancellation and retries |
 | `npm run test:webgl` | After `npm run setup`, `npm run build:lib` and `npx playwright install chromium`, check rendering and teardown with a real Viewer. Set `TEST_CLOUDS=1` to include the external STBN download |
+| `npm run test:cases` | Install Playwright Chromium and build with the Pages settings below. Keep those variables set to test all 33 pairs. Checks WebGL2 pixels and SDK actions for public scenes and the access prompt for ion scenes. Filter with `CASE_MODE=sdk` or `CASE_MODE=source`, and `CASE_IDS=1,18,27`. Observe the STBN usage terms for cloud scenes |
 | `npm run pack:sdk` | Build the installable npm tarball at the repository root |
 | `npm run build` followed by `npm start` | Build and serve the Next.js app at the domain root with the generated `public/cesium` directory |
 

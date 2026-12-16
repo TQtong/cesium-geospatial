@@ -58,11 +58,66 @@ try {
       assert.ok(Math.abs(target.top - offset) <= 1, `${anchor} at ${target.top}, expected ${offset}`)
     }
   }
+  async function checkPairs(scope, slug) {
+    const project = 'https://github.com/TQtong/cesium-geospatial/blob/main/'
+    const links = scope.locator('.example-links a')
+    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)), [
+      site + '/examples/' + slug + '/',
+      project + 'packages/geospatial/src/scenarios/' + slug + '.ts',
+      site + '/sdk/examples/' + slug + '/',
+      project + 'examples/sdk/' + slug + '.ts'
+    ])
+    for (const link of await links.all()) await link.click({ trial: true, timeout: 4000 })
+  }
+  async function checkGallery() {
+    assert.equal(await page.locator('.card').count(), 33)
+    const card = page.locator('.card').first()
+    const slug = new URL(await card.locator('a').first().evaluate(a => a.href)).pathname.split('/').at(-2)
+    for (const layout of ['网格视图', '列表视图']) {
+      const button = page.getByRole('button', { name: layout })
+      await button.click()
+      await page.locator('.view button[aria-pressed="true"][aria-label="' + layout + '"]').waitFor()
+      await checkPairs(card, slug)
+      await card.locator('.art').scrollIntoViewIfNeeded()
+      assert.ok(await card.evaluate(node => {
+        const rect = node.querySelector('.art').getBoundingClientRect()
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+        return hit?.closest('a') === node.querySelector('a')
+      }), layout + ' cover')
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width)
+    }
+  }
+  async function checkCode() {
+    const slug = '12-atmosphere-lighting'
+    await page.goto(site + '/examples/' + slug + '/')
+    for (const [mode, dir] of [['source', 'packages/geospatial/src/scenarios'], ['sdk', 'examples/sdk']]) {
+      if (mode === 'sdk') await page.locator('.case-modes a').last().click()
+      await page.locator('[data-mode="' + mode + '"] .gate').waitFor()
+      assert.ok(await page.locator('.viewer-bar').evaluate(bar => bar.scrollWidth <= bar.clientWidth))
+      const path = dir + '/' + slug + '.ts'
+      assert.equal(await page.locator('.case-tools a').last().getAttribute('href'),
+        'https://github.com/TQtong/cesium-geospatial/blob/main/' + path)
+      await page.getByRole('button', { name: '查看代码' }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.getByRole('button', { name: '复制' }).click()
+      assert.equal(await page.evaluate(() => window.copiedCode.replaceAll('\r\n', '\n')),
+        (await readFile(path, 'utf8')).replaceAll('\r\n', '\n'))
+      await page.keyboard.press('Escape')
+      await dialog.waitFor({ state: 'hidden' })
+    }
+    await page.locator('[aria-label^="下一例"]').click()
+    await page.waitForURL(site + '/sdk/examples/13-atmosphere-lighting-mask/')
+  }
   const picker = page.locator('#case-picker')
   for (const width of [1440, 940, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(site + '/#examples')
     await checkScroll('examples')
+    if (process.env.SDK_SCREENSHOTS) {
+      await page.screenshot({ path: join(process.env.SDK_SCREENSHOTS, 'gallery-' + width + '.png') })
+    }
+    await checkGallery()
+    await checkCode()
     await page.goto(site + '/docs/#keys')
     await checkScroll('keys')
     await page.goto(site + '/sdk/')
@@ -139,7 +194,7 @@ try {
     const code = await page.evaluate(() => window.copiedCode)
     assert.ok(code.includes(slug))
     assert.equal(code.includes('Ion.defaultAccessToken'), slug.startsWith('12-'))
-    assert.ok(await page.locator('#examples a[href*="/examples/' + slug + '"]').count())
+    await checkPairs(page.locator('#examples'), slug)
   }
   assert.deepEqual(errors, [])
   console.log('Verified deep links, case selection and generated examples')
