@@ -477,6 +477,7 @@ button:disabled {
 }
 .card {
   position: relative;
+  container-type: inline-size;
   flex-wrap: wrap;
   gap: 0 10px;
   min-width: 0;
@@ -497,21 +498,93 @@ button:disabled {
   object-fit: cover;
   transition: transform 0.5s ease;
 }
-.launch {
+.cover-trigger,
+.art .example-links {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  color: white;
-  opacity: 0;
-  background: #12274433;
-  transition: opacity 0.25s;
 }
-.card:has(.example-run:is(:hover, :focus-visible)) .art img {
+.cover-trigger {
+  border-radius: inherit;
+  outline-offset: -4px;
+}
+.cover-trigger svg,
+.art:is([data-open='true'], :has(a:focus-visible)) .cover-trigger svg {
+  display: none;
+}
+@media (any-pointer: coarse) {
+  .cover-trigger svg {
+    display: block;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 34px;
+    height: 30px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #0b162999;
+    color: white;
+  }
+}
+.art .example-links {
+  justify-content: center;
+  gap: clamp(8px, 1vw, 16px);
+  z-index: 2;
+  color: #172336;
+  background: #08162880;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.art:is([data-open='true'], :has(a:focus-visible)) .example-links {
+  opacity: 1;
+  pointer-events: auto;
+}
+.art:is([data-open='true'], :has(a:focus-visible)) img {
   transform: scale(1.04);
 }
-.card:has(.example-run:is(:hover, :focus-visible)) .launch {
-  opacity: 1;
+.art .example-pair {
+  gap: 0;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 3px 12px #06132430;
+}
+.art .example-pair:last-child {
+  background: var(--blue);
+  color: white;
+}
+.art .example-links a {
+  color: inherit;
+  min-height: 42px;
+  outline-offset: -3px;
+}
+.art .example-run {
+  padding-inline: 11px;
+  border-radius: 9px 0 0 9px;
+  font-size: 13px;
+}
+.art .example-file {
+  width: 40px;
+  border-radius: 0 9px 9px 0;
+  border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.art .example-links a:hover {
+  background: #0717291a;
+  text-decoration: none;
+}
+.art .example-pair:first-child a:focus-visible {
+  outline-color: var(--blue);
+}
+.art .example-pair:last-child a:focus-visible {
+  outline-color: white;
+}
+@container (max-width: 304px) {
+  .art .example-links {
+    gap: 8px;
+  }
+  .art .example-run svg {
+    display: none;
+  }
 }
 .id {
   position: absolute;
@@ -545,33 +618,8 @@ button:disabled {
   color: #808b9c;
   z-index: 1;
 }
-.card:has(.example-run:is(:hover, :focus-visible)) h2 {
+.card:has(.art[data-open='true'], .art a:focus-visible) h2 {
   color: var(--blue);
-}
-.card .example-links {
-  flex-basis: 100%;
-  margin-top: 3px;
-  gap: clamp(16px, 2vw, 28px);
-  font-size: 13px;
-}
-.card .example-pair {
-  gap: 8px;
-}
-.card .example-file {
-  font-size: 12px;
-}
-.card .example-run svg {
-  display: none;
-}
-/* Keep the cover and title clickable without nesting the other three links. */
-.card .example-pair:first-child .example-run:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.card .example-file,
-.card .example-pair:last-child .example-run {
-  position: relative;
 }
 .as-list {
   display: block;
@@ -583,16 +631,25 @@ button:disabled {
   flex-wrap: nowrap;
 }
 .as-list .art {
+  /* Use the row as the containing block for the cover controls. */
+  position: static;
   width: 130px;
   margin: 0;
   border-radius: 7px;
 }
-.as-list .example-links {
-  flex-basis: auto;
-  margin-top: 0;
+.as-list .art .example-links {
+  inset-block: 4px;
+  background: #0e1c33d9;
+}
+@container (min-width: 680px) {
+  .as-list .art .example-links {
+    justify-content: flex-end;
+    padding-right: 32px;
+    background: linear-gradient(to left, #f3f6fb 330px, transparent 410px);
+  }
 }
 .as-list .id {
-  top: 5px;
+  top: 19px;
   left: 5px;
   font-size: 10px;
 }
@@ -751,9 +808,6 @@ button:disabled {
   .caption h2 {
     font-size: 16px;
   }
-  .card .example-file svg {
-    display: none;
-  }
   .manual {
     grid-template-columns: 150px minmax(0, 1fr);
   }
@@ -909,9 +963,6 @@ button:disabled {
     gap: 4px 12px;
     padding-bottom: 6px;
   }
-  .as-list .example-links {
-    flex-basis: 100%;
-  }
   .as-list .id,
   .as-list .requires {
     display: none;
@@ -936,6 +987,9 @@ button:disabled {
 @media (max-width: 405px) {
   .example-links svg {
     display: none;
+  }
+  .art .example-file svg {
+    display: block;
   }
   .example-links .example-file {
     font-size: 12px;

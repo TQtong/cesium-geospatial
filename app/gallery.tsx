@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
-  CirclePlay,
+  Ellipsis,
   LayoutGrid,
   List,
   MapPin,
@@ -79,6 +79,52 @@ export function Hero() {
     </section>
   )
 }
+function ExampleCover({ item }: { item: (typeof gallery)[number] }) {
+  const cover = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    function closeOutside(event: Event) {
+      if (!cover.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOutside)
+    }
+  }, [open])
+  return (
+    <div
+      ref={cover}
+      className="art"
+      data-open={open}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true) }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false) }}
+      onKeyDown={event => {
+        if (event.key === 'Escape') {
+          cover.current?.querySelector('button')?.focus()
+          setOpen(false)
+        }
+      }}
+    >
+      <img src={publicPath(item.image)} loading="lazy" alt="" />
+      <span className="id">{item.slug.slice(0, 2)}</span>
+      <button
+        className="cover-trigger"
+        type="button"
+        tabIndex={-1}
+        aria-label={'选择案例版本 · ' + item.title}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <Ellipsis size={20} aria-hidden />
+      </button>
+      <ExampleLinks item={item} compact />
+    </div>
+  )
+}
+
 export function Gallery() {
   const [group, setGroup] = useState<string>(groups[0])
   const [query, setQuery] = useState('')
@@ -157,13 +203,7 @@ export function Gallery() {
       <div className={list ? 'cards as-list' : 'cards'}>
         {results.map((item) => (
           <article key={item.slug} className="card">
-            <div className="art">
-              <img src={publicPath(item.image)} loading="lazy" alt="" />
-              <span className="launch">
-                <CirclePlay size={36} strokeWidth={1.4} aria-hidden />
-              </span>
-              <span className="id">{item.slug.slice(0, 2)}</span>
-            </div>
+            <ExampleCover item={item} />
             <div className="caption">
               <h2>{item.title}</h2>
               <p>{item.name}</p>
@@ -174,7 +214,6 @@ export function Gallery() {
                 <span className="sr">需要凭证</span>
               </span>
             )}
-            <ExampleLinks item={item} />
           </article>
         ))}
       </div>

@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join, resolve, sep } from 'node:path'
 import { chromium } from 'playwright'
+import { tsImport } from 'tsx/esm/api'
 
+const { gallery } = await tsImport('../../app/data.ts', import.meta.url)
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '')
 const site = 'https://guide.test' + base
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
@@ -16,14 +18,15 @@ try {
       value: { writeText: async text => { window.copiedCode = text } }
     })
   })
-  await page.route('**/*', async route => {
+  async function serveExport(route) {
     const url = route.request().url()
     if (!url.startsWith(site + '/')) return route.abort()
     const path = decodeURIComponent(new URL(url).pathname).slice(base.length + 1)
     const file = resolve('out', path, !path || path.endsWith('/') ? 'index.html' : '')
     if (!file.startsWith(resolve('out') + sep)) return route.abort()
     return route.fulfill({ path: file }).catch(() => route.abort())
-  })
+  }
+  await page.context().route('**/*', serveExport)
   async function checkScroll(anchor, chapter) {
     if (anchor) await page.waitForURL('**/#' + anchor)
     await page.waitForFunction(() => window.scrollY > 0)
@@ -58,33 +61,90 @@ try {
       assert.ok(Math.abs(target.top - offset) <= 1, `${anchor} at ${target.top}, expected ${offset}`)
     }
   }
-  async function checkPairs(scope, slug) {
+  function pairUrls(slug) {
     const project = 'https://github.com/TQtong/cesium-geospatial/blob/main/'
-    const links = scope.locator('.example-links a')
-    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)), [
+    return [
       site + '/examples/' + slug + '/',
       project + 'packages/geospatial/src/scenarios/' + slug + '.ts',
       site + '/sdk/examples/' + slug + '/',
       project + 'examples/sdk/' + slug + '.ts'
-    ])
-    for (const link of await links.all()) await link.click({ trial: true, timeout: 4000 })
+    ]
   }
-  async function checkGallery() {
-    assert.equal(await page.locator('.card').count(), 33)
-    const card = page.locator('.card').first()
-    const slug = new URL(await card.locator('a').first().evaluate(a => a.href)).pathname.split('/').at(-2)
+  async function checkPairs(scope, slug, touch = false) {
+    const links = scope.locator('.example-links a')
+    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)), pairUrls(slug))
+    for (const link of await links.all()) {
+      if (touch) await link.tap({ trial: true, timeout: 4000 })
+      else await link.click({ trial: true, timeout: 4000 })
+    }
+  }
+  async function checkGallery(target, touch = false) {
+    const cards = target.locator('.card')
+    const card = cards.first()
+    const art = card.locator('.art')
+    const url = target.url()
+    assert.equal(await cards.count(), 33)
+    const expected = gallery.map(({ slug }) => pairUrls(slug).map((href, index) =>
+      [index % 2 ? 'example-file' : 'example-run', href]))
+    // An opacity transition leaves the links in the tab order even while hidden.
+    async function checkOverlay(firstOpen) {
+      await target.waitForFunction(open => {
+        const panels = document.querySelectorAll('.card .example-links')
+        return panels.length === 33 && [...panels].every((panel, index) => {
+          const style = getComputedStyle(panel)
+          return open && index === 0
+            ? style.opacity === '1' && style.pointerEvents !== 'none'
+            : style.opacity === '0' && style.pointerEvents === 'none'
+        })
+      }, firstOpen, { timeout: 4000 })
+      assert.equal(target.url(), url)
+      assert.equal(target.context().pages().length, 1)
+    }
     for (const layout of ['网格视图', '列表视图']) {
-      const button = page.getByRole('button', { name: layout })
-      await button.click()
-      await page.locator('.view button[aria-pressed="true"][aria-label="' + layout + '"]').waitFor()
-      await checkPairs(card, slug)
-      await card.locator('.art').scrollIntoViewIfNeeded()
-      assert.ok(await card.evaluate(node => {
-        const rect = node.querySelector('.art').getBoundingClientRect()
+      const button = target.getByRole('button', { name: layout })
+      if (touch) await button.tap()
+      else await button.click()
+      await target.locator('.view button[aria-pressed="true"][aria-label="' + layout + '"]').waitFor()
+      await checkOverlay(false)
+      assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(node =>
+        [...node.querySelectorAll('a')].map(a => [a.className, a.href]))), expected, layout)
+      await art.scrollIntoViewIfNeeded()
+      assert.ok(await art.evaluate(node => {
+        const rect = node.getBoundingClientRect()
         const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
-        return hit?.closest('a') === node.querySelector('a')
-      }), layout + ' cover')
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width)
+        return node.contains(hit) && !hit.closest('a')
+      }), layout + ' cover must not launch a default example')
+      if (touch) await art.tap()
+      else await art.hover()
+      await checkOverlay(true)
+      const area = await (layout === '列表视图' ? card : art).boundingBox()
+      const panel = await card.locator('.example-links').boundingBox()
+      assert.ok(Math.abs(area.x - panel.x) <= 1 && Math.abs(area.width - panel.width) <= 1,
+        layout + ' overlay must span the cover or row')
+      assert.ok(await card.locator('.example-links').evaluate(panel => {
+        const bounds = panel.getBoundingClientRect()
+        return [...panel.querySelectorAll('a')].every(link => {
+          const box = link.getBoundingClientRect()
+          return box.left >= bounds.left && box.right <= bounds.right &&
+            box.top >= bounds.top && box.bottom <= bounds.bottom
+        })
+      }), layout + ' must not clip either run or GitHub link')
+      await checkPairs(card, gallery[0].slug, touch)
+      assert.equal(await target.evaluate(() => document.documentElement.scrollWidth), target.viewportSize().width)
+      // Leave the card through the page gutter without activating another control.
+      if (touch) await target.touchscreen.tap(2, area.y + area.height / 2)
+      else await target.mouse.move(2, area.y + area.height / 2)
+      await checkOverlay(false)
+      if (!touch) {
+        await target.locator('.view button').last().focus()
+        for (const link of await card.locator('.example-links a').all()) {
+          await target.keyboard.press('Tab')
+          assert.ok(await link.evaluate(a => a === document.activeElement), layout + ' tab order')
+          await checkOverlay(true)
+        }
+        await target.keyboard.press('Escape')
+        await checkOverlay(false)
+      }
     }
   }
   async function checkCode() {
@@ -116,7 +176,7 @@ try {
     if (process.env.SDK_SCREENSHOTS) {
       await page.screenshot({ path: join(process.env.SDK_SCREENSHOTS, 'gallery-' + width + '.png') })
     }
-    await checkGallery()
+    await checkGallery(page)
     await checkCode()
     await page.goto(site + '/docs/#keys')
     await checkScroll('keys')
@@ -164,6 +224,16 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     console.log('Verified sticky navigation, anchor positions, guide layout and copy at', width)
   }
+  const touch = await browser.newPage({ isMobile: true, hasTouch: true })
+  touch.on('pageerror', error => errors.push(error.message))
+  await touch.context().route('**/*', serveExport)
+  for (const width of [390, 320]) {
+    await touch.setViewportSize({ width, height: 900 })
+    await touch.goto(site + '/#examples')
+    await checkGallery(touch, true)
+  }
+  await touch.close()
+  console.log('Verified gallery links, hover, keyboard navigation and touch in grid and list views')
   assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('main a[href^="#"]')]
     .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash)), [])
   for (const [query, anchor] of [
