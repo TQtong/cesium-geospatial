@@ -25,6 +25,7 @@
     "pack:sdk": "npm pack --workspace cesium-geospatial",
     "test:sdk": "npm run build:lib && node --test tests/sdk/*.test.mjs",
     "test:webgl": "node tests/sdk/webgl.mjs",
+    "test:i18n": "node tests/sdk/i18n.mjs",
     "test:guide": "node tests/sdk/guide.mjs",
     "test:cases": "node --import tsx tests/sdk/cases.mjs",
     "predev": "npm run setup && npm run build:lib",

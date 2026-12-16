@@ -91,6 +91,8 @@ import { runtimeOptions, type SourceCaseScenario } from '../scenario'
 
 export interface CasePageProps {
   scenario: SourceCaseScenario
+  /** Language of the React panel. Omit to keep the original scenario text and controls. */
+  locale?: 'zh-CN' | 'en'
   /** Allow a host dev server to enable the Manhattan camera logger in a prebuilt library. */
   development?: boolean
   /** Opt-in harness diagnostics; absent from every formal case page. */

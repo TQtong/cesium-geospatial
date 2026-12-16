@@ -1,10 +1,14 @@
+'use client'
+
+import { LanguageSwitch, useLocale } from './locale'
 import Link from 'next/link'
 import { ArrowUpRight, Github, KeyRound } from 'lucide-react'
 import { reference } from './data'
 
 export function Brand() {
+  const { t } = useLocale()
   return (
-    <Link className="brand" href="/" aria-label="Cesium Geospatial 首页">
+    <Link className="brand" href="/" aria-label={t('Cesium Geospatial 首页', 'Cesium Geospatial home')}>
       <svg
         width="39"
         height="39"
@@ -26,58 +30,62 @@ export function Brand() {
   )
 }
 
-export function Header({ docs = false, sdk = false, scrolled = false }: {
+export function Header({ docs = false, sdk = false, scrolled = false, missing = false }: {
+  missing?: boolean
   docs?: boolean
   sdk?: boolean
   scrolled?: boolean
 }) {
-  const home = !docs && !sdk
+  const { t } = useLocale()
+  const home = !docs && !sdk && !missing
   return (
     <header className={`top${home ? ' overlay' : ''}${!home || scrolled ? ' paper' : ''}`}>
       <div className="wrap topline">
         <Brand />
-        <nav aria-label="主导航">
+        <nav aria-label={t('主导航', 'Main navigation')}>
           <Link href="/#examples" aria-current={home ? 'page' : undefined}>
-            案例库
+            {t('案例库', 'Gallery')}
           </Link>
           <Link href="/sdk" aria-current={sdk ? 'page' : undefined}>
-            SDK 文档
+            {t('SDK 文档', 'SDK Docs')}
           </Link>
           <Link href="/docs" aria-current={docs ? 'page' : undefined}>
-            使用指南
+            {t('使用指南', 'Guide')}
           </Link>
-          <Link href="/docs#keys" aria-label="访问凭证" className="key-link" title="访问凭证">
+          <Link href="/docs#keys" aria-label={t('访问凭证', 'Access token')} className="key-link" title={t('访问凭证', 'Access token')}>
             <KeyRound size={17} />
-            <span>访问凭证</span>
+            <span>{t('访问凭证', 'Access token')}</span>
           </Link>
           <a
             className="reference"
             href={reference}
             target="_blank"
             rel="noreferrer"
-            title="GitHub · three-geospatial 参考项目"
+            title={t('GitHub · three-geospatial 参考项目', 'GitHub · three-geospatial upstream project')}
           >
             <Github size={19} />
-            <span>参考项目</span>
+            <span>{t('参考项目', 'Upstream')}</span>
             <ArrowUpRight size={15} />
           </a>
+          <LanguageSwitch />
         </nav>
       </div>
     </header>
   )
 }
 export function Footer() {
+  const { t } = useLocale()
   return (
     <footer className="site-footer">
       <div className="wrap">
         <Brand />
         <div>
-          <Link href="/sdk">SDK 文档</Link>{'　'}
-          渲染算法与部分封面参考{' '}
+          <Link href="/sdk">{t('SDK 文档', 'SDK Docs')}</Link>{'　'}
+          {t('渲染算法与部分封面参考', 'Rendering algorithms and selected covers from')}{' '}
           <a href={reference} target="_blank" rel="noreferrer">
             three-geospatial
           </a>
-          　<Link href="/docs#credits">资源与署名</Link>
+          　<Link href="/docs#credits">{t('资源与署名', 'Credits')}</Link>
         </div>
       </div>
     </footer>

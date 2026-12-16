@@ -122,6 +122,7 @@ export const dimStars: SourceCaseScenario = {
     description: 'CasePageProps 同时用于 createCaseController 的第二个参数和 React 的 GeospatialCasePage。WebGL 上下文恢复时，控制器会重建 Viewer，两个生命周期回调可能再次收到新实例。',
     rows: [
       ['scenario', 'SourceCaseScenario', '必填', '完整的案例对象，可从目录查找。切换案例时，手动创建的控制器需先销毁再重新创建。', "scenarios.find(item => item.caseId === '18-stars-basic')!"],
+      ['locale', "'zh-CN' | 'en'", '可选', '本仓库 React 组件的面板语言。切换语言会保留场景状态。npm 0.2.0 尚不支持此属性。', "'en'"],
       ['development', 'boolean', 'false', '发布包默认关闭。设为 true 后，案例 19 会在相机停止移动时向控制台输出位置、姿态和画面参数。', 'true'],
       ['onSceneCreated', '(viewer: Viewer) => void', '可选，无回调', 'Viewer 创建并绑定上下文事件后调用，此时还未设置案例相机或加载场景内容。可用来注册场景事件。', 'viewer => console.log(viewer.scene.canvas)'],
       ['onReady', '(viewer: Viewer) => void', '可选，无回调', '场景和所需渲染流程就绪后调用。此时可以执行 setControl，瓦片细节仍可能继续加载。', 'viewer => viewer.scene.requestRender()'],

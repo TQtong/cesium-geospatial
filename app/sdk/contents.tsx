@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../locale'
+import { sdkEnglish, sdkTranslator } from './translation'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Search, X } from 'lucide-react'
 import { groups, memberScope, rowId, typeLinks } from './reference-data'
@@ -24,7 +26,7 @@ const chapters = menu.flatMap(group => group.sections.map(({ id, title }) => ({ 
 const aliases = (id: string) => Object.keys(typeLinks).filter(name => typeLinks[name] === id)
 const index = chapters.map(({ id, title }) => {
   const types = aliases(id)
-  return { id, title, context: types[0] ?? '章节', words: [title, ...types].join(' ').toLowerCase(), field: false }
+  return { id, title, context: types[0] ?? '章节', words: [title, sdkEnglish(title), ...types].join(' ').toLowerCase(), field: false }
 })
 for (const group of groups) {
   for (const section of group.sections) {
@@ -35,7 +37,8 @@ for (const group of groups) {
       const assets = ['assetBaseUrl', 'stbnUrl', 'clutBaseUrl'].includes(row[0]) ? 'GeospatialAssetOptions' : ''
       index.push({
         id, title: row[0], context: section.title,
-        words: [scope, section.title, ...types, ...aliases(id), assets, ...row].join(' ').toLowerCase(),
+        words: [scope, section.title, sdkEnglish(section.title), ...types, ...aliases(id), assets,
+          ...row, ...row.map(value => value && sdkEnglish(value))].join(' ').toLowerCase(),
         field: !section.kind || section.kind === 'fields'
       })
     }
@@ -58,6 +61,8 @@ function search(query: string) {
 }
 
 export function Contents() {
+  const { t, en } = useLocale()
+  const translate = sdkTranslator(en)
   const nav = useRef<HTMLElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -87,7 +92,7 @@ export function Contents() {
       setActive((bottom ? items.at(-1)! : current ?? items[0]).id)
     }
     function dismiss(event: Event) {
-      if (!nav.current?.contains(event.target as Node)) close()
+      if (!nav.current?.contains(event.target as Node) && !(event.target as Element).closest('.language-switch')) close()
     }
     function handleKey(event: KeyboardEvent) {
       if (event.key === 'Escape' && nav.current?.contains(event.target as Node)) {
@@ -111,7 +116,7 @@ export function Contents() {
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('keydown', handleKey)
     }
-  }, [])
+  }, [en])
 
   useEffect(() => {
     const panel = list.current
@@ -125,17 +130,17 @@ export function Contents() {
     if (link.offsetTop < panel.scrollTop || link.offsetTop + link.offsetHeight > panel.scrollTop + panel.clientHeight) {
       panel.scrollTop = link.offsetTop - panel.clientHeight / 3
     }
-  }, [active, expanded, query])
+  }, [active, expanded, query, en])
 
   return (
-    <nav ref={nav} className={styles.contents} aria-label="SDK 文档目录">
+    <nav ref={nav} className={styles.contents} aria-label={t('SDK 文档目录', 'SDK contents')}>
       <div className={styles.searchBar}>
         <div className={styles.searchInput}>
           <Search size={17} aria-hidden />
           <input
             ref={input}
-            aria-label="搜索参数、方法或用途"
-            placeholder="搜索参数、方法或用途"
+            aria-label={t('搜索参数、方法或用途', 'Search the API')}
+            placeholder={t('搜索参数、方法或用途', 'Search the API')}
             value={query}
             onChange={event => setQuery(event.target.value)}
             onKeyDown={event => {
@@ -149,11 +154,11 @@ export function Contents() {
               }
             }}
           />
-          {query ? <button type="button" aria-label="清空搜索" onClick={close}><X size={16} /></button> : <kbd>/</kbd>}
+          {query ? <button type="button" aria-label={t('清空搜索', 'Clear search')} onClick={close}><X size={16} /></button> : <kbd>/</kbd>}
         </div>
         <button type="button" aria-controls="sdk-index" aria-expanded={expanded || searching}
           className={styles.expandMenu} onClick={() => expanded || searching ? close() : setExpanded(true)}>
-          目录 <ChevronDown size={16} />
+          {t('目录', 'Contents')} <ChevronDown size={16} />
         </button>
       </div>
       <div id="sdk-index" className={styles.toc} ref={list} data-open={expanded || searching}
@@ -169,19 +174,20 @@ export function Contents() {
         {searching ? (
           <>
             <div className={styles.navGroup} role="status">
-              {results.length ? `${results.length} 项匹配` : '未找到结果，试试“云量”或 exposure'}
+              {results.length ? t(`${results.length} 项匹配`, `${results.length} ${results.length === 1 ? 'match' : 'matches'}`)
+                : t('未找到结果，试试“云量”或 exposure', 'No results. Try “coverage” or “exposure”.')}
             </div>
             {results.map(item => (
               <a href={'#' + item.id} key={item.id} className={styles.match}>
-                <code>{item.title}</code><span>{item.context}</span>
+                <code>{translate(item.title)}</code><span>{translate(item.context)}</span>
               </a>
             ))}
           </>
         ) : menu.map(group => (
           <div key={group.title}>
-            <div className={styles.navGroup}>{group.title}</div>
+            <div className={styles.navGroup}>{translate(group.title)}</div>
             {group.sections.map(({ id, title }) => (
-              <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{title}</a>
+              <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{translate(title)}</a>
             ))}
           </div>
         ))}

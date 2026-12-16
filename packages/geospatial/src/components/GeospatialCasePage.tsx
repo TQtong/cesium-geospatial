@@ -1,5 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { QUALITY_PRESETS } from '../scenario'
+import { caseTitle } from '../case-titles'
+import { chineseLabel, originalLabel, PanelText } from './control-text'
+import { localizeMessage } from './messages'
+import { scenarioText } from './scenario-text'
 import SourceCelestialControls from './SourceCelestialControls'
 import SourceCloudControls from './SourceCloudControls'
 import {
@@ -61,6 +65,12 @@ export default function GeospatialCasePage(props: CasePageProps) {
 function CasePanel({ controller, options }: { controller: CaseController; options: CasePageProps }) {
   const ui = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getSnapshot)
   const { scenario, flags, setControl } = controller
+  const { locale } = options
+  const t = locale === 'zh-CN' ? chineseLabel : originalLabel
+  const title = (locale && caseTitle(scenario.caseId, locale)) || scenario.title
+  const describe = (text: string) => locale ? scenarioText(text, locale) : text
+  const message = (text: string) => locale ? localizeMessage(text, locale) : text
+  const panelLabel = locale === 'en' ? 'Controls' : '参数面板'
   const { normalizedControls, sourceToneMappingControls } = flags
   const { diagnostics, cameraDiagnostics } = ui
   const ready = ui.state === 'ready'
@@ -79,7 +89,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
     return (
       <label>
         <span>
-          {label} {ui[key].toFixed(digits)}
+          {t(label)} {ui[key].toFixed(digits)}
           {unit}
         </span>
         <input
@@ -88,7 +98,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
           max={max}
           step={step}
           value={ui[key]}
-          aria-label={label}
+          aria-label={t(label)}
           onChange={(event) => setControl(key, event.currentTarget.valueAsNumber)}
         />
       </label>
@@ -98,7 +108,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
   function toggle(key: Fields<boolean>, label: string, disabled = false) {
     return (
       <label className="toggle-control">
-        <span>{label}</span>
+        <span>{t(label)}</span>
         <input
           type="checkbox"
           checked={ui[key]}
@@ -116,7 +126,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
   ) {
     return (
       <label>
-        <span>{label}</span>
+        <span>{t(label)}</span>
         <select
           value={ui[key]}
           disabled={choices.length === 0}
@@ -126,7 +136,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
             const { path, label } = typeof choice === 'string' ? { path: choice, label: choice } : choice
             return (
               <option key={path} value={path}>
-                {label}
+                {key === 'colorGradingFilm' ? label : t(label)}
               </option>
             )
           })}
@@ -136,15 +146,15 @@ function CasePanel({ controller, options }: { controller: CaseController; option
   }
 
   return (
-    <>
+    <PanelText.Provider value={t}>
       {!ready && (
         <section
           className={`status-card status-${ui.state}`}
           role={ui.state === 'error' ? 'alert' : 'status'}
         >
-          <h1>{scenario.title}</h1>
-          <p>{ui.statusMessage}</p>
-          {ui.errorMessage && <pre>{ui.errorMessage}</pre>}
+          <h1>{title}</h1>
+          <p>{message(ui.statusMessage)}</p>
+          {ui.errorMessage && <pre>{message(ui.errorMessage)}</pre>}
         </section>
       )}
       {ready && (
@@ -155,13 +165,13 @@ function CasePanel({ controller, options }: { controller: CaseController; option
           aria-expanded={expanded}
           onClick={() => setExpanded((open) => !open)}
         >
-          {expanded ? '收起面板' : '参数面板'}
+          {expanded ? (locale === 'en' ? 'Hide controls' : '收起面板') : panelLabel}
         </button>
       )}
       {ui.controlsMounted && (
-        <aside id={panelId} className="control-panel" hidden={!ready || !expanded} aria-label="参数面板">
-          <h1>{scenario.title}</h1>
-          <p className="description">{scenario.description}</p>
+        <aside id={panelId} className="control-panel" hidden={!ready || !expanded} aria-label={panelLabel}>
+          <h1>{title}</h1>
+          <p className="description">{describe(scenario.description)}</p>
           {scenario.coreVisualization === 'point-of-view' && (
             <>
               {range('povLongitude', 'Longitude', -180, 180, 1, 1)}
@@ -178,7 +188,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
 
           {flags.hasSourceLocationControl && (
             <details className="source-location-controls">
-              <summary>Location</summary>
+              <summary>{t('Location')}</summary>
               {range('locationLongitude', 'Longitude', -180, 180, 0.1, 1)}
               {range('locationLatitude', 'Latitude', -90, 90, 0.1, 1)}
               {range('locationHeight', 'Altitude', 0, flags.sourceLocationMaxHeight, 1, 0, ' m')}
@@ -192,7 +202,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
               {select('colorGradingFilm', 'Film', ui.colorGradingFilms)}
               {ui.colorGradingMessage && (
                 <p className="runtime-warning" role="status">
-                  {ui.colorGradingMessage}
+                  {message(ui.colorGradingMessage)}
                 </p>
               )}
             </>
@@ -201,9 +211,9 @@ function CasePanel({ controller, options }: { controller: CaseController; option
           {flags.hasPovCopyControl && (
             <>
               <button type="button" onClick={controller.copySourcePointOfView}>
-                Copy POV
+                {t('Copy POV')}
               </button>
-              {ui.copyMessage && <p role="status">{ui.copyMessage}</p>}
+              {ui.copyMessage && <p role="status">{message(ui.copyMessage)}</p>}
             </>
           )}
           {flags.hasAerialEnabledControl && toggle('aerialEnabled', 'Aerial perspective')}
@@ -290,14 +300,14 @@ function CasePanel({ controller, options }: { controller: CaseController; option
                   disabled={ui.lutExporting}
                   onClick={() => controller.saveLut('exr')}
                 >
-                  Save EXR
+                  {t('Save EXR')}
                 </button>
                 <button
                   type="button"
                   disabled={ui.lutExporting}
                   onClick={() => controller.saveLut('binary')}
                 >
-                  Save Binary
+                  {t('Save Binary')}
                 </button>
               </div>
               {toggle('lutGammaCorrect', 'Gamma correct')}
@@ -314,12 +324,12 @@ function CasePanel({ controller, options }: { controller: CaseController; option
                   disabled={ui.proceduralExporting}
                   onClick={controller.saveProceduralCloud}
                 >
-                  Save
+                  {t('Save')}
                 </button>
               </div>
               {ui.proceduralExportError && (
                 <p role="alert" className="runtime-warning">
-                  {ui.proceduralExportError}
+                  {message(ui.proceduralExportError)}
                 </p>
               )}
             </>
@@ -327,7 +337,7 @@ function CasePanel({ controller, options }: { controller: CaseController; option
           {flags.showDebugControl && select('debugView', 'Debug view', controller.debugViews())}
           {diagnostics?.debugViewWarning && (
             <p role="status" className="runtime-warning">
-              {diagnostics.debugViewWarning}
+              {message(diagnostics.debugViewWarning)}
             </p>
           )}
           {flags.showQualityControl && select('quality', 'Quality', QUALITY_PRESETS)}
@@ -349,34 +359,34 @@ function CasePanel({ controller, options }: { controller: CaseController; option
           <div className="actions">
             {scenario.useEnvironmentRuntime !== false && scenario.caseId !== '04-lens-flare' && (
               <button type="button" onClick={controller.resetHistory}>
-                Reset history
+                {t('Reset history')}
               </button>
             )}
             <button type="button" onClick={controller.restoreSource}>
-              Source defaults
+              {t('Source defaults')}
             </button>
           </div>
           {ui.actionError && (
             <p role="alert" className="runtime-warning">
-              {ui.actionError}
+              {message(ui.actionError)}
             </p>
           )}
 
           <details>
-            <summary>Pass graph</summary>
-            <p aria-label="Camera diagnostics">
-              Camera height {cameraDiagnostics.height.toFixed(0)} m · clip {cameraDiagnostics.near} /{' '}
+            <summary>{t('Pass graph')}</summary>
+            <p aria-label={t('Camera diagnostics')}>
+              {t('Camera height')} {cameraDiagnostics.height.toFixed(0)} m · {t('clip')} {cameraDiagnostics.near} /{' '}
               {cameraDiagnostics.far} m
             </p>
             <ol>
               {scenario.passes.map((pass) => (
-                <li key={pass}>{pass}</li>
+                <li key={pass}>{describe(pass)}</li>
               ))}
             </ol>
             {diagnostics && diagnostics.passNames.length > 0 && (
               <details>
-                <summary>GPU passes ({diagnostics.passNames.length})</summary>
-                <ol aria-label="GPU passes">
+                <summary>{t('GPU passes')} ({diagnostics.passNames.length})</summary>
+                <ol aria-label={t('GPU passes')}>
                   {diagnostics.passNames.map((pass) => (
                     <li key={pass}>{pass}</li>
                   ))}
@@ -389,67 +399,67 @@ function CasePanel({ controller, options }: { controller: CaseController; option
               ([name, sampling]) =>
                 sampling && (
                   <p key={name}>
-                    {name} MSAA · requested {sampling.requested} · GPU color/depth {sampling.color}/
-                    {sampling.depth} · resolves {sampling.resolves}
+                    {name} MSAA · {t('requested')} {sampling.requested} · {t('GPU color/depth')} {sampling.color}/
+                    {sampling.depth} · {t('resolves')} {sampling.resolves}
                   </p>
                 )
             )}
           </details>
           <details>
-            <summary>Source assertions</summary>
+            <summary>{t('Source assertions')}</summary>
             <ul>
               {scenario.assertions.map((assertion) => (
-                <li key={assertion}>{assertion}</li>
+                <li key={assertion}>{describe(assertion)}</li>
               ))}
             </ul>
           </details>
           {options.gpuDiagnostics && (
             <details>
-              <summary>GPU readback diagnostics</summary>
+              <summary>{t('GPU readback diagnostics')}</summary>
               <button
                 type="button"
                 disabled={!ready || ui.gpuReadbackPending}
                 onClick={controller.queueGpuReadback}
               >
-                {options.gpuDiagnosticsLabel ?? 'Read Stars HDR'}
+                {options.gpuDiagnosticsLabel ?? t('Read Stars HDR')}
               </button>
-              <pre aria-label="GPU readback result">{ui.gpuReadbackResult}</pre>
+              <pre aria-label={t('GPU readback result')}>{message(ui.gpuReadbackResult)}</pre>
             </details>
           )}
           <footer>
-            commit <code>{scenario.sourceCommit.slice(0, 12)}</code>
+            {t('commit')} <code>{scenario.sourceCommit.slice(0, 12)}</code>
             <br />
             {scenario.useEnvironmentRuntime === false ? (
-              'Core scene · no temporal history'
+              t('Core scene · no temporal history')
             ) : (
               <>
-                frame {diagnostics?.frameNumber ?? 0} ·{' '}
+                {t('frame')} {diagnostics?.frameNumber ?? 0} ·{' '}
                 {scenario.caseId === '04-lens-flare'
-                  ? 'no temporal history'
-                  : `history ${diagnostics?.historyValid ? 'valid' : 'reset'}`}
+                  ? t('no temporal history')
+                  : t(diagnostics?.historyValid ? 'history valid' : 'history reset')}
               </>
             )}
             {flags.hasLutControls && (
               <>
                 <br />
-                source {diagnostics?.lutSource ?? ui.lutSource}
+                {t('source')} {t(diagnostics?.lutSource ?? ui.lutSource)}
               </>
             )}
             {diagnostics && diagnostics.unsupportedCommands.length > 0 && (
               <>
                 <br />
-                <span className="runtime-warning">{diagnostics.unsupportedCommands.join(' · ')}</span>
+                <span className="runtime-warning">{diagnostics.unsupportedCommands.map(message).join(' · ')}</span>
               </>
             )}
             {diagnostics && Object.keys(diagnostics.lutValidation).length > 0 && (
               <>
                 <br />
-                LUT GPU baseline verified
+                {t('LUT GPU baseline verified')}
               </>
             )}
           </footer>
         </aside>
       )}
-    </>
+    </PanelText.Provider>
   )
 }

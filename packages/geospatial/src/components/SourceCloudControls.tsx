@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { PanelText } from './control-text'
 import {
   resolveCloudParameters,
   type CloudLayerParameters,
@@ -223,9 +224,10 @@ type FieldProps<T> = {
 }
 
 function Toggle({ label, value, onChange }: FieldProps<boolean>) {
+  const t = React.useContext(PanelText)
   return (
     <label className="toggle">
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <input
         type="checkbox"
         checked={value}
@@ -243,9 +245,10 @@ function Select<T extends string | number>({
 }: FieldProps<T> & {
   options: readonly T[]
 }) {
+  const t = React.useContext(PanelText)
   return (
     <label>
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <select
         value={value}
         onChange={(event) => {
@@ -255,7 +258,7 @@ function Select<T extends string | number>({
       >
         {options.map((option) => (
           <option key={option} value={option}>
-            {option}
+            {typeof option === 'string' ? t(option) : option}
           </option>
         ))}
       </select>
@@ -272,11 +275,12 @@ type NumericFieldProps = FieldProps<number> & {
 }
 
 function Range({ label, min, max, step, value, onChange, logarithmic, digits }: NumericFieldProps) {
+  const t = React.useContext(PanelText)
   const display = logarithmic ? Math.log10(value) : value
   return (
     <label>
       <span>
-        {label}
+        {t(label)}
         {logarithmic && ' (log10)'} {digits == null ? formatNumber(display) : display.toFixed(digits)}
       </span>
       <input
@@ -290,7 +294,7 @@ function Range({ label, min, max, step, value, onChange, logarithmic, digits }: 
           if (Number.isFinite(number)) onChange(logarithmic ? 10 ** number : number)
         }}
       />
-      {logarithmic && <small>Physical value: {formatNumber(value)}</small>}
+      {logarithmic && <small>{t('Physical value')} {formatNumber(value)}</small>}
     </label>
   )
 }
@@ -298,10 +302,11 @@ function Range({ label, min, max, step, value, onChange, logarithmic, digits }: 
 // Keep the draft separate from the uniform. An empty field while editing a
 // negative exponent must never publish an empty string or NaN to the shader.
 function NumericInput({ label, min, max, step, value, onChange }: NumericFieldProps) {
+  const t = React.useContext(PanelText)
   const [draft, setDraft] = React.useState<string>()
   return (
     <label>
-      <span>{label}</span>
+      <span>{t(label)}</span>
       <input
         type="number"
         min={min}
@@ -329,6 +334,7 @@ function SourceCloudControls({
   onQuality,
   onShowBox
 }: CloudControlProps) {
+  const t = React.useContext(PanelText)
   const [quality, setQuality] = React.useState(initialQuality)
   const [cloud, setCloud] = React.useState(() =>
     resolveCloudParameters({
@@ -384,7 +390,7 @@ function SourceCloudControls({
   return (
     <section className="source-cloud-controls">
       <details open>
-        <summary>Clouds</summary>
+        <summary>{t('Clouds')}</summary>
         <Toggle label="Enabled" value={cloud.enabled} onChange={(value) => update('enabled', value)} />
         <Range
           label="Coverage"
@@ -410,17 +416,17 @@ function SourceCloudControls({
 
       {scalarGroups.map((group) => (
         <details key={group.title}>
-          <summary>{group.title}</summary>
+          <summary>{t(group.title)}</summary>
           {group.controls.map(scalar)}
         </details>
       ))}
 
       <details>
-        <summary>Weather and shape</summary>
+        <summary>{t('Weather and shape')}</summary>
         {weatherScalars.map(scalar)}
         {vectorControls.map(({ key, label, ...bounds }) => (
           <fieldset key={key}>
-            <legend>{label}</legend>
+            <legend>{t(label)}</legend>
             {cloud[key].map((value, index) => (
               <NumericInput
                 key={index}
@@ -435,7 +441,7 @@ function SourceCloudControls({
       </details>
 
       <details>
-        <summary>Cascaded shadow maps</summary>
+        <summary>{t('Cascaded shadow maps')}</summary>
         <Select
           label="Cascade count"
           value={cloud.shadowCascadeCount}
@@ -466,10 +472,10 @@ function SourceCloudControls({
       </details>
 
       <details>
-        <summary>Cloud layers</summary>
+        <summary>{t('Cloud layers')}</summary>
         {cloud.layers.map((layer, index) => (
           <details key={index}>
-            <summary>Layer {index}</summary>
+            <summary>{t('Layer')} {index}</summary>
             <Select<CloudLayerParameters['channel']>
               label="Channel"
               value={layer.channel}
@@ -490,7 +496,7 @@ function SourceCloudControls({
               onChange={(shadow) => changeLayer(index, { shadow })}
             />
             <fieldset>
-              <legend>Density profile</legend>
+              <legend>{t('Density profile')}</legend>
               {densityScalars.map(({ key, ...field }) => (
                 <NumericInput
                   key={key}
@@ -509,7 +515,7 @@ function SourceCloudControls({
       </details>
 
       <details>
-        <summary>Debug</summary>
+        <summary>{t('Debug')}</summary>
         {showBoxControl && (
           <Toggle
             label="Show box"

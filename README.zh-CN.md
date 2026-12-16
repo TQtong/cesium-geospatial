@@ -45,17 +45,17 @@ sky.setAtmosphereParameters({ exposure: 8 })
 
 每个场景都在一个 **CesiumJS 1.133.1** Viewer 中运行，共用它的 WebGL2 上下文。[33 组案例](docs/examples.zh-CN.md)均可在源码版和 SDK 版之间切换。以星空为例，打开[源码版](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/)可调节场景参数，打开[SDK 版](https://tqtong.github.io/cesium-geospatial/sdk/examples/18-stars-basic/)可体验通过 npm 包切换观测时间，再查看[对应的 TypeScript 文件](examples/sdk/18-stars-basic.ts)。
 
-**33 个案例中有 26 个无需地图凭证。** 先打开[小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/)，展开 **Local date**，把 **Time of day** 从 8 点拖到 15 点，观察街道上的影子如何移动。点击 **Source defaults** 恢复初始画面。
+**33 个案例中有 26 个无需地图凭证。** 先打开[小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/)，展开 **当地日期与时间**，把 **当地时间（小时）** 从 8 点拖到 15 点，观察街道上的影子如何移动。点击 **恢复默认参数** 恢复初始画面。
 
 | 在线运行 | 可以试试 | 源码 |
 | --- | --- | --- |
-| [07 · 透射率](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | 在「Source」中切换 generator、binary 和 exr，对比实时生成和预计算的查找表。 | [场景定义](packages/geospatial/src/scenarios/07-lut-transmittance.ts) |
-| [14 · 小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | 展开「Pass graph」，查看光照和阴影经过哪些渲染阶段。 | [场景定义](packages/geospatial/src/scenarios/14-atmosphere-origin-rebasing.ts) |
-| [18 · 星表与天球](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | 点击「Local date → Animate」，观察 9,096 颗恒星的视运动。 | [场景定义](packages/geospatial/src/scenarios/18-stars-basic.ts) |
-| [26 · 体积形状](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | 调高「Threshold」，观察云团中密度较高的部分。 | [场景定义](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
-| [27 · 体积云与光柱](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | 将「Coverage」从 0.30 调至 0.60，再切换「Rendering → Light shafts」对比光柱效果。 | [场景定义](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
+| [07 · 透射率](https://tqtong.github.io/cesium-geospatial/examples/07-lut-transmittance/) | 在「数据源」中切换实时生成、二进制文件和 EXR 文件，对比实时生成和预计算的查找表。 | [场景定义](packages/geospatial/src/scenarios/07-lut-transmittance.ts) |
+| [14 · 小东京](https://tqtong.github.io/cesium-geospatial/examples/14-atmosphere-origin-rebasing/) | 展开「渲染流程」，查看光照和阴影经过哪些渲染阶段。 | [场景定义](packages/geospatial/src/scenarios/14-atmosphere-origin-rebasing.ts) |
+| [18 · 星表与天球](https://tqtong.github.io/cesium-geospatial/examples/18-stars-basic/) | 点击「当地日期与时间 → 播放动画」，观察 9,096 颗恒星的视运动。 | [场景定义](packages/geospatial/src/scenarios/18-stars-basic.ts) |
+| [26 · 体积形状](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | 调高「阈值」，观察云团中密度较高的部分。 | [场景定义](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
+| [27 · 体积云与光柱](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | 将「云量」从 0.30 调至 0.60，再切换「渲染 → 光柱」对比光柱效果。 | [场景定义](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
 
-在案例库首页按 `/`，输入两位编号即可定位案例。
+点击顶部的 **EN** 或 **中文**，即可切换案例库、指南和案例控件的语言。浏览器会记住选择。在案例库首页按 `/`，可用中英文或两位编号搜索案例。
 
 > [!NOTE]
 > 7 个在线地图案例统一使用 **[Cesium ion 访问令牌](https://tqtong.github.io/cesium-geospatial/docs/#keys)**。案例 12 需要全球地形（资产 `1`）的读取权限，案例 13、19、20、31–33 需要 Google 实景三维瓦片（资产 `2275207`）的读取权限。案例 21、27–33 运行时还会下载 [STBN 噪声数据](docs/setup.zh-CN.md#本地可选配置)。

@@ -136,6 +136,23 @@ button:disabled {
   font-size: 14px;
   font-weight: 550;
 }
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  min-width: 66px;
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.language-switch:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
 .top nav a {
   position: relative;
   opacity: 0.87;
@@ -244,6 +261,7 @@ button:disabled {
   text-wrap: balance;
 }
 .intro p {
+  max-width: 60ch;
   font-size: clamp(15px, 1.15vw, 19px);
   opacity: 0.94;
   line-height: 1.9;
@@ -662,6 +680,7 @@ button:disabled {
   font-size: 18px;
   margin: 10px 0;
 }
+.back-home,
 .empty button,
 .manual article a,
 .site-footer a:not(.brand) {
@@ -685,6 +704,7 @@ button:disabled {
   width: 30px;
 }
 .manual {
+  overflow-wrap: anywhere;
   display: grid;
   grid-template-columns: 200px minmax(0, 770px);
   justify-content: center;
@@ -741,6 +761,9 @@ button:disabled {
   color: #26384d;
   font-size: 14px;
 }
+.access label, .access input {
+  min-width: 0;
+}
 .access input {
   display: block;
   width: 100%;
@@ -763,12 +786,17 @@ button:disabled {
 .access button {
   font-weight: 600;
 }
+.access > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
 .access .solid {
   background: var(--blue);
   color: white;
   border-radius: 8px;
   padding: 9px 16px;
-  margin-right: 24px;
 }
 .access [role='status']:empty {
   display: none;
@@ -787,6 +815,23 @@ button:disabled {
 @media (min-width: 1580px) {
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1160px) {
+  .top nav {
+    gap: 20px;
+  }
+  .reference {
+    padding-left: 18px;
+  }
+  .key-link span {
+    display: none;
+  }
+  .filters {
+    gap: 16px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
 @media (max-width: 1040px) {
@@ -861,6 +906,18 @@ button:disabled {
   }
   .intro h1 {
     font-size: clamp(43px, 7vw, 58px);
+  }
+}
+@media (max-width: 800px) {
+  .top nav {
+    gap: 16px;
+  }
+  .top nav .reference {
+    display: none;
+  }
+  .topline .brand {
+    font-size: 17px;
+    gap: 7px;
   }
 }
 @media (max-width: 660px) {
@@ -1006,6 +1063,39 @@ button:disabled {
   }
   .top nav {
     gap: 12px;
+  }
+}
+@media (max-width: 460px) {
+  .topline .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .topline .brand svg {
+    width: 32px;
+  }
+  .top nav a:first-child {
+    display: inline;
+  }
+  .top nav {
+    gap: clamp(10px, 3.6vw, 16px);
+  }
+  .language-switch {
+    padding-inline: 6px;
+    min-width: 54px;
+  }
+  .location {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .top nav a:first-child {
+    display: none;
+  }
+  .hero-actions .example-links {
+    gap: 6px;
+  }
+  .hero-actions .example-links a {
+    padding-inline: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

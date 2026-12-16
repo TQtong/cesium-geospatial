@@ -55,7 +55,7 @@ Each scene runs in one **CesiumJS 1.133.1** Viewer, using its WebGL2 context. Sw
 | [26 · Cloud density](https://tqtong.github.io/cesium-geospatial/examples/26-cloud-volumetric-shape/) | Raise Threshold to isolate the densest regions of the volume. | [Settings](packages/geospatial/src/scenarios/26-cloud-volumetric-shape.ts) |
 | [27 · Volumetric clouds](https://tqtong.github.io/cesium-geospatial/examples/27-clouds-basic/) | Increase Coverage from 0.30 to 0.60, then toggle Rendering → Light shafts. | [Settings](packages/geospatial/src/scenarios/27-clouds-basic.ts) |
 
-The gallery navigation is in Chinese. Press `/` on the gallery page and enter a two-digit example number. The controls use English labels.
+Select **EN** in the header to switch the gallery, guides and example controls to English. The site remembers your language in this browser. Press `/` in the gallery to search in either language or enter a two-digit example number.
 
 > [!NOTE]
 > One **[Cesium ion token](https://tqtong.github.io/cesium-geospatial/docs/#keys)** covers the seven online map examples with the right permissions. Example 12 uses World Terrain (asset `1`). Examples 13, 19, 20 and 31–33 use Google Photorealistic 3D Tiles (asset `2275207`). Examples 21 and 27–33 also fetch [STBN noise](docs/setup.md#optional-local-settings) at runtime.

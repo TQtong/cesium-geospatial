@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale } from '../locale'
+import { sdkTranslator } from './translation'
 import { Link2 } from 'lucide-react'
 import { CodeBlock } from './controls'
 import { apiLinks, groups, reference, rowId } from './reference-data'
@@ -22,13 +24,14 @@ function linkedText(value: string, current: string) {
 }
 
 function MethodIndex({ prefix }: { prefix: string }) {
+  const translate = sdkTranslator(useLocale().en)
   const methods = reference.filter(section => section.kind === 'methods' && section.id.startsWith(prefix)
     && section.id !== 'case-api' && section.id !== 'case-react')
   return (
     <div className={styles.methods}>
       {methods.map(({ id, title, rows }) => (
         <div key={id}>
-          <strong>{title}</strong>
+          <strong>{translate(title)}</strong>
           <div>
             {rows.map(([name]) => <a key={name} href={'#' + rowId(id, name)}>{name}()</a>)}
           </div>
@@ -46,14 +49,16 @@ function usage(id: string, name: string, example: string) {
 
 function ReferenceTable({ section }: { section: ReferenceSection }) {
   const { id, title, kind = 'fields', rows } = section
-  const [nameTitle, valueTitle] = labels[kind]
+  const { en, t } = useLocale()
+  const translate = sdkTranslator(en)
+  const [nameTitle, valueTitle] = labels[kind].map(translate)
   return (
-    <table aria-label={title} className={styles.apiTable}>
+    <table aria-label={translate(title)} className={styles.apiTable}>
       <thead>
         <tr>
           <th scope="col">{nameTitle}</th>
           <th scope="col">{valueTitle}</th>
-          <th scope="col">含义与用法</th>
+          <th scope="col">{t('含义与用法', 'Description and usage')}</th>
         </tr>
       </thead>
       <tbody>
@@ -65,15 +70,15 @@ function ReferenceTable({ section }: { section: ReferenceSection }) {
                 <a href={'#' + anchor} className={styles.member}>
                   {name}<Link2 size={14} aria-hidden />
                 </a>
-                <code>{linkedText(type, anchor)}</code>
+                <code>{linkedText(translate(type), anchor)}</code>
               </th>
-              <td><span>{valueTitle}</span><code>{linkedText(value, anchor)}</code></td>
+              <td><span>{valueTitle}</span><code>{linkedText(translate(value), anchor)}</code></td>
               <td>
-                {linkedText(description, anchor)}
-                {example && <code className={styles.usage}>{usage(id, name, example)}</code>}
-                {anchor === 'options-clouds' && <a href="#cloud-options">查阅所有云参数</a>}
-                {anchor === 'cloud-layers-densityProfile' && <a href="#cloud-density">查看密度曲线的四个系数</a>}
-                {anchor === 'case-controller-flags' && <a href="#case-flags">查看全部标志</a>}
+                {linkedText(translate(description), anchor)}
+                {example && <code className={styles.usage}>{usage(id, name, translate(example))}</code>}
+                {anchor === 'options-clouds' && <a href="#cloud-options">{t('查阅所有云参数', 'See all cloud settings')}</a>}
+                {anchor === 'cloud-layers-densityProfile' && <a href="#cloud-density">{t('查看密度曲线的四个系数', 'View the four density coefficients')}</a>}
+                {anchor === 'case-controller-flags' && <a href="#case-flags">{t('查看全部标志', 'See all flags')}</a>}
               </td>
             </tr>
           )
@@ -84,25 +89,28 @@ function ReferenceTable({ section }: { section: ReferenceSection }) {
 }
 
 export function Reference() {
+  const { en } = useLocale()
+  const translate = sdkTranslator(en)
   return groups.map(group => group.sections.map((section, index) => (
     <section key={section.id} id={section.id}>
-      {index === 0 && <div className={styles.kicker}>{group.title}</div>}
+      {index === 0 && <div className={styles.kicker}>{translate(group.title)}</div>}
       <h2>
         <a href={'#' + section.id} className={styles.permalink}>
-          {section.title} <Link2 size={18} aria-hidden />
+          {translate(section.title)} <Link2 size={18} aria-hidden />
         </a>
       </h2>
-      <p>{linkedText(section.description, section.id)}</p>
+      <p>{linkedText(translate(section.description), section.id)}</p>
       {section.id === 'runtime-api' && <MethodIndex prefix="runtime-" />}
       {section.id === 'case-controller' && <MethodIndex prefix="case-" />}
       {section.id === 'cloud-options' && (
         <aside className={styles.notice}>
-          体积云使用 NVIDIA STBN 数据。运行示例前请核对<a href="#clouds">使用许可</a>。
+          {en ? <>Volumetric clouds use NVIDIA STBN data. Review the <a href="#clouds">license</a> before running the examples.</>
+            : <>体积云使用 NVIDIA STBN 数据。运行示例前请核对<a href="#clouds">使用许可</a>。</>}
         </aside>
       )}
       <ReferenceTable section={section} />
-      {section.note && <aside className={styles.notice}>{linkedText(section.note, section.id)}</aside>}
-      {section.code && <CodeBlock label={section.id === 'case-react' ? 'TSX' : 'TypeScript'}>{section.code}</CodeBlock>}
+      {section.note && <aside className={styles.notice}>{linkedText(translate(section.note), section.id)}</aside>}
+      {section.code && <CodeBlock label={section.id === 'case-react' ? 'TSX' : 'TypeScript'}>{translate(section.code)}</CodeBlock>}
     </section>
   )))
 }

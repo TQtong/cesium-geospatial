@@ -1,5 +1,6 @@
 import * as React from 'react'
 import type { Scene } from 'cesium'
+import { PanelText } from './control-text'
 
 import {
   getSourceLocalDate,
@@ -41,6 +42,7 @@ function SourceCelestialControls({
   scene,
   onChange
 }: CelestialControlProps) {
+  const t = React.useContext(PanelText)
   const [values, setValues] = React.useState(() => localValues(utc, longitude, localTimezoneOffset))
   const controls = React.useRef<SourceLocalDateControls | null>(null)
   const publish = React.useRef(onChange)
@@ -95,11 +97,11 @@ function SourceCelestialControls({
 
   return (
     <details className="source-celestial-controls">
-      <summary>Local date</summary>
+      <summary>{t('Local date')}</summary>
       {fields.map(({ key, label, min, max, step, digits }) => (
         <label key={key}>
           <span>
-            {label} {values[key].toFixed(digits)}
+            {t(label)} {values[key].toFixed(digits)}
           </span>
           <input
             type="range"
@@ -112,7 +114,7 @@ function SourceCelestialControls({
         </label>
       ))}
       <button type="button" onClick={toggleAnimation}>
-        {values.animated ? 'Stop' : 'Animate'}
+        {t(values.animated ? 'Stop' : 'Animate')}
       </button>
     </details>
   )

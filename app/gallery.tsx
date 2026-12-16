@@ -12,7 +12,8 @@ import {
   X,
   KeyRound
 } from 'lucide-react'
-import { featured, gallery, getExample, groups } from './data'
+import { useLocale, PageInfo } from './locale'
+import { featured, gallery, getExample, groups, groupNames } from './data'
 import { Header } from './chrome'
 import { ExampleLinks } from './example-links'
 import { publicPath } from './public-path'
@@ -29,22 +30,24 @@ export function HomeHeader() {
 }
 
 export function Hero() {
+  const { t } = useLocale()
   const [index, setIndex] = useState(0)
   const slide = featured[index],
     scene = getExample(slide.id)
   const go = (step: number) => setIndex((n) => (n + step + featured.length) % featured.length)
   return (
-    <section className="hero" aria-label="精选案例" aria-roledescription="轮播">
+    <section className="hero" aria-label={t('精选案例', 'Featured examples')} aria-roledescription={t('轮播', 'carousel')}>
+      <PageInfo title={'Cesium Geospatial · ' + t('地理空间渲染案例库', 'Geospatial Rendering Gallery')} />
       <img className="cover" src={publicPath(scene.image)} key={scene.id} fetchPriority="high" alt="" />
       <div className="wrap hero-inside">
         <div key={index} className="intro" aria-live="polite">
           <div className="location">
             <MapPin size={16} />
-            {slide.place}
+            {t(slide.place, slide.placeEn)}
             <span>{slide.coords}</span>
           </div>
-          <h1>{slide.heading}</h1>
-          <p>{slide.subtitle}</p>
+          <h1>{t(slide.heading, slide.headingEn)}</h1>
+          <p>{t(slide.subtitle, slide.subtitleEn)}</p>
           <div className="hero-actions">
             <ExampleLinks item={scene} />
           </div>
@@ -54,7 +57,7 @@ export function Hero() {
             {featured.map((item, i) => (
               <button
                 key={item.id}
-                aria-label={'显示 ' + item.heading}
+                aria-label={t('显示 ' + item.heading, 'Show ' + item.headingEn)}
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
               />
@@ -64,10 +67,10 @@ export function Hero() {
             <span>
               0{index + 1} <i>/</i> 0{featured.length}
             </span>
-            <button aria-label="上一个精选案例" onClick={() => go(-1)}>
+            <button aria-label={t('上一个精选案例', 'Previous featured example')} onClick={() => go(-1)}>
               <ChevronLeft />
             </button>
-            <button aria-label="下一个精选案例" onClick={() => go(1)}>
+            <button aria-label={t('下一个精选案例', 'Next featured example')} onClick={() => go(1)}>
               <ChevronRight />
             </button>
           </div>
@@ -80,6 +83,7 @@ export function Hero() {
   )
 }
 function ExampleCover({ item }: { item: (typeof gallery)[number] }) {
+  const { t } = useLocale()
   const cover = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   useEffect(() => {
@@ -114,7 +118,7 @@ function ExampleCover({ item }: { item: (typeof gallery)[number] }) {
         className="cover-trigger"
         type="button"
         tabIndex={-1}
-        aria-label={'选择案例版本 · ' + item.title}
+        aria-label={t('选择案例版本 · ' + item.title, 'Choose version · ' + item.titleEn)}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
@@ -126,6 +130,7 @@ function ExampleCover({ item }: { item: (typeof gallery)[number] }) {
 }
 
 export function Gallery() {
+  const { t, en } = useLocale()
   const [group, setGroup] = useState<string>(groups[0])
   const [query, setQuery] = useState('')
   const [list, setList] = useState(false)
@@ -149,18 +154,18 @@ export function Gallery() {
   const results = gallery.filter(
     (item) =>
       (group === groups[0] || item.group === group) &&
-      [item.slug, item.name, item.title, item.group, item.story]
+      [item.slug, item.name, item.title, item.titleEn, item.group, groupNames[item.group], item.story]
         .join(' ')
         .toLowerCase()
         .includes(query.trim().toLowerCase())
   )
   return (
-    <section id="examples" className="wrap examples" aria-label="案例库">
+    <section id="examples" className="wrap examples" aria-label={t('案例库', 'Example gallery')}>
       <div className="toolrow">
-        <div className="filters" aria-label="案例分类">
+        <div className="filters" aria-label={t('案例分类', 'Example categories')}>
           {groups.map((g) => (
             <button key={g} aria-pressed={g === group} onClick={() => setGroup(g)}>
-              {g}
+              {t(g, groupNames[g])}
               {g === groups[0] && <small>{gallery.length}</small>}
             </button>
           ))}
@@ -171,8 +176,8 @@ export function Gallery() {
             <input
               type="text"
               ref={search}
-              aria-label="搜索案例"
-              placeholder="搜索案例"
+              aria-label={t('搜索案例', 'Search examples')}
+              placeholder={t('搜索案例', 'Search examples')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -180,7 +185,7 @@ export function Gallery() {
               }}
             />
             {query ? (
-              <button aria-label="清空搜索" onClick={() => setQuery('')}>
+              <button aria-label={t('清空搜索', 'Clear search')} onClick={() => setQuery('')}>
                 <X size={16} />
               </button>
             ) : (
@@ -188,30 +193,30 @@ export function Gallery() {
             )}
           </label>
           <div className="view">
-            <button aria-pressed={!list} aria-label="网格视图" onClick={() => setList(false)}>
+            <button aria-pressed={!list} aria-label={t('网格视图', 'Grid view')} onClick={() => setList(false)}>
               <LayoutGrid size={18} />
             </button>
-            <button aria-pressed={list} aria-label="列表视图" onClick={() => setList(true)}>
+            <button aria-pressed={list} aria-label={t('列表视图', 'List view')} onClick={() => setList(true)}>
               <List size={20} />
             </button>
           </div>
         </div>
       </div>
       <span className="sr" aria-live="polite">
-        找到 {results.length} 个案例
+        {t(`找到 ${results.length} 个案例`, `${results.length} ${results.length === 1 ? 'example' : 'examples'} found`)}
       </span>
       <div className={list ? 'cards as-list' : 'cards'}>
         {results.map((item) => (
           <article key={item.slug} className="card">
             <ExampleCover item={item} />
             <div className="caption">
-              <h2>{item.title}</h2>
-              <p>{item.name}</p>
+              <h2>{t(item.title, item.titleEn)}</h2>
+              <p>{en ? groupNames[item.group] : item.group}</p>
             </div>
             {item.online && (
-              <span className="requires" title="需要在线服务凭证">
+              <span className="requires" title={t('需要在线服务凭证', 'An access token is required')}>
                 <KeyRound size={15} />
-                <span className="sr">需要凭证</span>
+                <span className="sr">{t('需要凭证', 'Token required')}</span>
               </span>
             )}
           </article>
@@ -220,14 +225,14 @@ export function Gallery() {
       {!results.length && (
         <div className="empty">
           <Search size={28} />
-          <h2>没有匹配的案例</h2>
+          <h2>{t('没有匹配的案例', 'No matching examples')}</h2>
           <button
             onClick={() => {
               setQuery('')
               setGroup(groups[0])
             }}
           >
-            显示全部案例
+            {t('显示全部案例', 'Show all examples')}
           </button>
         </div>
       )}

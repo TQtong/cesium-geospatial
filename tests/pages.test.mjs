@@ -25,7 +25,7 @@ test('the guide and scene forms ask for one masked Cesium ion token', async () =
     const inputs = html.match(/<input\b[^>]*>/g) ?? []
     assert.equal(inputs.length, 1)
     assert.match(inputs[0], /type="password"/)
-    assert.match(html, /Cesium ion Access Token/)
+    assert.match(html, /Cesium ion 访问令牌/)
     assert.doesNotMatch(html, /example-ion|other-site|Google Maps API Key/)
   }
 })
